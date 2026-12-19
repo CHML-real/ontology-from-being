@@ -1,0 +1,17 @@
+@prefix ex: <http://example.org/decom#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+ex:bead1 ex:partOf ex:wire1 .
+
+ex:robot1 ex:locatedIn ex:roomA .
+
+ex:locatedIn owl:propertyChainAxiom ( ex:locatedIn ex:partOf ) .
+
+ex:partOf a owl:TransitiveProperty ;
+    owl:inverseOf ex:hasPart .
+
+ex:roomA ex:partOf ex:containment .
+
+ex:wire1 ex:partOf ex:saw1 .
+

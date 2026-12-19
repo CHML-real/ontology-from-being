@@ -1,0 +1,13 @@
+@prefix ex: <http://example.org/decom#> .
+
+ex:robot1 ex:locatedIn ex:containment .
+
+ex:containment ex:hasPart ex:roomA .
+
+ex:saw1 ex:hasPart ex:bead1,
+        ex:wire1 .
+
+ex:wire1 ex:hasPart ex:bead1 .
+
+ex:bead1 ex:partOf ex:saw1 .
+

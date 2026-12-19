@@ -1,0 +1,144 @@
+@prefix ex: <http://example.org/decom#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:lee a ex:Person ;
+    rdfs:label "이 기사"@ko .
+
+ex:op1 a ex:CuttingOperation ;
+    ex:hasAgent ex:robot1 ;
+    ex:produced ex:wp1,
+        ex:wp2 ;
+    ex:targets ex:bioshield ;
+    ex:usesDevice ex:saw_A .
+
+ex:op2 a ex:CuttingOperation ;
+    ex:hasAgent ex:kim ;
+    ex:produced ex:wp3 ;
+    ex:targets ex:sg1 ;
+    ex:usesDevice ex:torch1 .
+
+ex:op3 a ex:CuttingOperation ;
+    ex:hasAgent ex:robot1 ;
+    ex:produced ex:wp4 ;
+    ex:targets ex:rv1 ;
+    ex:usesDevice ex:saw_A .
+
+ex:pipe7 a ex:Pipe ;
+    rdfs:label "보조 배관 7"@ko ;
+    ex:doseRate 0.05 ;
+    ex:locatedIn ex:aux_bldg ;
+    ex:madeOf ex:steel_mat .
+
+ex:aux_bldg a ex:FacilityZone ;
+    rdfs:label "보조건물"@ko ;
+    ex:partOf ex:site1 .
+
+ex:beadA1 a ex:DiamondBead .
+
+ex:beadA2 a ex:DiamondBead .
+
+ex:bioshield a ex:ConcreteStructure ;
+    rdfs:label "생체 차폐체"@ko ;
+    ex:doseRate 3.5 ;
+    ex:locatedIn ex:room_RV ;
+    ex:madeOf ex:concrete_mat .
+
+ex:kim a ex:Person ;
+    rdfs:label "김 기사"@ko .
+
+ex:room_SG a ex:FacilityZone ;
+    rdfs:label "증기발생기실"@ko ;
+    ex:partOf ex:containment .
+
+ex:rv1 a ex:ReactorVessel ;
+    rdfs:label "원자로 압력용기"@ko ;
+    ex:doseRate 120.0 ;
+    ex:locatedIn ex:room_RV ;
+    ex:madeOf ex:ss_mat .
+
+ex:saw_B a ex:WireSaw ;
+    rdfs:label "와이어 톱 B"@ko ;
+    ex:hasPart ex:wireB ;
+    ex:serialNumber "DWS-2022-0013" ;
+    ex:suitableFor ex:steel_mat ;
+    owl:differentFrom ex:torch1 .
+
+ex:sg1 a ex:SteamGenerator ;
+    rdfs:label "증기발생기 1"@ko ;
+    ex:doseRate 0.8 ;
+    ex:locatedIn ex:room_SG ;
+    ex:madeOf ex:steel_mat .
+
+ex:st1 a ex:WasteStatus ;
+    ex:wasteClass ex:LLW .
+
+ex:st2 a ex:WasteStatus ;
+    ex:wasteClass ex:VLLW .
+
+ex:st3 a ex:WasteStatus ;
+    ex:wasteClass ex:LLW .
+
+ex:st4 a ex:WasteStatus ;
+    ex:wasteClass ex:ILW .
+
+ex:wireA a ex:Wire ;
+    ex:hasPart ex:beadA1,
+        ex:beadA2 .
+
+ex:wireB a ex:Wire .
+
+ex:wp1 a ex:WastePiece ;
+    ex:bearerOf ex:st1 ;
+    ex:massKg 820.0 .
+
+ex:wp2 a ex:WastePiece ;
+    ex:bearerOf ex:st2 ;
+    ex:massKg 640.0 .
+
+ex:wp3 a ex:WastePiece ;
+    ex:bearerOf ex:st3 ;
+    ex:massKg 1500.0 .
+
+ex:wp4 a ex:WastePiece ;
+    ex:bearerOf ex:st4 ;
+    ex:massKg 300.0 .
+
+ex:concrete_mat a ex:Concrete ;
+    rdfs:label "콘크리트 재료"@ko .
+
+ex:containment ex:partOf ex:site1 .
+
+ex:robot1 a ex:Robot ;
+    rdfs:label "원격 절단 로봇"@ko .
+
+ex:room_RV a ex:FacilityZone ;
+    rdfs:label "원자로실"@ko ;
+    ex:partOf ex:containment .
+
+ex:saw_A a ex:WireSaw ;
+    rdfs:label "와이어 톱 A"@ko ;
+    ex:hasPart ex:wireA ;
+    ex:serialNumber "DWS-2021-0007" ;
+    ex:suitableFor ex:concrete_mat,
+        ex:ss_mat,
+        ex:steel_mat ;
+    owl:differentFrom ex:saw_B,
+        ex:torch1 .
+
+ex:site1 a ex:FacilityZone ;
+    rdfs:label "가상 원전 부지"@ko .
+
+ex:ss_mat a ex:StainlessSteel ;
+    rdfs:label "스테인리스강 재료"@ko .
+
+ex:torch1 a ex:PlasmaTorch ;
+    rdfs:label "플라즈마 토치 1"@ko ;
+    ex:serialNumber "PLT-2020-0002" ;
+    ex:suitableFor ex:ss_mat,
+        ex:steel_mat .
+
+ex:steel_mat a ex:Steel ;
+    rdfs:label "탄소강 재료"@ko .
+

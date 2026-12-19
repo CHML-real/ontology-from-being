@@ -1,0 +1,271 @@
+@prefix bfo: <http://purl.obolibrary.org/obo/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/decom#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/decom> a owl:Ontology ;
+    rdfs:label "원전 해체 절단 공정 온톨로지 (학습용)"@ko ;
+    dcterms:description "ontology-from-being 레포 28장 캡스톤. 가상의 예이며 실제 설비와 무관."@ko ;
+    owl:versionInfo "0.1" .
+
+ex:ContainmentComponent a owl:Class ;
+    rdfs:label "격납건물 내 구성품"@ko ;
+    owl:equivalentClass [ owl:intersectionOf ( ex:Component [ a owl:Restriction ;
+                        owl:hasValue ex:containment ;
+                        owl:onProperty ex:locatedIn ] ) ] ;
+    skos:definition "격납건물 안에 위치한 구성품"@ko .
+
+ex:DiamondWireSaw a owl:Class ;
+    rdfs:label "다이아몬드 와이어 톱"@ko ;
+    owl:equivalentClass [ owl:intersectionOf ( ex:WireSaw [ a owl:Restriction ;
+                        owl:onProperty ex:hasPart ;
+                        owl:someValuesFrom [ owl:intersectionOf ( ex:Wire [ a owl:Restriction ;
+                                            owl:onProperty ex:hasPart ;
+                                            owl:someValuesFrom ex:DiamondBead ] ) ] ] ) ] ;
+    skos:definition "다이아몬드 비드가 달린 와이어를 부분으로 가진 와이어 톱"@ko .
+
+ex:Person a owl:Class ;
+    rdfs:label "사람"@ko ;
+    rdfs:subClassOf bfo:BFO_0000030 ;
+    skos:definition "작업에 참여하는 인간"@ko .
+
+ex:RemoteCuttingRequired a owl:Class ;
+    rdfs:label "원격 절단 필요 작업"@ko ;
+    rdfs:subClassOf ex:CuttingOperation ;
+    skos:definition "선량률 기준을 넘는 구성품을 대상으로 하는 절단 작업 (규칙 층에서 분류)"@ko .
+
+ex:Robot a owl:Class ;
+    rdfs:label "원격 조작 로봇"@ko ;
+    rdfs:subClassOf bfo:BFO_0000030 ;
+    skos:definition "원격으로 조작되어 작업을 수행하는 기계 물체"@ko .
+
+ex:StainlessSteel a owl:Class ;
+    rdfs:label "스테인리스강"@ko ;
+    rdfs:subClassOf ex:Steel ;
+    skos:definition "크롬을 함유해 부식에 강한 강철"@ko .
+
+ex:VLLW a ex:WasteClass ;
+    rdfs:label "극저준위"@ko ;
+    owl:differentFrom ex:ILW,
+        ex:LLW .
+
+ex:WasteObject a owl:Class ;
+    rdfs:label "폐기물 지위를 가진 물체"@ko ;
+    owl:equivalentClass [ owl:intersectionOf ( bfo:BFO_0000030 [ a owl:Restriction ;
+                        owl:onProperty ex:bearerOf ;
+                        owl:someValuesFrom ex:WasteStatus ] ) ] ;
+    skos:definition "폐기물 지위의 담지자인 물체"@ko .
+
+ex:canCut a owl:ObjectProperty ;
+    rdfs:label "~를 자를 수 있다"@ko ;
+    skos:definition "규칙 층에서 도출: 장치가 구성품의 재료에 적합하면 자를 수 있다"@ko .
+
+ex:doseRate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "표면 선량률(mSv/h)"@ko ;
+    rdfs:range xsd:decimal ;
+    skos:definition "구성품 표면의 대표 선량률. 단위 mSv/h"@ko .
+
+ex:hasAgent a owl:ObjectProperty ;
+    rdfs:label "행위자"@ko ;
+    rdfs:domain ex:CuttingOperation .
+
+ex:hasCut a owl:ObjectProperty ;
+    rdfs:label "~를 잘랐다"@ko ;
+    owl:propertyChainAxiom ( ex:deviceOf ex:targets ) .
+
+ex:madeOf a owl:ObjectProperty ;
+    rdfs:label "~로 만들어졌다"@ko ;
+    rdfs:range ex:Material .
+
+ex:massKg a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "질량(kg)"@ko ;
+    rdfs:range xsd:decimal ;
+    skos:definition "물체의 질량. 단위 kg"@ko .
+
+ex:produced a owl:ObjectProperty ;
+    rdfs:label "~를 산출했다"@ko ;
+    rdfs:domain ex:CuttingOperation ;
+    rdfs:range ex:WastePiece ;
+    owl:inverseOf ex:producedBy .
+
+ex:serialNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "일련번호"@ko ;
+    rdfs:range xsd:string ;
+    skos:definition "장치의 동일성 기준이 되는 제조 일련번호"@ko .
+
+ex:suitableFor a owl:ObjectProperty ;
+    rdfs:label "~에 적합하다"@ko ;
+    rdfs:domain ex:CuttingDevice ;
+    rdfs:range ex:Material ;
+    skos:definition "절단 장치가 특정 재료의 절단에 적합함"@ko .
+
+ex:usesDevice a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "~를 장치로 쓴다"@ko ;
+    rdfs:domain ex:CuttingOperation ;
+    rdfs:range ex:CuttingDevice ;
+    owl:inverseOf ex:deviceOf ;
+    skos:definition "작업 하나는 장치 하나를 쓴다 (함수적)"@ko .
+
+ex:wasteClass a owl:ObjectProperty ;
+    rdfs:label "등급"@ko ;
+    rdfs:domain ex:WasteStatus ;
+    rdfs:range ex:WasteClass .
+
+ex:Concrete a owl:Class ;
+    rdfs:label "콘크리트"@ko ;
+    rdfs:subClassOf ex:Material ;
+    skos:definition "시멘트·골재·물을 굳힌 재료"@ko .
+
+ex:ConcreteStructure a owl:Class ;
+    rdfs:label "콘크리트 구조물"@ko ;
+    rdfs:subClassOf ex:Component ;
+    skos:definition "콘크리트로 된 벽·바닥·차폐체 등의 구성품"@ko .
+
+ex:DiamondBead a owl:Class ;
+    rdfs:label "다이아몬드 비드"@ko ;
+    rdfs:subClassOf bfo:BFO_0000030 ;
+    skos:definition "와이어에 끼워 절삭면을 이루는 다이아몬드 입자 구슬"@ko .
+
+ex:FacilityZone a owl:Class ;
+    rdfs:label "시설 구역"@ko ;
+    rdfs:subClassOf bfo:BFO_0000029 ;
+    skos:definition "시설의 구조물이 둘러싸 만든 공간"@ko .
+
+ex:LLW a ex:WasteClass ;
+    rdfs:label "저준위"@ko ;
+    owl:differentFrom ex:ILW .
+
+ex:Pipe a owl:Class ;
+    rdfs:label "배관"@ko ;
+    rdfs:subClassOf ex:Component ;
+    skos:definition "유체를 나르는 관 형태의 구성품"@ko .
+
+ex:PlasmaTorch a owl:Class ;
+    rdfs:label "플라즈마 토치"@ko ;
+    rdfs:subClassOf ex:CuttingDevice ;
+    skos:definition "플라즈마 아크로 금속을 녹여 절단하는 절단 장치"@ko .
+
+ex:ReactorVessel a owl:Class ;
+    rdfs:label "원자로 압력용기"@ko ;
+    rdfs:subClassOf ex:Component ;
+    skos:definition "원자로 노심을 담는 압력 경계 용기인 구성품"@ko .
+
+ex:SteamGenerator a owl:Class ;
+    rdfs:label "증기발생기"@ko ;
+    rdfs:subClassOf ex:Component ;
+    skos:definition "1차 계통의 열로 2차 계통의 증기를 만드는 열교환 구성품"@ko .
+
+ex:Steel a owl:Class ;
+    rdfs:label "강철"@ko ;
+    rdfs:subClassOf ex:Material ;
+    owl:disjointWith ex:Concrete ;
+    skos:definition "철을 주성분으로 하는 금속 재료"@ko .
+
+ex:WastePiece a owl:Class ;
+    rdfs:label "폐기물 조각"@ko ;
+    rdfs:subClassOf bfo:BFO_0000030 ;
+    skos:definition "절단 작업으로 생겨난 물체"@ko .
+
+ex:Wire a owl:Class ;
+    rdfs:label "와이어"@ko ;
+    rdfs:subClassOf bfo:BFO_0000030 ;
+    skos:definition "와이어 톱에 장착되는 고강도 강선 부품"@ko .
+
+ex:WireSaw a owl:Class ;
+    rdfs:label "와이어 톱"@ko ;
+    rdfs:subClassOf ex:CuttingDevice ;
+    owl:disjointWith ex:PlasmaTorch ;
+    skos:definition "회전하는 와이어로 대상을 절단하는 절단 장치"@ko .
+
+ex:bearerOf a owl:ObjectProperty ;
+    rdfs:label "~의 담지자다"@ko ;
+    rdfs:range ex:WasteStatus .
+
+ex:containment a ex:FacilityZone ;
+    rdfs:label "격납건물"@ko .
+
+ex:partOf a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "~의 부분이다"@ko ;
+    owl:inverseOf ex:hasPart ;
+    skos:definition "구성품-통합체 관계 (추이적)"@ko .
+
+ex:producedBy a owl:ObjectProperty .
+
+ex:targets a owl:ObjectProperty ;
+    rdfs:label "~를 대상으로 한다"@ko ;
+    rdfs:domain ex:CuttingOperation ;
+    rdfs:range ex:Component .
+
+bfo:BFO_0000027 a owl:Class ;
+    rdfs:label "object aggregate" .
+
+bfo:BFO_0000029 a owl:Class ;
+    rdfs:label "site" ;
+    owl:disjointWith bfo:BFO_0000015 .
+
+ex:ILW a ex:WasteClass ;
+    rdfs:label "중준위"@ko .
+
+ex:deviceOf a owl:ObjectProperty .
+
+ex:locatedIn a owl:ObjectProperty ;
+    rdfs:label "~에 위치한다"@ko ;
+    owl:propertyChainAxiom ( ex:locatedIn ex:partOf ) ;
+    skos:definition "물체가 시설 구역 안에 있음. 방이 건물의 부분이면 방 안의 것은 건물 안에도 있다"@ko .
+
+bfo:BFO_0000023 a owl:Class ;
+    rdfs:label "role" .
+
+ex:WasteStatus a owl:Class ;
+    rdfs:label "폐기물 지위"@ko ;
+    rdfs:subClassOf bfo:BFO_0000023 ;
+    skos:definition "규제 판정에 따라 물체가 방사성 폐기물로 취급되는 역할"@ko .
+
+ex:hasPart a owl:ObjectProperty ;
+    rdfs:label "~를 부분으로 가진다"@ko .
+
+bfo:BFO_0000015 a owl:Class ;
+    rdfs:label "process" .
+
+ex:CuttingDevice a owl:Class ;
+    rdfs:label "절단 장치"@ko ;
+    rdfs:subClassOf bfo:BFO_0000030 ;
+    skos:definition "대상을 둘 이상으로 분리하도록 설계된 물체"@ko .
+
+ex:Material a owl:Class ;
+    rdfs:label "재료"@ko ;
+    rdfs:subClassOf bfo:BFO_0000027 ;
+    skos:definition "구성품이나 장치를 이루는 물질의 일정량"@ko .
+
+ex:WasteClass a owl:Class ;
+    rdfs:label "폐기물 등급"@ko ;
+    skos:definition "폐기물 지위에 부여되는 방사능 준위 범주"@ko .
+
+ex:CuttingOperation a owl:Class ;
+    rdfs:label "절단 작업"@ko ;
+    rdfs:subClassOf bfo:BFO_0000015 ;
+    skos:definition "절단 장치로 구성품을 분리하는 과정"@ko .
+
+ex:Component a owl:Class ;
+    rdfs:label "component"@en,
+        "구성품"@ko ;
+    rdfs:subClassOf bfo:BFO_0000030 ;
+    skos:definition "해체 대상 시설을 이루는 물체로서, 절단·철거의 대상이 되는 것"@ko .
+
+bfo:BFO_0000030 a owl:Class ;
+    rdfs:label "object" ;
+    owl:disjointWith bfo:BFO_0000015,
+        bfo:BFO_0000023 .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ex:ReactorVessel ex:SteamGenerator ex:Pipe ex:ConcreteStructure ) .
+

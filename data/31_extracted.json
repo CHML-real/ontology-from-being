@@ -1,0 +1,65 @@
+{
+  "source": "작업 보고서 2026-12-11",
+  "triples": [
+    [
+      "bioshield",
+      "type",
+      "CuttingOperation"
+    ],
+    [
+      "op2",
+      "usesDevice",
+      "saw_B"
+    ],
+    [
+      "op3",
+      "hasAgent",
+      "robot1"
+    ],
+    [
+      "op3",
+      "targets",
+      "rv1"
+    ],
+    [
+      "op3",
+      "usesDevice",
+      "saw_A"
+    ],
+    [
+      "rv1",
+      "doseRate",
+      "95 mSv/h"
+    ],
+    [
+      "rv1",
+      "locatedIn",
+      "room_RV"
+    ],
+    [
+      "rv1",
+      "madeOf",
+      "ss_mat"
+    ],
+    [
+      "saw_A",
+      "type",
+      "LaserCutter"
+    ],
+    [
+      "sg1",
+      "locatedIn",
+      "aux_bldg"
+    ],
+    [
+      "torch1",
+      "canCut",
+      "bioshield"
+    ],
+    [
+      "wp4",
+      "massKg",
+      "3 t"
+    ]
+  ]
+}

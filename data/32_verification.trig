@@ -1,0 +1,89 @@
+@prefix ex: <http://example.org/decom#> .
+
+<http://example.org/graph/llm_pending> {
+    ex:torch1 ex:canCut ex:bioshield .
+}
+
+<http://example.org/graph/llm_accepted> {
+    ex:op3 ex:hasAgent ex:robot1 ;
+        ex:targets ex:rv1 ;
+        ex:usesDevice ex:saw_A .
+
+    ex:rv1 ex:locatedIn ex:room_RV ;
+        ex:madeOf ex:ss_mat .
+}
+
+<http://example.org/graph/verification_audit> {
+    ex:claim_0 ex:action "거부"@ko ;
+        ex:claimText "(bioshield, type, CuttingOperation)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "Disjoint classes bfo:BFO_0000030 and bfo:BFO_0000015 have a common individual ex:bioshield"@ko ;
+        ex:verdict "모순"@ko .
+
+    ex:claim_1 ex:action "거부"@ko ;
+        ex:claimText "(op2, usesDevice, saw_B)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "'sameAs' and 'differentFrom' cannot be used on the same subject-object pair: (ex:torch1, ex:saw_B)"@ko ;
+        ex:verdict "모순"@ko .
+
+    ex:claim_10 ex:action "보류"@ko ;
+        ex:claimText "(torch1, canCut, bioshield)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "모순도 함축도 아님 — 열린 세계에서 '모름'"@ko ;
+        ex:verdict "근거 없음"@ko .
+
+    ex:claim_11 ex:action "거부"@ko ;
+        ex:claimText "(wp4, massKg, 3 t)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "기록값 300.0, 주장 3000 — 허용 오차 5% 밖. massKg는 함수적 속성이라 두 값이 함께 참일 수 없음"@ko ;
+        ex:verdict "모순"@ko .
+
+    ex:claim_2 ex:action "채택"@ko ;
+        ex:claimText "(op3, hasAgent, robot1)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "명시된 사실"@ko ;
+        ex:verdict "지지됨"@ko .
+
+    ex:claim_3 ex:action "채택"@ko ;
+        ex:claimText "(op3, targets, rv1)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "명시된 사실"@ko ;
+        ex:verdict "지지됨"@ko .
+
+    ex:claim_4 ex:action "채택"@ko ;
+        ex:claimText "(op3, usesDevice, saw_A)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "명시된 사실"@ko ;
+        ex:verdict "지지됨"@ko .
+
+    ex:claim_5 ex:action "거부"@ko ;
+        ex:claimText "(rv1, doseRate, 95 mSv/h)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "기록값 120.0, 주장 95 — 허용 오차 10% 밖. doseRate는 함수적 속성이라 두 값이 함께 참일 수 없음"@ko ;
+        ex:verdict "모순"@ko .
+
+    ex:claim_6 ex:action "채택"@ko ;
+        ex:claimText "(rv1, locatedIn, room_RV)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "명시된 사실"@ko ;
+        ex:verdict "지지됨"@ko .
+
+    ex:claim_7 ex:action "채택"@ko ;
+        ex:claimText "(rv1, madeOf, ss_mat)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "명시된 사실"@ko ;
+        ex:verdict "지지됨"@ko .
+
+    ex:claim_8 ex:action "어휘 검토"@ko ;
+        ex:claimText "(saw_A, type, LaserCutter)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "'LaserCutter'는 온톨로지에 없는 클래스"@ko ;
+        ex:verdict "미지의 어휘"@ko .
+
+    ex:claim_9 ex:action "검토(업무 제약)"@ko ;
+        ex:claimText "(sg1, locatedIn, aux_bldg)" ;
+        ex:extractedFrom ex:report_2026_12_11 ;
+        ex:reason "sg1의 기록된 위치 ['room_SG']는 aux_bldg의 부분으로 기록되어 있지 않음. 가정: 구역 계층(partOf)이 완전히 기록되어 있고, 구성품의 직접 위치는 하나라고 가정함 (닫힌 세계)"@ko ;
+        ex:verdict "제약 위반"@ko .
+}
+

@@ -1,0 +1,10 @@
+jupyterlab>=4.0
+ipykernel>=6.0
+rdflib>=7.0
+owlrl>=6.0
+pyshacl>=0.30
+owlready2>=0.45
+networkx>=3.0
+matplotlib>=3.7
+jupytext>=1.16
+scipy>=1.10
