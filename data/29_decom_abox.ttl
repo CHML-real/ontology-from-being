@@ -4,7 +4,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 ex:lee a ex:Person ;
-    rdfs:label "이 기사"@ko .
+    rdfs:label "Technician Lee"@en .
 
 ex:op1 a ex:CuttingOperation ;
     ex:hasAgent ex:robot1 ;
@@ -26,13 +26,13 @@ ex:op3 a ex:CuttingOperation ;
     ex:usesDevice ex:saw_A .
 
 ex:pipe7 a ex:Pipe ;
-    rdfs:label "보조 배관 7"@ko ;
+    rdfs:label "Auxiliary pipe 7"@en ;
     ex:doseRate 0.05 ;
     ex:locatedIn ex:aux_bldg ;
     ex:madeOf ex:steel_mat .
 
 ex:aux_bldg a ex:FacilityZone ;
-    rdfs:label "보조건물"@ko ;
+    rdfs:label "Auxiliary building"@en ;
     ex:partOf ex:site1 .
 
 ex:beadA1 a ex:DiamondBead .
@@ -40,33 +40,33 @@ ex:beadA1 a ex:DiamondBead .
 ex:beadA2 a ex:DiamondBead .
 
 ex:bioshield a ex:ConcreteStructure ;
-    rdfs:label "생체 차폐체"@ko ;
+    rdfs:label "Biological shield"@en ;
     ex:doseRate 3.5 ;
     ex:locatedIn ex:room_RV ;
     ex:madeOf ex:concrete_mat .
 
 ex:kim a ex:Person ;
-    rdfs:label "김 기사"@ko .
+    rdfs:label "Technician Kim"@en .
 
 ex:room_SG a ex:FacilityZone ;
-    rdfs:label "증기발생기실"@ko ;
+    rdfs:label "Steam generator room"@en ;
     ex:partOf ex:containment .
 
 ex:rv1 a ex:ReactorVessel ;
-    rdfs:label "원자로 압력용기"@ko ;
+    rdfs:label "Reactor pressure vessel"@en ;
     ex:doseRate 120.0 ;
     ex:locatedIn ex:room_RV ;
     ex:madeOf ex:ss_mat .
 
 ex:saw_B a ex:WireSaw ;
-    rdfs:label "와이어 톱 B"@ko ;
+    rdfs:label "Wire saw B"@en ;
     ex:hasPart ex:wireB ;
     ex:serialNumber "DWS-2022-0013" ;
     ex:suitableFor ex:steel_mat ;
     owl:differentFrom ex:torch1 .
 
 ex:sg1 a ex:SteamGenerator ;
-    rdfs:label "증기발생기 1"@ko ;
+    rdfs:label "Steam generator 1"@en ;
     ex:doseRate 0.8 ;
     ex:locatedIn ex:room_SG ;
     ex:madeOf ex:steel_mat .
@@ -106,19 +106,19 @@ ex:wp4 a ex:WastePiece ;
     ex:massKg 300.0 .
 
 ex:concrete_mat a ex:Concrete ;
-    rdfs:label "콘크리트 재료"@ko .
+    rdfs:label "concrete material"@en .
 
 ex:containment ex:partOf ex:site1 .
 
 ex:robot1 a ex:Robot ;
-    rdfs:label "원격 절단 로봇"@ko .
+    rdfs:label "Remote cutting robot"@en .
 
 ex:room_RV a ex:FacilityZone ;
-    rdfs:label "원자로실"@ko ;
+    rdfs:label "Reactor room"@en ;
     ex:partOf ex:containment .
 
 ex:saw_A a ex:WireSaw ;
-    rdfs:label "와이어 톱 A"@ko ;
+    rdfs:label "Wire saw A"@en ;
     ex:hasPart ex:wireA ;
     ex:serialNumber "DWS-2021-0007" ;
     ex:suitableFor ex:concrete_mat,
@@ -128,17 +128,17 @@ ex:saw_A a ex:WireSaw ;
         ex:torch1 .
 
 ex:site1 a ex:FacilityZone ;
-    rdfs:label "가상 원전 부지"@ko .
+    rdfs:label "Made-up plant site"@en .
 
 ex:ss_mat a ex:StainlessSteel ;
-    rdfs:label "스테인리스강 재료"@ko .
+    rdfs:label "stainless steel material"@en .
 
 ex:torch1 a ex:PlasmaTorch ;
-    rdfs:label "플라즈마 토치 1"@ko ;
+    rdfs:label "Plasma torch 1"@en ;
     ex:serialNumber "PLT-2020-0002" ;
     ex:suitableFor ex:ss_mat,
         ex:steel_mat .
 
 ex:steel_mat a ex:Steel ;
-    rdfs:label "탄소강 재료"@ko .
+    rdfs:label "carbon steel material"@en .
 

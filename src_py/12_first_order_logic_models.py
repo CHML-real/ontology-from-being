@@ -9,64 +9,64 @@
 # ---
 
 # %% [markdown]
-# # 12. 1차 논리와 모형 — 철학을 계산 가능한 형식으로
+# # 12. First-order logic and models — philosophy in computable form
 #
-# **학습 목표**
-# - 1차 논리의 문법(항, 술어, 연결사, 양화사)과 의미(해석, 만족)를 구분할 수 있다.
-# - **만족 가능성, 타당성, 함축(귀결)**을 '모형' 개념으로 정의하고, 작은 영역에서 직접 계산할 수 있다.
-# - "공리로부터 따라 나온다(⊨)"가 정확히 무슨 뜻인지 이해한다. 이것이 모든 추론기가 하는 일의 정의다.
-# - 1차 논리가 왜 그대로는 온톨로지 언어로 쓰기 어려운지(결정 불가능성) 알고, 서술논리가 등장하는 이유를 설명할 수 있다.
+# **Learning goals**
+# - Distinguish the syntax of first-order logic (terms, predicates, connectives, quantifiers) from its semantics (interpretations, satisfaction).
+# - Define **satisfiability, validity and entailment (consequence)** in terms of models, and compute them directly over small domains.
+# - Understand exactly what "follows from the axioms (⊨)" means. This is the definition of what every reasoner does.
+# - Know why first-order logic is hard to use as-is for an ontology language (undecidability), and explain why description logics came about.
 #
 # ---
 #
-# ## 들어가며
+# ## Introduction
 #
-# Part I에서 철학적 구분을 여러 번 '논리 형식'으로 옮겼습니다. 존재는 ∃(01, 08장), 부분 관계의 공리(09장), 사건 의미론(11장).
-# 이 장에서는 그 도구인 **1차 논리(first-order logic, FOL)**를 제대로 정리합니다.
+# In Part I we moved philosophical distinctions into "logical form" several times: existence as ∃ (chapters 01, 08), the axioms of parthood (chapter 09), event semantics (chapter 11).
+# This chapter sets out the tool properly: **first-order logic (FOL)**.
 #
-# 가장 중요한 개념은 **모형(model)**입니다.
-# 공학 온톨로지에서 "추론기가 새 사실을 알아냈다"는 말의 정확한 뜻은 이것입니다.
-# **"공리를 참으로 만드는 모든 모형에서, 그 사실도 참이다."**
-# 이 문장을 정확히 이해하면 Part II~III의 모든 추론(분류, 일관성 검사, 열린 세계 가정)이 하나로 이어집니다.
+# The most important notion is the **model**.
+# When an engineering ontology says "the reasoner found a new fact", the precise meaning is:
+# **"In every model that makes the axioms true, that fact is true as well."**
+# Understand this sentence precisely and all the inference in Parts II–III (classification, consistency checking, the open-world assumption) ties together.
 
 # %% [markdown]
-# ## 1. 문법: 무엇을 쓸 수 있는가
+# ## 1. Syntax: what can be written
 #
-# **어휘(signature)**
-# - **상수**: 특정 대상의 이름. `saw1`, `kim`
-# - **술어**: 대상의 성질이나 관계. `WireSaw(x)` (1항), `partOf(x, y)` (2항)
-# - **변항**: `x`, `y`, `z` — 대상의 자리
+# **Vocabulary (signature)**
+# - **Constants**: names of particular objects. `saw1`, `kim`
+# - **Predicates**: properties of objects or relations between them. `WireSaw(x)` (unary), `partOf(x, y)` (binary)
+# - **Variables**: `x`, `y`, `z` — placeholders for objects
 #
-# **공식(formula)**
-# - 원자 공식: `WireSaw(saw1)`, `partOf(x, y)`, `x = y`
-# - 연결사: ¬A, A ∧ B, A ∨ B, A → B, A ↔ B
-# - 양화사: ∀x A (모든 x에 대해 A), ∃x A (어떤 x가 있어 A)
+# **Formulas**
+# - Atomic formulas: `WireSaw(saw1)`, `partOf(x, y)`, `x = y`
+# - Connectives: ¬A, A ∧ B, A ∨ B, A → B, A ↔ B
+# - Quantifiers: ∀x A (for every x, A), ∃x A (there is an x such that A)
 #
-# '1차'라는 이름은 양화사가 **대상**에만 걸린다는 뜻입니다. "모든 **성질** P에 대해"처럼 술어에 양화하면 2차 논리가 됩니다.
-# 07장의 메타클래스 문제(클래스에 대한 성질)는 1차 논리의 경계를 건드리는 문제였습니다.
+# "First-order" means quantifiers range only over **objects**. Quantifying over predicates, as in "for every **property** P", gives second-order logic.
+# Chapter 07's metaclass problem (properties of classes) touched the boundary of first-order logic.
 #
-# **문장(sentence)**: 자유 변항이 없는 공식. `∀x (WireSaw(x) → CuttingDevice(x))`는 문장, `WireSaw(x)`는 문장이 아닙니다(x가 무엇인지 정해지지 않음).
+# **Sentences**: formulas without free variables. `∀x (WireSaw(x) → CuttingDevice(x))` is a sentence; `WireSaw(x)` is not (we haven't said what x is).
 
 # %% [markdown]
-# ## 2. 의미: 해석과 만족
+# ## 2. Semantics: interpretation and satisfaction
 #
-# 문장 자체는 참도 거짓도 아닙니다. **해석(interpretation, 구조)**이 주어져야 참/거짓이 정해집니다.
+# A sentence by itself is neither true nor false. It gets a truth value only once an **interpretation (structure)** is given.
 #
-# 해석 𝓘 = (Δ, ·ᴵ)
-# - **Δ (영역, domain)**: 대상들의 비어 있지 않은 집합
-# - **상수**의 해석: cᴵ ∈ Δ — 이름이 가리키는 대상
-# - **1항 술어**의 해석: Pᴵ ⊆ Δ — 그 성질을 가진 대상들
-# - **2항 술어**의 해석: Rᴵ ⊆ Δ × Δ — 그 관계에 있는 쌍들
+# Interpretation 𝓘 = (Δ, ·ᴵ)
+# - **Δ (domain)**: a non-empty set of objects
+# - interpretation of a **constant**: cᴵ ∈ Δ — the object the name denotes
+# - interpretation of a **unary predicate**: Pᴵ ⊆ Δ — the objects with that property
+# - interpretation of a **binary predicate**: Rᴵ ⊆ Δ × Δ — the pairs standing in that relation
 #
-# 해석 𝓘가 문장 φ를 참으로 만들면 **𝓘 ⊨ φ** ("𝓘가 φ를 만족한다", "𝓘는 φ의 모형이다")라고 씁니다.
+# If 𝓘 makes sentence φ true we write **𝓘 ⊨ φ** ("𝓘 satisfies φ", "𝓘 is a model of φ").
 #
-# 08장에서 만든 평가기가 바로 "𝓘 ⊨ φ인가?"를 계산하는 함수였습니다. 여기서는 조금 더 다듬습니다.
+# The evaluator from chapter 08 was exactly a function computing "does 𝓘 ⊨ φ?". Here we refine it a bit.
 
 # %%
 from itertools import product
 
 def holds(f, I, env=None):
-    """해석 I에서 공식 f가 참인가 (환경 env는 변항의 값)."""
+    """Is formula f true in interpretation I (env gives the values of variables)?"""
     env = env or {}
     op = f[0]
     val = lambda t: env.get(t, I.get("const", {}).get(t, t))
@@ -84,7 +84,7 @@ def holds(f, I, env=None):
     if op == "exists": return any(holds(f[2], I, {**env, f[1]: d}) for d in I["domain"])
     raise ValueError(op)
 
-# 공식을 읽기 좋게 출력하는 함수
+# pretty-printer for formulas
 def show(f):
     op = f[0]
     if op == "pred":   return f"{f[1]}({', '.join(f[2:])})"
@@ -95,7 +95,7 @@ def show(f):
     if op == "forall": return f"∀{f[1]} {show(f[2])}"
     if op == "exists": return f"∃{f[1]} {show(f[2])}"
 
-# 편의 생성자
+# convenience constructors
 P = lambda name, *args: ("pred", name, *args)
 Not = lambda a: ("not", a)
 And = lambda a, b: ("and", a, b)
@@ -121,38 +121,38 @@ for s in sentences:
     print(f"I1 ⊨ {show(s):55s} ? {holds(s, I1)}")
 
 # %% [markdown]
-# **결과 읽기.**
-# 1. "모든 와이어 톱은 절단 장치다" — I1에서 참.
-# 2. "와이어 톱이 아닌 절단 장치가 있다" — torch1이 있으니 참.
-# 3. "모든 절단 장치는 무언가를 자를 수 있다" — torch1은 아무것도 자르지 않으므로 **거짓**.
-# 4. "모든 콘크리트는 무언가에 의해 잘릴 수 있다" — 참.
+# **Reading the result.**
+# 1. "Every wire saw is a cutting device" — true in I1.
+# 2. "There is a cutting device that is not a wire saw" — true, because of torch1.
+# 3. "Every cutting device can cut something" — **false**, because torch1 cuts nothing.
+# 4. "Every piece of concrete can be cut by something" — true.
 #
-# 3번에서 양화사의 **순서**를 주목하세요. ∀x ∃y는 "각 x마다 (x마다 다를 수 있는) y가 있다"이고, ∃y ∀x는 "모든 x에 공통인 y 하나가 있다"로 전혀 다릅니다.
+# Note the **order** of quantifiers in 3. ∀x ∃y means "for each x there is a y (which may differ per x)"; ∃y ∀x means "there is one y common to every x" — completely different.
 
 # %% [markdown]
-# ## 3. 세 가지 핵심 개념: 만족 가능성, 타당성, 함축
+# ## 3. Three core notions: satisfiability, validity, entailment
 #
-# 이제 '하나의 해석'에서 '모든 해석'으로 시야를 넓힙니다.
+# Now we widen our view from "one interpretation" to "all interpretations".
 #
-# - **만족 가능 (satisfiable)**: φ를 참으로 만드는 해석이 **적어도 하나** 있다. → "모순이 아니다"
-# - **타당 (valid)**: φ가 **모든** 해석에서 참이다. → "논리적 진리"
-# - **함축 (entailment)**: 공리 집합 Γ의 모든 모형이 φ의 모형이기도 하다. **Γ ⊨ φ**
-#   → "Γ가 참이라면 φ도 반드시 참이다"
+# - **Satisfiable**: there is **at least one** interpretation making φ true. → "not a contradiction"
+# - **Valid**: φ is true in **every** interpretation. → "a logical truth"
+# - **Entailment**: every model of the axiom set Γ is also a model of φ. **Γ ⊨ φ**
+#   → "if Γ is true, φ must be true"
 #
-# 세 개념은 서로 연결되어 있습니다.
-# - Γ ⊨ φ  ⟺  Γ ∪ {¬φ}가 **만족 불가능**
+# The three are connected:
+# - Γ ⊨ φ  ⟺  Γ ∪ {¬φ} is **unsatisfiable**
 #
-# 이 마지막 관계가 16장 타블로 추론기의 원리입니다. "φ가 따라 나오는지" 알고 싶으면, "Γ와 ¬φ를 동시에 참으로 만드는 해석을 찾아보고, 그런 해석이 없음을 보이면" 됩니다.
+# This last relation is the principle behind the tableau reasoner in chapter 16. To know whether φ follows, "look for an interpretation making Γ and ¬φ true at once, and show there is none".
 
 # %% [markdown]
-# ### 실습 1: 작은 영역에서 모든 해석을 열거하기
+# ### Practice 1: enumerating every interpretation over a small domain
 #
-# 진짜 '모든 해석'은 무한히 많습니다(영역 크기에 제한이 없으므로). 하지만 학습을 위해 **영역 크기를 1~3으로 제한**하고 모든 해석을 열거해 봅시다.
-# 이렇게 하면 "모든 모형에서 참"을 눈으로 확인할 수 있습니다. (작은 영역에서 반례가 없다고 해서 일반적으로 타당한 것은 아니라는 점은 주의하세요.)
+# There are infinitely many real "interpretations" (domain size is unbounded). But for learning, let's **limit domain size to 1–3** and enumerate all interpretations.
+# That lets you see "true in every model" with your own eyes. (Beware: no counterexample over small domains does not mean valid in general.)
 
 # %%
 def all_interpretations(unary, binary, max_size=2):
-    """주어진 술어 어휘에 대해 영역 크기 1..max_size의 모든 해석을 생성한다."""
+    """Generate every interpretation of the given predicate vocabulary with domain sizes 1..max_size."""
     for n in range(1, max_size + 1):
         D = [f"d{i}" for i in range(n)]
         pairs = [(a, b) for a in D for b in D]
@@ -168,7 +168,7 @@ def all_interpretations(unary, binary, max_size=2):
                 yield {"domain": set(D), "const": {}, "pred": pred}
 
 def entails(gamma, phi, unary, binary, max_size=2):
-    """Γ ⊨ φ 를 작은 영역에서 검사. 반례 해석이 있으면 돌려준다."""
+    """Check Γ ⊨ φ over small domains. Returns a counter-interpretation if there is one."""
     count = 0
     for I in all_interpretations(unary, binary, max_size):
         if all(holds(g, I) for g in gamma):
@@ -184,36 +184,36 @@ def satisfiable(gamma, unary, binary, max_size=2):
     return False, None
 
 # %% [markdown]
-# ### 실습 2: 함축 확인 — 삼단논법
+# ### Practice 2: checking an entailment — the syllogism
 #
-# 아리스토텔레스의 고전적 삼단논법(Barbara)을 확인해 봅시다.
-# - 모든 와이어 톱은 절단 장치다.
-# - 모든 절단 장치는 장비다.
-# - ⊨ 모든 와이어 톱은 장비다.
+# Let's check Aristotle's classic syllogism (Barbara).
+# - Every wire saw is a cutting device.
+# - Every cutting device is equipment.
+# - ⊨ Every wire saw is equipment.
 
 # %%
 gamma = [All("x", Imp(P("WireSaw", "x"), P("CuttingDevice", "x"))),
          All("x", Imp(P("CuttingDevice", "x"), P("Equipment", "x")))]
 phi = All("x", Imp(P("WireSaw", "x"), P("Equipment", "x")))
 ok, counter, n_models = entails(gamma, phi, ["WireSaw", "CuttingDevice", "Equipment"], [], max_size=3)
-print(f"Γ ⊨ {show(phi)} ? {ok}  (Γ를 만족하는 해석 {n_models}개를 모두 확인)")
+print(f"Γ ⊨ {show(phi)} ? {ok}  (checked all {n_models} interpretations satisfying Γ)")
 
-# 반대 방향은?
+# And the other direction?
 phi2 = All("x", Imp(P("Equipment", "x"), P("WireSaw", "x")))
 ok2, counter2, _ = entails(gamma, phi2, ["WireSaw", "CuttingDevice", "Equipment"], [], max_size=3)
 print(f"Γ ⊨ {show(phi2)} ? {ok2}")
-print("   반례 해석:", {k: sorted(v) for k, v in counter2["pred"].items()}, "영역:", sorted(counter2["domain"]))
+print("   counter-interpretation:", {k: sorted(v) for k, v in counter2["pred"].items()}, "domain:", sorted(counter2["domain"]))
 
 # %% [markdown]
-# 첫 번째는 Γ를 만족하는 모든 해석에서 참이므로 **함축됩니다.**
-# 두 번째("모든 장비는 와이어 톱이다")는 반례 해석이 있습니다. 와이어 톱이 아닌 장비가 있는 해석이 Γ와 모순되지 않기 때문입니다. 그래서 **함축되지 않습니다.**
+# The first is true in every interpretation satisfying Γ, so it **is entailed**.
+# The second ("all equipment is a wire saw") has a counter-interpretation: one with equipment that isn't a wire saw doesn't contradict Γ. So it **is not entailed**.
 #
-# 반례 해석을 보여 줄 수 있다는 것이 중요합니다. "왜 이건 추론되지 않나요?"라는 질문에 "이런 세계가 가능하기 때문입니다"라고 답할 수 있습니다.
+# Being able to show a counter-interpretation matters. To "why isn't this inferred?" you can answer "because a world like this is possible".
 
 # %% [markdown]
-# ### 실습 3: 함축되지 않음 ≠ 거짓 (열린 세계의 씨앗)
+# ### Practice 3: not entailed ≠ false (the seed of the open world)
 #
-# Γ에 "saw1은 와이어 톱이다"를 넣고, "saw1은 플라즈마 토치가 아니다"가 따라 나오는지 물어봅시다.
+# Put "saw1 is a wire saw" into Γ and ask whether "saw1 is not a plasma torch" follows.
 
 # %%
 I_const = lambda I: {**I, "const": {"saw1": "d0"}}
@@ -233,71 +233,71 @@ U = ["WireSaw", "CuttingDevice", "PlasmaTorch"]
 print("Γ ⊨ PlasmaTorch(saw1) ?  ", entails_c(gamma3, query_pos, U, []))
 print("Γ ⊨ ¬PlasmaTorch(saw1) ? ", entails_c(gamma3, query_neg, U, []))
 
-gamma4 = gamma3 + [All("x", Not(And(P("WireSaw", "x"), P("PlasmaTorch", "x"))))]   # 서로소 공리 추가
-print("\n서로소 공리 추가 후")
+gamma4 = gamma3 + [All("x", Not(And(P("WireSaw", "x"), P("PlasmaTorch", "x"))))]   # add a disjointness axiom
+print("\nafter adding the disjointness axiom")
 print("Γ' ⊨ ¬PlasmaTorch(saw1) ?", entails_c(gamma4, query_neg, U, []))
 
 # %% [markdown]
-# **결과 읽기.** 처음에는 PlasmaTorch(saw1)도, ¬PlasmaTorch(saw1)도 함축되지 않습니다. **모릅니다.**
-# saw1이 와이어 톱이면서 플라즈마 토치이기도 한 해석이 Γ와 모순되지 않기 때문입니다(공리가 그걸 막지 않음).
-# "와이어 톱과 플라즈마 토치는 겹치지 않는다"는 **서로소 공리**를 추가해야 비로소 "saw1은 플라즈마 토치가 아니다"가 따라 나옵니다.
+# **Reading the result.** At first neither PlasmaTorch(saw1) nor ¬PlasmaTorch(saw1) is entailed. **We don't know.**
+# An interpretation where saw1 is both a wire saw and a plasma torch doesn't contradict Γ (the axioms don't rule it out).
+# Only after adding the **disjointness axiom** "wire saws and plasma torches don't overlap" does "saw1 is not a plasma torch" follow.
 #
-# 이것이 14장에서 자세히 다룰 **열린 세계 가정**의 논리적 뿌리입니다. 1차 논리의 함축은 본래 열린 세계입니다.
-# 데이터베이스는 "적혀 있지 않으면 거짓"(닫힌 세계)이라고 가정하지만, 논리는 "공리가 배제하지 않으면 가능"이라고 봅니다.
-# 그래서 온톨로지를 만들 때 **부정적 지식(서로소, 불가능성)을 명시**하는 것이 중요합니다.
+# This is the logical root of the **open-world assumption** covered in detail in chapter 14. First-order entailment is open-world by nature.
+# Databases assume "if it isn't written, it's false" (closed world), but logic says "possible unless the axioms rule it out".
+# That's why, when building ontologies, it is important to **state negative knowledge (disjointness, impossibility) explicitly**.
 
 # %% [markdown]
-# ### 실습 4: 만족 불가능 = 모순
+# ### Practice 4: unsatisfiable = contradictory
 #
-# 이번에는 서로 모순되는 공리 집합을 만들어 봅시다.
+# Now let's build a set of axioms that contradict each other.
 
 # %%
 gamma5 = [
     All("x", Imp(P("WireSaw", "x"), P("CuttingDevice", "x"))),
     All("x", Not(And(P("CuttingDevice", "x"), P("Furniture", "x")))),
-    Ex("x", And(P("WireSaw", "x"), P("Furniture", "x"))),             # "가구이기도 한 와이어 톱이 있다"
+    Ex("x", And(P("WireSaw", "x"), P("Furniture", "x"))),             # "there is a wire saw that is also furniture"
 ]
 sat, model = satisfiable(gamma5, ["WireSaw", "CuttingDevice", "Furniture"], [], max_size=3)
-print("만족 가능한가?", sat)
+print("satisfiable?", sat)
 
 # %% [markdown]
-# 와이어 톱은 절단 장치이고, 절단 장치는 가구가 아닌데, 가구인 와이어 톱이 있다 — **어떤 해석도 이 셋을 동시에 참으로 만들 수 없습니다.**
-# 만족 불가능한 공리 집합에서는 **아무 문장이나** 함축됩니다(모형이 하나도 없으니 "모든 모형에서 참"이 공허하게 성립). 이것을 '폭발 원리'라고 합니다.
-# 그래서 추론기는 다른 일을 하기 전에 반드시 **일관성(consistency)**부터 검사합니다(24장 OWL 불일치 탐지).
+# Wire saws are cutting devices, cutting devices are not furniture, yet there is a wire saw that is furniture — **no interpretation can make all three true at once.**
+# From an unsatisfiable axiom set **any sentence at all** is entailed (there are no models, so "true in every model" holds vacuously). This is the principle of explosion.
+# That's why reasoners always check **consistency** before doing anything else (OWL inconsistency detection, chapter 24).
 
 # %% [markdown]
-# ## 4. 왜 1차 논리를 그대로 쓰지 않는가
+# ## 4. Why not use first-order logic as is?
 #
-# 1차 논리는 표현력이 매우 큽니다. 그런데 큰 약점이 있습니다.
+# First-order logic is very expressive. But it has a big weakness.
 #
-# - **결정 불가능성 (undecidability)**: 처치와 튜링(1936)이 증명했듯이, 임의의 1차 문장이 타당한지 판정하는 알고리즘은 존재하지 않습니다.
-#   추론기에 질문을 던졌을 때 **영원히 답이 안 나올 수** 있습니다.
-# - 우리의 열거 방식도 영역 크기를 제한했기 때문에 끝난 것입니다. 일반적으로는 무한히 많은 영역 크기를 확인해야 합니다.
+# - **Undecidability**: as Church and Turing proved (1936), there is no algorithm that decides whether an arbitrary first-order sentence is valid.
+#   Ask a reasoner a question and **it might never answer**.
+# - Our enumeration only finished because we limited domain size. In general you'd have to check infinitely many domain sizes.
 #
-# 온톨로지 시스템은 "질문하면 반드시 답이 나오는" 보장이 필요합니다. 그래서 1차 논리의 **결정 가능한 조각(fragment)**을 찾게 되었고, 그 대표가 **서술논리(Description Logic)**입니다.
+# Ontology systems need the guarantee that "every question gets an answer". So people looked for **decidable fragments** of first-order logic, the main one being **description logic**.
 #
-# | 논리 | 표현력 | 추론 |
+# | Logic | Expressiveness | Reasoning |
 # |---|---|---|
-# | 명제 논리 | 낮음 (양화 없음) | 결정 가능 (NP-완전) |
-# | 서술논리 (ALC, SROIQ…) | 중간 (1항·2항 술어, 제한된 양화) | **결정 가능** |
-# | 1차 논리 | 높음 | 결정 불가능 |
-# | 2차 논리 | 매우 높음 | 완전한 증명 체계조차 없음 |
+# | propositional logic | low (no quantifiers) | decidable (NP-complete) |
+# | description logics (ALC, SROIQ…) | medium (unary and binary predicates, restricted quantification) | **decidable** |
+# | first-order logic | high | undecidable |
+# | second-order logic | very high | not even a complete proof system |
 #
-# 서술논리는 이렇게 1차 논리를 제한합니다.
-# - 술어는 **1항(개념)**과 **2항(역할)**만
-# - 양화는 **관계를 따라가는 형태**만: ∃r.C = ∃y (r(x, y) ∧ C(y)), ∀r.C = ∀y (r(x, y) → C(y))
-# - 변항을 겉으로 쓰지 않음 (변항이 하나만 있는 것처럼 동작)
+# Description logics restrict first-order logic like this:
+# - predicates are only **unary (concepts)** and **binary (roles)**
+# - quantification only **along relations**: ∃r.C = ∃y (r(x, y) ∧ C(y)), ∀r.C = ∀y (r(x, y) → C(y))
+# - no visible variables (it behaves as if there is just one variable)
 #
-# 이 제한 덕분에 추론이 반드시 끝납니다. 13장에서 서술논리를 시작합니다.
+# Thanks to these restrictions, reasoning always terminates. Chapter 13 begins description logic.
 
 # %% [markdown]
-# ### 미리 보기: 서술논리 공식을 1차 논리로 옮기기
+# ### Preview: translating description logic into first-order logic
 #
-# 서술논리는 1차 논리의 '줄임 표기'처럼 볼 수 있습니다. 번역 함수를 만들어 두면 13장에서 두 표기를 오가며 이해하기 쉽습니다.
+# Description logic can be seen as a "shorthand" for first-order logic. A translation function makes it easy to move between the two notations in chapter 13.
 
 # %%
 def dl_to_fol(concept, var="x", depth=0):
-    """간단한 서술논리 개념을 1차 논리 문자열로 번역."""
+    """Translate a simple DL concept into a first-order logic string."""
     kind = concept[0]
     nxt = "y" if var == "x" else ("z" if var == "y" else "w")
     if kind == "atom":   return f"{concept[1]}({var})"
@@ -316,25 +316,25 @@ for dl, c in examples.items():
     print(f"{dl:35s}  ≡  {dl_to_fol(c)}")
 
 # %% [markdown]
-# ## 핵심 정리
+# ## Key points
 #
-# 1. 1차 논리 = 상수·술어·변항·연결사·양화사(대상에 대해서만). 문장은 해석이 주어져야 참/거짓이 정해진다.
-# 2. 해석 = 영역 Δ + 이름·술어의 외연. 𝓘 ⊨ φ는 "𝓘가 φ의 모형이다".
-# 3. **만족 가능**(모형이 하나라도 있음), **타당**(모든 해석에서 참), **함축** Γ ⊨ φ(Γ의 모든 모형에서 φ가 참).
-# 4. Γ ⊨ φ ⟺ Γ ∪ {¬φ} 만족 불가능. 반례 해석이 함축되지 않는 이유를 보여 준다.
-# 5. 함축되지 않음 ≠ 거짓. 부정적 지식은 **명시해야** 따라 나온다(열린 세계의 뿌리).
-# 6. 1차 논리는 결정 불가능하다 → 결정 가능한 조각인 **서술논리**를 쓴다.
+# 1. First-order logic = constants, predicates, variables, connectives, quantifiers (over objects only). A sentence gets a truth value only under an interpretation.
+# 2. Interpretation = domain Δ + extensions of names and predicates. 𝓘 ⊨ φ means "𝓘 is a model of φ".
+# 3. **Satisfiable** (at least one model), **valid** (true in every interpretation), **entailment** Γ ⊨ φ (φ true in every model of Γ).
+# 4. Γ ⊨ φ ⟺ Γ ∪ {¬φ} unsatisfiable. A counter-interpretation shows why something is not entailed.
+# 5. Not entailed ≠ false. Negative knowledge follows only if **stated** (the root of the open world).
+# 6. First-order logic is undecidable → we use its decidable fragments, **description logics**.
 #
-# ## 생각해 볼 질문
+# ## Questions to think about
 #
-# 1. "작은 영역에서 반례가 없으면 타당하다"고 가정하면 어떤 오류가 생길 수 있을까? 영역이 커야만 반례가 나오는 문장을 생각해 볼 수 있는가?
-# 2. 데이터베이스 질의(SQL)는 하나의 해석(현재 데이터)에서의 참을 계산하고, 추론기는 모든 모형에서의 참을 계산한다. 업무에서 각각 언제 필요한가?
+# 1. What errors could come from assuming "no counterexample over small domains means valid"? Can you think of a sentence whose counterexamples only appear over large domains?
+# 2. A database query (SQL) computes truth in one interpretation (the current data); a reasoner computes truth in all models. When does a business need each?
 #
-# ## 연습문제
+# ## Exercises
 #
-# **문제 12-1.** 2항 술어 `partOf`에 대해, 09장의 반사성·반대칭성·추이성 공리를 Γ로 두고 "∀x∀y (partOf(x,y) ∧ partOf(y,x) → x=y)"가 함축되는지, "∀x∀y (partOf(x,y) → partOf(y,x))"는 함축되지 않는지 `entails`로 확인하세요. (힌트: `binary=["partOf"]`, 등호는 `("eq", "x", "y")`)
+# **Exercise 12-1.** For the binary predicate `partOf`, take chapter 09's reflexivity, antisymmetry and transitivity axioms as Γ and use `entails` to check that "∀x∀y (partOf(x,y) ∧ partOf(y,x) → x=y)" is entailed and "∀x∀y (partOf(x,y) → partOf(y,x))" is not. (Hint: `binary=["partOf"]`, equality is `("eq", "x", "y")`.)
 #
-# **문제 12-2.** ∀x ∃y canCut(x, y)와 ∃y ∀x canCut(x, y) 중 어느 것이 다른 것을 함축하는지 확인하고, 함축되지 않는 방향의 반례 해석을 출력하세요.
+# **Exercise 12-2.** Check which of ∀x ∃y canCut(x, y) and ∃y ∀x canCut(x, y) entails the other, and print a counter-interpretation for the direction that fails.
 
 # %%
-# 문제 12-1, 12-2 풀이 공간
+# Space for exercises 12-1 and 12-2

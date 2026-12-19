@@ -1,21 +1,21 @@
-# 학습용 가상 데이터 — 실제 설비·수치와 관계없음
-# 19~21장(RDF, SPARQL)에서 공통으로 사용
+# Fictional teaching data — not related to any real facility or measurement
+# Shared by chapters 19–21 (RDF, SPARQL)
 
 @prefix ex:   <http://example.org/decom#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
-# ---------- 구역 ----------
-ex:site1       a ex:FacilityZone ; rdfs:label "가상 원전 부지"@ko .
-ex:containment a ex:FacilityZone ; rdfs:label "격납건물"@ko , "Containment building"@en ; ex:partOf ex:site1 .
-ex:roomA       a ex:FacilityZone ; rdfs:label "원자로실"@ko ; ex:partOf ex:containment .
-ex:roomB       a ex:FacilityZone ; rdfs:label "증기발생기실"@ko ; ex:partOf ex:containment .
-ex:auxBldg     a ex:FacilityZone ; rdfs:label "보조건물"@ko ; ex:partOf ex:site1 .
+# ---------- Zones ----------
+ex:site1       a ex:FacilityZone ; rdfs:label "Fictional plant site"@en .
+ex:containment a ex:FacilityZone ; rdfs:label "Containment building"@en , "Bâtiment réacteur"@fr ; ex:partOf ex:site1 .
+ex:roomA       a ex:FacilityZone ; rdfs:label "Reactor room"@en ; ex:partOf ex:containment .
+ex:roomB       a ex:FacilityZone ; rdfs:label "Steam generator room"@en ; ex:partOf ex:containment .
+ex:auxBldg     a ex:FacilityZone ; rdfs:label "Auxiliary building"@en ; ex:partOf ex:site1 .
 
-# ---------- 장비 ----------
+# ---------- Equipment ----------
 ex:saw1 a ex:WireSaw ;
-    rdfs:label "다이아몬드 와이어 톱 1호기"@ko , "Diamond wire saw #1"@en ;
+    rdfs:label "Diamond wire saw #1"@en , "Scie à fil diamanté n°1"@fr ;
     ex:serialNumber "DWS-2021-0007" ;
     ex:hasPart ex:wire1 ;
     ex:locatedIn ex:roomA ;
@@ -25,7 +25,7 @@ ex:bead1 a ex:DiamondBead .
 ex:bead2 a ex:DiamondBead .
 
 ex:saw2 a ex:WireSaw ;
-    rdfs:label "다이아몬드 와이어 톱 2호기"@ko ;
+    rdfs:label "Diamond wire saw #2"@en ;
     ex:serialNumber "DWS-2022-0013" ;
     ex:hasPart ex:wire2 ;
     ex:locatedIn ex:roomB ;
@@ -33,25 +33,25 @@ ex:saw2 a ex:WireSaw ;
 ex:wire2 a ex:Wire ; ex:lengthMeter "50.0"^^xsd:decimal ; ex:hasPart ex:bead3 , ex:bead4 , ex:bead5 .
 ex:bead3 a ex:DiamondBead . ex:bead4 a ex:DiamondBead . ex:bead5 a ex:DiamondBead .
 
-ex:torch1 a ex:PlasmaTorch ; rdfs:label "플라즈마 토치"@ko ; ex:locatedIn ex:auxBldg .
+ex:torch1 a ex:PlasmaTorch ; rdfs:label "Plasma torch"@en ; ex:locatedIn ex:auxBldg .
 
 ex:robot1 a ex:CuttingRobot ;
-    rdfs:label "원격 절단 로봇"@ko ;
+    rdfs:label "Remote cutting robot"@en ;
     ex:hasPart ex:arm1 ;
     ex:locatedIn ex:roomA .
 ex:arm1 a ex:RobotArm ; ex:hasPart ex:saw1 .
 
-# ---------- 대상 구성품 ----------
-ex:pipe7    a ex:SteelPipe ;    rdfs:label "1차 냉각재 배관 7"@ko ; ex:locatedIn ex:roomB ; ex:doseRate "0.8"^^xsd:decimal .
-ex:wall3    a ex:ConcreteWall ; rdfs:label "생체 차폐벽"@ko ;       ex:locatedIn ex:roomA ; ex:doseRate "3.5"^^xsd:decimal .
-ex:rvInsul  a ex:Insulation ;   rdfs:label "압력용기 보온재"@ko ;   ex:locatedIn ex:roomA .
+# ---------- Target components ----------
+ex:pipe7    a ex:SteelPipe ;    rdfs:label "Primary coolant pipe 7"@en ; ex:locatedIn ex:roomB ; ex:doseRate "0.8"^^xsd:decimal .
+ex:wall3    a ex:ConcreteWall ; rdfs:label "Biological shield wall"@en ;       ex:locatedIn ex:roomA ; ex:doseRate "3.5"^^xsd:decimal .
+ex:rvInsul  a ex:Insulation ;   rdfs:label "Pressure vessel insulation"@en ;   ex:locatedIn ex:roomA .
 
-# ---------- 사람 ----------
-ex:kim  a ex:Person ; rdfs:label "김 기사"@ko .
-ex:lee  a ex:Person ; rdfs:label "이 기사"@ko .
-ex:park a ex:Person ; rdfs:label "박 반장"@ko .
+# ---------- People ----------
+ex:kim  a ex:Person ; rdfs:label "Technician Kim"@en .
+ex:lee  a ex:Person ; rdfs:label "Technician Lee"@en .
+ex:park a ex:Person ; rdfs:label "Foreman Park"@en .
 
-# ---------- 작업 (사건) ----------
+# ---------- Operations (events) ----------
 ex:op1 a ex:CuttingOperation ;
     ex:usesTool ex:saw1 ; ex:targets ex:pipe7 ; ex:hasAgent ex:kim ;
     ex:startedAt "2026-12-01T09:00:00"^^xsd:dateTime ; ex:cutAreaM2 "1.8"^^xsd:decimal .
@@ -65,4 +65,4 @@ ex:op4 a ex:CuttingOperation ;
     ex:usesTool ex:torch1 ; ex:targets ex:pipe7 ; ex:hasAgent ex:park ;
     ex:startedAt "2026-12-08T08:30:00"^^xsd:dateTime ; ex:cutAreaM2 "0.6"^^xsd:decimal .
 ex:insp1 a ex:Inspection ; ex:inspects ex:saw2 ; ex:hasAgent ex:park ;
-    ex:startedAt "2026-12-02T15:00:00"^^xsd:dateTime ; ex:result "장력 기준 미달"@ko .
+    ex:startedAt "2026-12-02T15:00:00"^^xsd:dateTime ; ex:result "Below tension spec"@en .

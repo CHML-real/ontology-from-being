@@ -9,278 +9,278 @@
 # ---
 
 # %% [markdown]
-# # 01. 존재론의 질문 — "무엇이 있는가?"
+# # 01. The question of being — "What is there?"
 #
-# **학습 목표**
-# - 존재론(ontology)이 묻는 두 가지 질문(무엇이 있는가 / 있는 것들은 어떻게 나뉘는가)을 구분할 수 있다.
-# - 파르메니데스, 플라톤, 아리스토텔레스, 중세, 칸트로 이어지는 존재 물음의 큰 흐름을 설명할 수 있다.
-# - '있다'라는 말이 여러 뜻으로 쓰인다는 아리스토텔레스의 통찰을 한국어 '있다/이다'로 확인한다.
-# - 같은 세계를 두고도 입장에 따라 **존재 목록(ontological inventory)**이 달라진다는 것을 코드로 체험한다.
+# **Learning goals**
+# - Distinguish the two questions ontology asks (what is there? / how is what there is divided up?).
+# - Describe the broad line of the question of being from Parmenides, Plato and Aristotle through the medievals to Kant.
+# - Check Aristotle's insight that "is" is said in many ways, using English sentences.
+# - Experience in code how the **ontological inventory** of the same world changes with your philosophical stance.
 #
 # ---
 #
-# ## 들어가며
+# ## Introduction
 #
-# 데이터베이스를 설계하든 지식그래프를 만들든, 첫 질문은 늘 같습니다.
-# **"이 시스템에서 무엇을 '대상'으로 칠 것인가?"**
-# 고객은 대상인가? 주문은? 주문의 '취소'라는 사건은? 고객의 '신용등급'이라는 성질은?
+# Whether you design a database or build a knowledge graph, the first question is always the same:
+# **"What will this system count as an 'object'?"**
+# Is a customer an object? An order? The event of an order being cancelled? The customer's credit rating, which is a property?
 #
-# 이것은 철학자들이 2500년 동안 물어 온 질문의 작은 판본입니다.
-# 철학의 존재론은 이 질문을 **세계 전체**에 대해 묻고, 공학의 온톨로지는 **특정 영역**에 대해 묻습니다.
-# 그래서 철학자들이 이 질문을 어떻게 다뤘는지 알면, 설계할 때 부딪히는 많은 고민이 이미 이름과 논증을 가진 문제라는 것을 알게 됩니다.
+# This is a small version of the question philosophers have asked for 2,500 years.
+# Philosophical ontology asks it about **the whole world**; engineering ontology asks it about **a particular domain**.
+# Knowing how philosophers handled it shows you that many of the problems you hit while designing already have names and arguments.
 #
-# 존재론의 질문은 크게 두 갈래입니다.
+# The question of ontology has two branches.
 #
-# 1. **존재 질문(existence question)**: 무엇이 있는가? 수(number)는 있는가? 속성은? 사건은? 가능세계는? 허구의 인물은?
-# 2. **범주 질문(category question)**: 있는 것들은 어떤 근본적 종류로 나뉘며, 서로 어떤 관계에 있는가?
+# 1. **The existence question**: what is there? Are there numbers? Properties? Events? Possible worlds? Fictional characters?
+# 2. **The category question**: into what fundamental kinds do the things there are divide, and how are they related?
 #
-# 이 장에서는 첫 번째 갈래의 역사를 훑고, 두 번째 갈래는 03~05장에서 자세히 봅니다.
+# This chapter surveys the history of the first branch; chapters 03–05 look at the second in detail.
 
 # %% [markdown]
-# ## 1. 파르메니데스: "있는 것은 있고, 없는 것은 없다"
+# ## 1. Parmenides: "What is, is; what is not, is not"
 #
-# 기원전 5세기 파르메니데스는 존재에 대해 처음으로 **논증**을 시도한 철학자로 꼽힙니다.
-# 그의 출발점은 단순합니다.
+# In the 5th century BCE, Parmenides is counted as the first philosopher to attempt an **argument** about being.
+# His starting point is simple.
 #
-# > 있는 것은 있고, 있지 않은 것은 있지 않다. 있지 않은 것은 생각할 수도 말할 수도 없다.
+# > What is, is, and what is not, is not. What is not can be neither thought nor said.
 #
-# 여기서 놀라운 결론이 나옵니다.
-# 무언가가 **생겨난다**는 것은 없던 것이 있게 되는 것이고, **변한다**는 것은 있던 것이 없어지는 것입니다.
-# 그런데 '없는 것'은 생각할 수조차 없으니, 생성·소멸·변화·운동은 모두 불가능하다는 것입니다.
+# A startling conclusion follows.
+# For something to **come into being** is for what was not to come to be; for something to **change** is for what was to stop being.
+# But "what is not" cannot even be thought, so coming into being, passing away, change and motion are all impossible.
 #
-# 이 결론은 받아들이기 어렵지만, 파르메니데스가 던진 문제는 진짜입니다.
-# **"없는 것에 대해 말할 때 우리는 무엇에 대해 말하는가?"**
-# 이 문제는 08장에서 콰인의 '페가수스 문제'로, 그리고 데이터 설계에서 "아직 존재하지 않는 계획된 장비를 어떻게 기록하는가"라는 문제로 다시 등장합니다.
+# The conclusion is hard to accept, but the problem Parmenides raised is real:
+# **"When we talk about what does not exist, what are we talking about?"**
+# It comes back in chapter 08 as Quine's "Pegasus problem", and in data design as "how do I record planned equipment that doesn't exist yet?"
 
 # %% [markdown]
-# ## 2. 플라톤: 두 세계와 존재의 정도
+# ## 2. Plato: two worlds and degrees of being
 #
-# 플라톤은 변화하는 감각 세계와 변하지 않는 **이데아(형상, Form)**의 세계를 나눴습니다.
-# 아름다운 꽃은 시들지만 '아름다움 그 자체'는 시들지 않습니다.
-# 플라톤에게는 이데아가 **더 참되게 있는 것**이고, 감각 사물은 이데아를 **나눠 가짐(분유, participation)**으로써만 있습니다.
+# Plato divided the changing world of the senses from the unchanging world of **Forms (Ideas)**.
+# A beautiful flower wilts, but "beauty itself" does not.
+# For Plato, Forms **are more truly**, and sensible things are only by **participating** in Forms.
 #
-# 이 생각에서 두 가지가 이후의 존재론에 남습니다.
+# Two things from this survive in later ontology.
 #
-# - **보편자(universal)**의 문제: 여러 사물이 공유하는 '아름다움', '빨강', '사람'은 어떻게 있는가? → 06장
-# - **분유 관계**: 개별 사물이 보편자에 '참여한다'는 관계는, 오늘날 온톨로지에서 **인스턴스가 클래스에 속한다(instance-of)**는 관계의 먼 조상입니다. → 07장
+# - The problem of **universals**: how do "beauty", "red" and "human", which many things share, exist? → chapter 06
+# - The **participation relation**: a particular "taking part in" a universal is a distant ancestor of today's **instance-of** relation between an individual and a class. → chapter 07
 
 # %% [markdown]
-# ## 3. 아리스토텔레스: "있음은 여러 가지로 말해진다"
+# ## 3. Aristotle: "Being is said in many ways"
 #
-# 아리스토텔레스는 『형이상학』에서 **"존재로서의 존재(being qua being)"**를 탐구하는 학문을 세웁니다.
-# 의학이 '건강한 것'을, 수학이 '양을 가진 것'을 다루듯, 이 학문은 '있는 것'을 **있는 한에서** 다룹니다.
-# 이것이 나중에 존재론이라는 이름을 얻는 학문입니다.
+# In the *Metaphysics*, Aristotle founds a science of **being qua being**.
+# Just as medicine studies what is healthy and mathematics studies what has quantity, this science studies what is, **insofar as it is**.
+# This is the discipline that later got the name ontology.
 #
-# 그의 핵심 통찰은 이것입니다.
+# His key insight is this:
 #
-# > 있음(to on)은 여러 가지로 말해진다. 그러나 하나의 중심을 향해서 말해진다.
+# > Being (to on) is said in many ways, but always with reference to one central thing.
 #
-# '건강하다'를 예로 들어 봅시다. 사람이 건강하고, 음식이 건강하고, 안색이 건강합니다.
-# 세 '건강하다'는 뜻이 다르지만 아무렇게나 다른 게 아닙니다.
-# 음식은 건강을 **만들기** 때문에, 안색은 건강을 **보여 주기** 때문에 건강하다고 불립니다.
-# 모두 '사람의 건강'이라는 중심을 향합니다(초점 의미, pros hen).
+# Take "healthy". A person is healthy, food is healthy, a complexion is healthy.
+# The three "healthy"s mean different things, but not arbitrarily different things.
+# Food is called healthy because it **produces** health, a complexion because it **shows** health.
+# All of them point to one center, the health of a person (focal meaning, *pros hen*).
 #
-# 마찬가지로 '있다'도, 실체가 있는 방식(이 사람이 있다), 성질이 있는 방식(흰색이 있다), 관계가 있는 방식(두 배임이 있다)이 다릅니다.
-# 그러나 성질과 관계는 모두 **실체에 기대어** 있습니다. 그래서 실체가 '있음'의 중심입니다.
-# 이 생각이 03장(존재자의 사각형)과 04장(10범주)의 출발점입니다.
+# Likewise, the way a substance is (this person is), the way a quality is (white is), and the way a relation is (being double is) all differ.
+# But qualities and relations all exist **by depending on substances**. So substance is the center of being.
+# This idea is the starting point of chapter 03 (the ontological square) and chapter 04 (the ten categories).
 
 # %% [markdown]
-# ### 실습 1: 한국어로 보는 '있음'의 여러 뜻
+# ### Practice 1: the senses of "is" in English sentences
 #
-# 영어 *be*, 그리스어 *einai*는 한 단어가 여러 일을 합니다. 철학자들은 보통 네 가지 뜻을 구분합니다.
+# English *be* and Greek *einai* do many jobs with one word. Philosophers usually distinguish four senses.
 #
-# | 뜻 | 예 | 논리 형식 |
+# | Sense | Example | Logical form |
 # |---|---|---|
-# | **존재적** (existential) | 신이 있다 / 유니콘은 없다 | ∃x God(x) |
-# | **술어적** (predicative, 계사) | 소크라테스는 현명하다 / 사람이다 | Wise(s), Human(s) |
-# | **동일성** (identity) | 샛별은 개밥바라기다 | a = b |
-# | **진리적** (veridical) | 그 말은 사실이다 (그렇다) | 문장이 참 |
+# | **Existential** | There is a god / There are no unicorns | ∃x God(x) |
+# | **Predicative** (copula) | Socrates is wise / is a human | Wise(s), Human(s) |
+# | **Identity** | The morning star is the evening star | a = b |
+# | **Veridical** | That's how it is (it is true) | the sentence is true |
 #
-# 한국어는 흥미롭게도 **존재적 '있다'**와 **술어적·동일성 '이다'**를 다른 말로 씁니다.
-# 그래서 한국어 화자에게는 아리스토텔레스의 구분이 어느 정도 문법에 들어 있는 셈입니다.
-# 아래 코드는 문장을 보고 어떤 '있음'인지 분류하는 아주 단순한 규칙 기반 분류기입니다.
+# Some languages use different words for these. Korean, for example, uses *itda* for existence and *ida* for predication and identity, so part of Aristotle's distinction sits in its grammar.
+# English hides all four behind "is", so we have to look at the surrounding words.
+# The code below is a very simple rule-based classifier that guesses which sense of "is" a sentence uses.
 
 # %%
 import re
 
 def sense_of_being(sentence: str) -> str:
-    s = sentence.strip().rstrip(".")
-    # 동일성: "A는 B와 같다", "A는 바로 B이다" 같은 패턴을 먼저 본다
-    if re.search(r"(와|과) 같은 것이다$|(은|는) 바로 .+이다$|=", s):
-        return "동일성 (A = B)"
-    # 진리적: "~은/는 사실이다", "~은/는 참이다"
-    if re.search(r"(사실|참)이다$", s):
-        return "진리적 (문장이 참)"
-    # 존재적: 있다/없다/존재한다
-    if re.search(r"(있다|없다|존재한다|존재하지 않는다)$", s):
-        return "존재적 (∃x ...)"
-    # 술어적: ~이다, 형용사 서술
-    if re.search(r"(이다|다)$", s):
-        return "술어적 (P(a))"
-    return "판정 불가"
+    s = sentence.strip().rstrip(".").lower()
+    # identity first: "A is identical to B", "A is the same as B", "A is none other than B"
+    if re.search(r"\bis (identical to|the same (thing )?as|none other than)\b|=", s):
+        return "identity (a = b)"
+    # veridical: "it is true that ...", "... is the case"
+    if re.search(r"^it is (true|a fact) that\b|\bis the case$", s):
+        return "veridical (the sentence is true)"
+    # existential: "there is/are", "exists", "do(es) not exist"
+    if re.search(r"^there (is|are)\b|\bexists?$|\bdo(es)? not exist$", s):
+        return "existential (∃x ...)"
+    # predicative: "X is (a) Y"
+    if re.search(r"\b(is|are)\b", s):
+        return "predicative (P(a))"
+    return "can't tell"
 
 examples = [
-    "격납건물 안에 와이어 톱이 있다.",
-    "유니콘은 없다.",
-    "소크라테스는 사람이다.",
-    "이 배관은 방사화되었다.",
-    "샛별은 바로 개밥바라기이다.",
-    "그 점검 기록이 정확하다는 것은 사실이다.",
-    "소수는 무한히 많이 존재한다.",
+    "There is a wire saw inside the containment building.",
+    "Unicorns do not exist.",
+    "Socrates is a human.",
+    "This pipe is activated.",
+    "The morning star is none other than the evening star.",
+    "It is true that the inspection record is accurate.",
+    "There are infinitely many primes.",
 ]
 for e in examples:
-    print(f"{e:32s} → {sense_of_being(e)}")
+    print(f"{e:58s} → {sense_of_being(e)}")
 
 # %% [markdown]
-# **결과 읽기.** 대부분 맞게 분류되지만 이 분류기는 표면 어미만 봅니다.
-# "소수는 무한히 많이 존재한다"는 존재적 문장으로 분류되었는데, 이것이 정말 수(number)라는 **대상의 존재**를 주장하는지는 철학적으로 논쟁거리입니다(08장 콰인-퍼트넘 논증).
-# 표면 형식과 논리 형식이 다를 수 있다는 것, 그래서 존재 주장을 정확히 다루려면 **논리 형식으로 번역**해야 한다는 것이 20세기 분석철학의 핵심 교훈이고, 온톨로지 언어(OWL 등)가 논리에 기반한 이유입니다.
+# **Reading the result.** Most sentences are classified correctly, but the classifier only looks at surface words.
+# "There are infinitely many primes" came out existential — but whether it really asserts the **existence of objects** called numbers is a philosophical dispute (the Quine–Putnam argument in chapter 08).
+# Surface form and logical form can differ, so to handle existence claims precisely you have to **translate them into logical form**. That is the core lesson of 20th-century analytic philosophy, and the reason ontology languages such as OWL are built on logic.
 
 # %% [markdown]
-# ## 4. 중세: 본질과 존재의 구별
+# ## 4. The medievals: essence and existence
 #
-# 이슬람 철학자 이븐 시나(아비센나)와 토마스 아퀴나스는 **본질(essence, 무엇임)**과 **존재(existence, 있음)**를 구별했습니다.
+# The Islamic philosopher Ibn Sina (Avicenna) and Thomas Aquinas distinguished **essence (what a thing is)** from **existence (that it is)**.
 #
-# - 본질: 그것이 **무엇인지**. "삼각형은 세 변으로 둘러싸인 평면 도형이다."
-# - 존재: 그것이 **실제로 있는지**.
+# - Essence: **what** it is. "A triangle is a plane figure bounded by three sides."
+# - Existence: whether it **actually is**.
 #
-# 우리는 불사조가 무엇인지(본질) 정확히 알 수 있지만, 그것만으로 불사조가 있는지(존재)는 알 수 없습니다.
+# We can know exactly what a phoenix is (its essence) without that telling us whether there is a phoenix (its existence).
 #
-# 이 구별은 온톨로지 공학에서 거의 그대로 나타납니다.
-# **TBox**(클래스의 정의 = 본질)와 **ABox**(실제 개체의 기록 = 존재)를 나누는 것입니다(14장).
-# `Phoenix ≡ Bird ⊓ ∃rebornFrom.Ashes`라고 정의해 두어도, ABox에 그런 개체가 하나도 없을 수 있습니다.
-# 클래스가 정의되어 있다는 것과 그 클래스에 인스턴스가 있다는 것은 다른 일입니다.
+# This distinction appears almost unchanged in ontology engineering,
+# as the split between the **TBox** (definitions of classes = essence) and the **ABox** (records of actual individuals = existence) (chapter 14).
+# You can define `Phoenix ≡ Bird ⊓ ∃rebornFrom.Ashes` and still have no such individual in the ABox.
+# A class being defined and that class having instances are two different things.
 
 # %% [markdown]
-# ## 5. 칸트: "존재는 실재적 술어가 아니다"
+# ## 5. Kant: "Being is not a real predicate"
 #
-# 안셀무스의 존재론적 신 증명은 대략 이렇습니다.
-# "신은 그보다 더 큰 것을 생각할 수 없는 존재다. 실제로 있는 것이 생각 속에만 있는 것보다 크다. 그러므로 신은 실제로 있다."
+# Anselm's ontological proof of God goes roughly like this:
+# "God is that than which nothing greater can be thought. What really exists is greater than what exists only in thought. Therefore God really exists."
 #
-# 칸트는 이 논증의 숨은 가정, 즉 **'있다'가 '전능하다', '선하다' 같은 술어(성질)의 하나라는 가정**을 공격했습니다.
+# Kant attacked the argument's hidden assumption: **that "exists" is a predicate (a property) like "omnipotent" or "good"**.
 #
-# > 현실의 100탈러는 가능한 100탈러보다 단 한 푼도 더 많지 않다.
+# > A hundred real thalers contain not a penny more than a hundred possible thalers.
 #
-# 100탈러라는 개념에 '있음'을 더해도 개념의 내용은 바뀌지 않습니다.
-# '있다'는 사물의 성질 목록에 하나를 추가하는 것이 아니라, **그 개념에 해당하는 것이 세계에 있다고 놓는 것**입니다.
+# Adding "exists" to the concept of a hundred thalers does not change the content of the concept.
+# "Exists" does not add one more item to a thing's list of properties; it **posits that something falling under the concept is in the world**.
 #
-# 프레게와 러셀은 이것을 논리로 정리합니다. 존재는 **1차 술어가 아니라 양화사(∃)**로 표현됩니다.
-# "말이 있다"는 *Exists(말)*이 아니라 **∃x Horse(x)** — "말인 무언가가 있다"입니다.
+# Frege and Russell put this into logic. Existence is expressed **not by a first-order predicate but by a quantifier (∃)**.
+# "There are horses" is not *Exists(horse)* but **∃x Horse(x)** — "something is a horse".
 #
-# ### 실습 2: 존재를 술어로 모델링하면 생기는 일
+# ### Practice 2: what happens when you model existence as a predicate
 #
-# 존재를 하나의 속성 `exists=True/False`로 다루는 데이터 모델과, 존재를 **목록에 들어 있음**(양화의 영역)으로 다루는 모델을 비교해 봅시다.
+# Compare a data model that treats existence as an attribute `exists=True/False` with one that treats existence as **being in the list** (being in the domain of quantification).
 
 # %%
-# 모델 A: '존재'를 다른 속성들과 똑같은 하나의 속성으로 둔다
+# Model A: treat 'existence' as one more attribute like any other
 model_A = [
     {"name": "saw1",    "kind": "WireSaw", "exists": True},
-    {"name": "saw_new", "kind": "WireSaw", "exists": False},   # 구매 예정인 톱
+    {"name": "saw_new", "kind": "WireSaw", "exists": False},   # a saw we plan to buy
     {"name": "unicorn", "kind": "Animal",  "exists": False},
 ]
 wire_saws_A = [r["name"] for r in model_A if r["kind"] == "WireSaw"]
-print("[모델 A] 와이어 톱 목록:", wire_saws_A)
-print("[모델 A] '와이어 톱은 몇 대인가?' →", len(wire_saws_A), "대  (존재하지 않는 톱까지 셌다!)")
+print("[Model A] wire saws:", wire_saws_A)
+print("[Model A] 'How many wire saws?' →", len(wire_saws_A), " (it counted a saw that doesn't exist!)")
 
 # %% [markdown]
-# 모델 A에서는 "와이어 톱이 몇 대냐"고 물을 때마다 `exists == True` 조건을 잊지 않고 붙여야 합니다.
-# 하나라도 빠뜨리면 존재하지 않는 대상이 통계에 섞입니다.
-# 더 근본적으로, `saw_new`는 **무엇에 대한 기록**입니까? 없는 톱에 대한 기록이라면, 그 '없는 톱'은 어떤 의미로든 영역 안에 '있는' 것처럼 취급되고 있습니다.
-# 칸트가 지적한 혼동, 그리고 다음에 볼 마이농의 문제가 데이터 모델에 그대로 들어온 것입니다.
+# In model A, every time you ask "how many wire saws?" you must remember to add `exists == True`.
+# Forget it once and non-existent objects slip into your statistics.
+# More fundamentally, **what is `saw_new` a record of?** If it is a record of a saw that doesn't exist, that "non-existent saw" is being treated as if it were, in some sense, in the domain.
+# The confusion Kant pointed out, and Meinong's problem (below), have walked straight into the data model.
 
 # %%
-# 모델 B: 영역(domain)에는 실제로 있는 것만 넣는다.
-#        '구매 예정'은 톱이 아니라 톱에 관한 '계획'이라는 다른 종류의 대상으로 둔다.
+# Model B: put only what actually exists into the domain.
+#          'planned purchase' is not a saw but a different kind of object: a plan about saws.
 domain_B = {
     "saw1": {"kind": "WireSaw"},
     "plan_2027_01": {"kind": "PurchasePlan", "about_kind": "WireSaw", "quantity": 1},
 }
 wire_saws_B = [n for n, r in domain_B.items() if r["kind"] == "WireSaw"]
 plans_B = [n for n, r in domain_B.items() if r["kind"] == "PurchasePlan"]
-print("[모델 B] 와이어 톱 목록:", wire_saws_B, "→", len(wire_saws_B), "대")
-print("[모델 B] 계획 목록:", plans_B, "(계획은 실제로 있는 것이다. 그것이 가리키는 톱은 아직 없다.)")
+print("[Model B] wire saws:", wire_saws_B, "→", len(wire_saws_B))
+print("[Model B] plans:", plans_B, "(the plan really exists; the saw it is about does not yet)")
 
 # %% [markdown]
-# 모델 B는 **존재를 '영역에 속함'으로** 표현합니다(프레게·러셀·콰인의 방식).
-# 존재하지 않는 톱은 영역에 없고, 그 대신 **실제로 존재하는 계획 문서**가 영역에 있습니다.
-# 17장에서 볼 BFO는 이런 계획·설계도를 '정보 개체(information content entity)'라는 범주로 따로 둡니다.
+# Model B expresses **existence as membership in the domain** (the Frege–Russell–Quine way).
+# The non-existent saw is not in the domain; instead, **a plan document that really exists** is.
+# BFO, which we meet in chapter 17, puts plans and blueprints like this in a separate category, the "information content entity".
 #
-# **교훈**: "있지 않은 것"을 기록하고 싶을 때는, 대개 **그것에 관한 무언가(계획, 이야기, 주장, 요구사항)**가 실제로 있는 것입니다. 그것을 대상으로 세우십시오.
+# **Lesson**: when you want to record "something that isn't", usually **something about it (a plan, a story, a claim, a requirement)** really exists. Make that the object.
 
 # %% [markdown]
-# ## 6. 20세기: 존재 질문은 어떻게 대답되는가
+# ## 6. The 20th century: how is the existence question answered?
 #
-# 20세기 분석철학에서는 존재 질문에 **어떻게 답할 수 있는가** 자체가 쟁점이 됩니다.
+# In 20th-century analytic philosophy, **how one can answer** existence questions itself becomes the issue.
 #
-# - **마이농(Meinong)**: "황금산", "둥근 사각형"처럼 존재하지 않는 대상도 어떤 의미에서 '대상'이다. 존재(existence)하지 않아도 '성립(subsistence)'하거나 그냥 대상일 수 있다.
-# - **러셀(Russell)**: 기술 이론으로 마이농의 대상들을 제거한다. "현재 프랑스 왕은 대머리다" = "현재 프랑스 왕인 것이 정확히 하나 있고, 그것은 대머리다" → 거짓. 존재하지 않는 대상을 가정할 필요가 없다. → 08장
-# - **콰인(Quine)**: "존재한다는 것은 변항의 값이 되는 것이다." 이론이 무엇에 **개입**하는지는 그 이론의 양화사가 무엇을 값으로 요구하는지 보면 안다. → 08장
-# - **카르나프(Carnap)**: "수는 있는가?" 같은 질문은 두 종류다. 수 언어 **안에서** 묻는 내부 질문(소수는 있는가? → 있다, 사소함)과, 그 언어 틀을 **받아들일지** 묻는 외부 질문(이건 사실 문제가 아니라 실용적 선택).
+# - **Meinong**: non-existent objects like "the golden mountain" or "the round square" are still "objects" in some sense. Without existing, they can subsist, or simply be objects.
+# - **Russell**: eliminates Meinong's objects with his theory of descriptions. "The present king of France is bald" = "there is exactly one present king of France, and he is bald" → false. No need to posit non-existent objects. → chapter 08
+# - **Quine**: "To be is to be the value of a variable." What a theory is **committed** to can be read off from what its quantifiers need as values. → chapter 08
+# - **Carnap**: "Are there numbers?" is two questions. An internal question asked **inside** the number language (are there primes? → yes, trivially), and an external question about whether to **adopt** that linguistic framework at all (not a factual question but a practical choice).
 #
-# 카르나프의 구분은 공학 온톨로지와 특히 잘 맞습니다.
-# 온톨로지를 설계할 때 "사건을 대상으로 칠까?"는 형이상학적 사실 문제라기보다 **표현력과 유지 비용을 저울질하는 선택**인 경우가 많습니다.
-# 반면 17장의 BFO처럼 **실재론**을 표방하는 상위 온톨로지는 "우리는 실제로 있는 종류만 넣는다"고 말합니다.
-# 이 긴장은 레포 전체에 걸쳐 계속 나타납니다.
+# Carnap's distinction fits engineering ontology particularly well.
+# When you design an ontology, "should events be objects?" is usually less a metaphysical question of fact than **a choice weighing expressiveness against maintenance cost**.
+# By contrast, a **realist** upper ontology like BFO (chapter 17) says "we include only the kinds that really exist".
+# This tension runs through the whole repo.
 
 # %% [markdown]
-# ### 실습 3: 입장에 따라 달라지는 존재 목록
+# ### Practice 3: inventories that change with your stance
 #
-# 같은 '후보 대상' 목록을 두고, 철학적 입장마다 무엇을 '있다'고 인정하는지 계산해 봅시다.
-# 이것은 실제로 온톨로지 설계 회의에서 일어나는 일의 축소판입니다.
+# Take one list of "candidate objects" and compute which ones each philosophical stance accepts as existing.
+# This is a scaled-down version of what actually happens in ontology design meetings.
 
 # %%
 candidates = {
-    "와이어 톱 saw1":          {"concrete": True,  "abstract": False, "event": False, "fictional": False, "property": False},
-    "숫자 7":                   {"concrete": False, "abstract": True,  "event": False, "fictional": False, "property": False},
-    "빨강(보편자)":             {"concrete": False, "abstract": True,  "event": False, "fictional": False, "property": True},
-    "saw1의 무게(이 개별 성질)": {"concrete": True,  "abstract": False, "event": False, "fictional": False, "property": True},
-    "12월 1일의 절단 작업":     {"concrete": True,  "abstract": False, "event": True,  "fictional": False, "property": False},
-    "셜록 홈스":                {"concrete": False, "abstract": False, "event": False, "fictional": True,  "property": False},
+    "wire saw saw1":                      {"concrete": True,  "abstract": False, "event": False, "fictional": False, "property": False},
+    "the number 7":                       {"concrete": False, "abstract": True,  "event": False, "fictional": False, "property": False},
+    "redness (universal)":                {"concrete": False, "abstract": True,  "event": False, "fictional": False, "property": True},
+    "saw1's weight (this very property)": {"concrete": True,  "abstract": False, "event": False, "fictional": False, "property": True},
+    "the cutting job on Dec 1":           {"concrete": True,  "abstract": False, "event": True,  "fictional": False, "property": False},
+    "Sherlock Holmes":                    {"concrete": False, "abstract": False, "event": False, "fictional": True,  "property": False},
 }
 
 stances = {
-    # 입장 이름: 후보를 받아들이는 조건
-    "엄격한 유명론자":   lambda c: c["concrete"] and not c["event"] and not c["property"],
-    "트로프 이론가":     lambda c: c["concrete"],                          # 개별 성질, 사건도 구체적이면 인정
-    "플라톤적 실재론자": lambda c: c["concrete"] or c["abstract"],
-    "데이비슨주의자":    lambda c: (c["concrete"] and not c["property"]) or c["event"],
-    "마이농주의자":      lambda c: True,                                    # 모든 대상을 '대상'으로
+    # stance: condition for accepting a candidate
+    "strict nominalist":  lambda c: c["concrete"] and not c["event"] and not c["property"],
+    "trope theorist":     lambda c: c["concrete"],                          # accepts particular properties and events if concrete
+    "Platonic realist":   lambda c: c["concrete"] or c["abstract"],
+    "Davidsonian":        lambda c: (c["concrete"] and not c["property"]) or c["event"],
+    "Meinongian":         lambda c: True,                                    # every object is an 'object'
 }
 
 for stance, accept in stances.items():
     inventory = [name for name, c in candidates.items() if accept(c)]
-    print(f"{stance:10s} ({len(inventory)}개): {inventory}")
+    print(f"{stance:18s} ({len(inventory)}): {inventory}")
 
 # %% [markdown]
-# **결과 읽기.**
-# - 엄격한 유명론자는 구체적인 '물건'만 인정합니다. 이 입장으로 데이터를 설계하면 "절단 작업"이나 "무게 값"을 독립 대상으로 둘 수 없고, 모두 물건의 속성 칸으로 밀어 넣어야 합니다.
-# - 데이비슨주의자는 사건을 대상으로 인정합니다. 그러면 "작업 op1은 saw1을 썼고, 대상은 pipe7이고, 12월 1일에 시작했다"처럼 사건에 여러 정보를 매달 수 있습니다(11장, 21장에서 이 방식의 위력을 봅니다).
-# - 마이농주의자는 셜록 홈스도 대상으로 둡니다. 소설 데이터베이스라면 이게 맞는 선택일 수 있습니다!
+# **Reading the result.**
+# - The strict nominalist accepts only concrete "things". Design data from this stance and you cannot have "cutting job" or "weight value" as independent objects; everything gets pushed into attribute columns of things.
+# - The Davidsonian accepts events as objects. Then you can hang lots of information on an event: "job op1 used saw1, targeted pipe7, and started on Dec 1" (chapters 11 and 21 show how powerful this is).
+# - The Meinongian keeps Sherlock Holmes as an object too. For a database of novels, that might be the right choice!
 #
-# 어느 입장이 '옳은가'는 철학의 문제지만, **어느 입장을 택했는지 명시하지 않으면** 같은 회사 안의 두 시스템이 서로 다른 존재 목록을 가정하게 되고, 데이터를 합칠 때 문제가 터집니다.
-# 이것이 다음 장의 주제, **"개념화를 명시적으로 명세한다"**는 공학적 온톨로지의 출발점입니다.
+# Which stance is "right" is a philosophical question. But **if you don't state which stance you took**, two systems in the same company end up assuming different inventories, and things break when you merge their data.
+# That is the starting point of engineering ontology and the topic of the next chapter: **"an explicit specification of a conceptualization"**.
 
 # %% [markdown]
-# ## 핵심 정리
+# ## Key points
 #
-# 1. 존재론은 **무엇이 있는가**(존재 질문)와 **어떤 종류로 나뉘는가**(범주 질문)를 묻는다.
-# 2. 파르메니데스는 "없는 것에 대해 말하기"의 문제를 남겼다. 데이터에서는 "계획된 것, 허구의 것을 어떻게 기록하나"로 나타난다.
-# 3. 아리스토텔레스: '있음'은 여러 뜻으로 말해지지만 **실체**를 중심으로 한다. 한국어 '있다/이다'의 구분이 그 일부를 보여 준다.
-# 4. 본질과 존재의 구별은 **TBox(정의)와 ABox(실제 개체)**의 구별로 이어진다.
-# 5. 칸트·프레게: 존재는 성질이 아니라 **양화(∃)**다. 데이터 모델에 `exists` 칸을 두는 대신, 영역에 넣을지 말지를 정하라.
-# 6. 철학적 입장마다 존재 목록이 다르다. 공학 온톨로지는 **어떤 목록을 택했는지 명시**해야 한다.
+# 1. Ontology asks **what there is** (the existence question) and **into what kinds it divides** (the category question).
+# 2. Parmenides left us the problem of "talking about what is not". In data it shows up as "how do I record planned or fictional things?"
+# 3. Aristotle: being is said in many ways, but centered on **substance**.
+# 4. The essence/existence distinction leads to the distinction between the **TBox (definitions) and the ABox (actual individuals)**.
+# 5. Kant and Frege: existence is not a property but **quantification (∃)**. Instead of an `exists` column, decide whether a thing goes into the domain.
+# 6. Different stances give different inventories. An engineering ontology must **state which inventory it chose**.
 #
-# ## 생각해 볼 질문
+# ## Questions to think about
 #
-# 1. 우리 회사(또는 내가 쓰는) 업무 시스템은 '사건'을 독립 대상으로 다루는가, 아니면 물건의 속성으로 다루는가? 어느 쪽이 더 자연스러운 업무가 있는가?
-# 2. "삭제된 고객 기록"은 무엇에 대한 기록인가? 고객은 여전히 영역 안에 있는가?
-# 3. 카르나프의 내부/외부 질문 구분을 받아들이면, 온톨로지 설계의 논쟁은 모두 '실용적 선택'이 되는가? BFO 같은 실재론 온톨로지는 이에 어떻게 답할까?
+# 1. Does the business system you use treat events as independent objects, or as attributes of things? Are there tasks where one is more natural?
+# 2. What is a "deleted customer record" a record of? Is the customer still in the domain?
+# 3. If you accept Carnap's internal/external distinction, do all ontology design debates become "practical choices"? How would a realist ontology such as BFO respond?
 #
-# ## 연습문제
+# ## Exercises
 #
-# **문제 1-1.** `sense_of_being`이 틀리게 분류하는 한국어 문장을 세 개 찾고, 규칙을 고쳐 보세요. (예: "그는 집에 있다"는 존재적일까, 위치를 말하는 술어적 문장일까?)
+# **Exercise 1-1.** Find three English sentences that `sense_of_being` gets wrong and fix the rules. (For example: is "He is at home" existential, or a predicative sentence about location?)
 #
-# **문제 1-2.** `candidates`에 "구매 예정 톱의 사양서", "와이어 톱이라는 종(種)", "공허(빈 공간)"를 추가하고, 각 입장이 이것들을 받아들이도록(또는 거부하도록) 속성 값을 정한 뒤 결과를 비교하세요. 속성 값을 정하는 과정에서 어떤 판단이 필요했는지 적어 보세요.
+# **Exercise 1-2.** Add "the spec sheet of the saw we plan to buy", "the species *wire saw*" and "the void (empty space)" to `candidates`, set attribute values so that each stance accepts or rejects them, and compare the results. Write down what judgments you had to make while setting the values.
 
 # %%
-# 문제 1-1, 1-2 풀이 공간
+# Space for exercises 1-1 and 1-2

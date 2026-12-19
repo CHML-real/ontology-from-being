@@ -9,33 +9,33 @@
 # ---
 
 # %% [markdown]
-# # 16. 타블로 추론기 직접 구현하기 — 모형을 만들어 보며 증명하기
+# # 16. Implementing a tableau reasoner — proving by trying to build a model
 #
-# **학습 목표**
-# - 타블로(tableau) 알고리즘의 발상, 즉 **"만족시키는 모형을 실제로 만들어 보고, 실패하면 불가능"**을 이해한다.
-# - ALC의 확장 규칙(⊓, ⊔, ∃, ∀)과 **충돌(clash)**, **분기와 되추적(backtracking)**을 구현한다.
-# - TBox 공리를 다룰 때 무한히 커지는 문제를 **차단(blocking)**으로 해결하는 원리를 안다.
-# - 포섭 검사를 만족 불가능성 검사로 바꿔 수행하고(C ⊑ D ⟺ C ⊓ ¬D 불가능), 완성된 타블로에서 **모형을 꺼내** 13장의 해석기로 검증한다.
+# **Learning goals**
+# - Understand the idea of the tableau algorithm: **"actually try to build a satisfying model; if that fails, it's impossible"**.
+# - Implement ALC's expansion rules (⊓, ⊔, ∃, ∀), **clashes**, and **branching with backtracking**.
+# - Know how **blocking** solves the problem of endless growth when handling TBox axioms.
+# - Perform subsumption checks as unsatisfiability checks (C ⊑ D ⟺ C ⊓ ¬D unsatisfiable), and **extract a model** from a finished tableau to verify it with chapter 13's evaluator.
 #
 # ---
 #
-# ## 들어가며
+# ## Introduction
 #
-# 15장의 EL 분류기는 사실을 더하기만 했습니다. EL에는 "이것 **또는** 저것"(⊔)과 부정이 없어서 가능했습니다.
-# 그런데 ALC에서는 "A ⊔ B인 것이 있다"면 A일 수도 B일 수도 있습니다. 어느 쪽인지 모르니 **경우를 나눠** 따져야 합니다.
+# Chapter 15's EL classifier only ever added facts. That worked because EL has no "this **or** that" (⊔) and no negation.
+# In ALC, if "there is something that is A ⊔ B", it might be A or it might be B. We don't know which, so we have to **split into cases**.
 #
-# 타블로 알고리즘은 이렇게 생각합니다.
-# > 개념 C가 만족 가능한지 알고 싶다. 그러면 C의 인스턴스 x를 하나 가정하고, C가 요구하는 것을 하나씩 **만들어 나가 보자**.
-# > 끝까지 모순 없이 만들어지면 그것이 모형이고, C는 만족 가능하다.
-# > 어떤 경우를 택해도 모순에 부딪히면 C는 만족 불가능하다.
+# The tableau algorithm thinks like this:
+# > I want to know whether concept C is satisfiable. So let's assume one instance x of C and **build up**, one by one, what C requires.
+# > If it can be built to the end without contradiction, that is a model, and C is satisfiable.
+# > If every choice of cases runs into a contradiction, C is unsatisfiable.
 #
-# 12장에서 "Γ ⊨ φ ⟺ Γ ∪ {¬φ}가 만족 불가능"이라고 했습니다. 타블로는 이 오른쪽을 **반례 모형을 만들려는 시도**로 검사합니다. 반례를 만들 수 없으면 함축이 증명됩니다.
-# HermiT, Pellet, FaCT++ 같은 OWL DL 추론기가 모두 이 방식의 정교한 변형입니다(24장에서 HermiT를 써 봅니다).
+# Chapter 12 said "Γ ⊨ φ ⟺ Γ ∪ {¬φ} is unsatisfiable". The tableau checks the right-hand side by **trying to build a counter-model**. If no counter-model can be built, the entailment is proved.
+# OWL DL reasoners such as HermiT, Pellet and FaCT++ are all sophisticated variants of this method (we use HermiT in chapter 24).
 
 # %% [markdown]
-# ## 1. 준비: 개념 표현과 NNF
+# ## 1. Setup: concept representation and NNF
 #
-# 13장의 개념 표현을 튜플로 간단히 다시 정의합니다. 타블로는 **부정 정규형(NNF)**에서 동작하므로 변환 함수도 함께 둡니다.
+# We redefine chapter 13's concept representation compactly as tuples. The tableau works on **negation normal form (NNF)**, so we include the conversion too.
 
 # %%
 def atom(n): return ("atom", n)
@@ -79,44 +79,44 @@ def show(C):
     if k == "only": return f"∀{C[1]}.{show(C[2])}"
 
 # %% [markdown]
-# ## 2. 타블로의 구성 요소
+# ## 2. The parts of a tableau
 #
-# **완성 그래프(completion graph)**: 노드는 모형의 '대상', 간선은 역할 관계입니다.
-# 각 노드 x는 **라벨 L(x)**(x가 속해야 하는 개념들의 집합)을 가집니다.
+# **Completion graph**: nodes are the model's "objects", edges are role relations.
+# Each node x has a **label L(x)** (the set of concepts x must belong to).
 #
-# 처음에는 노드 x₀ 하나, L(x₀) = {C}에서 시작해 다음 **확장 규칙**을 적용합니다.
+# Start from one node x₀ with L(x₀) = {C} and apply the following **expansion rules**.
 #
-# | 규칙 | 조건 | 동작 |
+# | Rule | Condition | Action |
 # |---|---|---|
-# | ⊓-규칙 | C₁ ⊓ C₂ ∈ L(x) | C₁, C₂를 L(x)에 추가 |
-# | ⊔-규칙 | C₁ ⊔ C₂ ∈ L(x), 둘 다 아직 없음 | **분기**: C₁을 넣은 세계와 C₂를 넣은 세계를 따로 시도 |
-# | ∃-규칙 | ∃r.C ∈ L(x), x에 C인 r-후계가 없음 | 새 노드 y를 만들고 x →r→ y, L(y) = {C} |
-# | ∀-규칙 | ∀r.C ∈ L(x), x →r→ y | C를 L(y)에 추가 |
-# | TBox 규칙 | 공리 C ⊑ D가 있음 | 모든 노드에 ¬C ⊔ D를 추가 (내재화) |
+# | ⊓-rule | C₁ ⊓ C₂ ∈ L(x) | add C₁, C₂ to L(x) |
+# | ⊔-rule | C₁ ⊔ C₂ ∈ L(x), neither present yet | **branch**: try a world with C₁ and a world with C₂ separately |
+# | ∃-rule | ∃r.C ∈ L(x), x has no r-successor that is C | create a new node y, x →r→ y, L(y) = {C} |
+# | ∀-rule | ∀r.C ∈ L(x), x →r→ y | add C to L(y) |
+# | TBox rule | axiom C ⊑ D present | add ¬C ⊔ D to every node (internalization) |
 #
-# **충돌(clash)**: 어떤 노드에 A와 ¬A가 함께 있거나, ⊥가 있으면 그 시도는 실패입니다.
+# **Clash**: if a node contains both A and ¬A, or ⊥, that attempt fails.
 #
-# 모든 분기가 충돌로 끝나면 → **만족 불가능**. 충돌 없이 더 적용할 규칙이 없는 상태에 도달하면 → **만족 가능**(그 그래프가 모형).
+# If every branch ends in a clash → **unsatisfiable**. If we reach a state with no clash and no applicable rule → **satisfiable** (the graph is a model).
 
 # %% [markdown]
-# ## 3. 차단(blocking): 무한 루프 막기
+# ## 3. Blocking: preventing infinite loops
 #
-# TBox에 "모든 사람은 사람인 부모가 있다"(Human ⊑ ∃hasParent.Human)가 있다고 합시다.
-# x₀가 Human이면 ∃-규칙으로 부모 x₁을 만들고, x₁도 Human이니 x₂를 만들고 … **끝없이** 노드가 생깁니다.
+# Suppose the TBox contains "every human has a parent who is human" (Human ⊑ ∃hasParent.Human).
+# If x₀ is Human, the ∃-rule creates a parent x₁; x₁ is also Human, so we create x₂ … nodes appear **forever**.
 #
-# 해결책: 새 노드 y의 라벨이 **조상 노드 z의 라벨에 포함**되면(L(y) ⊆ L(z)), y는 z와 '같은 처지'이므로 더 확장하지 않습니다. 이것을 **차단**이라고 합니다.
-# 모형을 만들 때는 y에서 나가야 할 간선을 z에서 나가는 간선으로 대신하면 됩니다(무한 사슬을 순환으로 접음).
-# ALC에서는 이 **부분집합 차단**만으로 알고리즘이 반드시 끝나고, 결과도 올바르다는 것이 증명되어 있습니다.
+# Solution: if a new node y's label is **contained in the label of an ancestor z** (L(y) ⊆ L(z)), y is "in the same situation" as z, so we don't expand it further. This is called **blocking**.
+# When building the model, the edges that should leave y are replaced by the edges leaving z (folding the infinite chain into a cycle).
+# For ALC it has been proved that this **subset blocking** alone guarantees termination and correct results.
 
 # %% [markdown]
-# ## 4. 실습 1: ALC 타블로 구현
+# ## 4. Practice 1: implementing an ALC tableau
 
 # %%
 import copy
 
 class Tableau:
     def __init__(self, tbox=(), trace=False):
-        # TBox 공리 C ⊑ D 를 ¬C ⊔ D 로 바꿔 둔다 (모든 노드가 만족해야 함)
+        # turn TBox axioms C ⊑ D into ¬C ⊔ D (every node must satisfy them)
         self.tbox_concepts = [nnf(disj(neg(c), d)) for (c, d) in tbox]
         self.trace = trace
         self.steps = 0
@@ -128,23 +128,23 @@ class Tableau:
     def satisfiable(self, C):
         state = {
             "labels": {0: {nnf(C)} | set(self.tbox_concepts)},
-            "edges": [],          # (부모, 역할, 자식)
+            "edges": [],          # (parent, role, child)
             "parent": {0: None},
             "next": 1,
         }
-        self.log(0, f"시작: x0 : {show(nnf(C))}")
+        self.log(0, f"start: x0 : {show(nnf(C))}")
         result = self._expand(state, 0)
         self.model_state = result
         return result is not None
 
-    # -------- 보조 함수 --------
+    # -------- helpers --------
     @staticmethod
     def clash(labels):
         for x, L in labels.items():
             if BOT in L: return x, "⊥"
             for c in L:
                 if c[0] == "atom" and neg(c) in L:
-                    return x, f"{c[1]} 와 ¬{c[1]}"
+                    return x, f"{c[1]} and ¬{c[1]}"
         return None
 
     @staticmethod
@@ -156,53 +156,53 @@ class Tableau:
 
     def blocked(self, state, x):
         if not self.tbox_concepts:
-            return False          # TBox가 없으면 ALC 타블로는 차단 없이도 끝난다 (8-1절 참고)
-        for a in [x] + self.ancestors(state, x):        # x 자신이나 조상이 차단되었으면 차단
+            return False          # without a TBox, the ALC tableau terminates without blocking (see section 8-1)
+        for a in [x] + self.ancestors(state, x):        # blocked if x itself or an ancestor is blocked
             for z in self.ancestors(state, a):
                 if state["labels"][a] <= state["labels"][z]:
                     return True
         return False
 
-    # -------- 확장 --------
+    # -------- expansion --------
     def _expand(self, state, depth):
         self.steps += 1
         c = self.clash(state["labels"])
         if c:
-            self.log(depth, f"✘ 충돌: x{c[0]} 에 {c[1]}")
+            self.log(depth, f"✘ clash: x{c[0]} has {c[1]}")
             return None
         L = state["labels"]
 
-        # ⊓-규칙
+        # ⊓-rule
         for x in list(L):
             for C in list(L[x]):
                 if C[0] == "and" and not (C[1] in L[x] and C[2] in L[x]):
                     L[x] |= {C[1], C[2]}
-                    self.log(depth, f"⊓: x{x} 에 {show(C[1])}, {show(C[2])} 추가")
+                    self.log(depth, f"⊓: add {show(C[1])}, {show(C[2])} to x{x}")
                     return self._expand(state, depth)
 
-        # ∀-규칙
+        # ∀-rule
         for (p, r, ch) in state["edges"]:
             for C in list(L[p]):
                 if C[0] == "only" and C[1] == r and C[2] not in L[ch]:
                     L[ch].add(C[2])
-                    self.log(depth, f"∀: x{p} 의 {show(C)} → x{ch} 에 {show(C[2])} 추가")
+                    self.log(depth, f"∀: {show(C)} of x{p} → add {show(C[2])} to x{ch}")
                     return self._expand(state, depth)
 
-        # ⊔-규칙 (분기)
+        # ⊔-rule (branching)
         for x in list(L):
             for C in list(L[x]):
                 if C[0] == "or" and C[1] not in L[x] and C[2] not in L[x]:
                     for choice in (C[1], C[2]):
-                        self.log(depth, f"⊔: x{x} 의 {show(C)} → {show(choice)} 를 시도")
+                        self.log(depth, f"⊔: {show(C)} of x{x} → try {show(choice)}")
                         branch = copy.deepcopy(state)
                         branch["labels"][x].add(choice)
                         res = self._expand(branch, depth + 1)
                         if res is not None:
                             return res
-                    self.log(depth, f"   두 선택 모두 실패 → 되추적")
+                    self.log(depth, f"   both choices failed → backtrack")
                     return None
 
-        # ∃-규칙 (차단되지 않은 노드에서만)
+        # ∃-rule (only on nodes that are not blocked)
         for x in sorted(L):
             if self.blocked(state, x):
                 continue
@@ -215,57 +215,57 @@ class Tableau:
                     L[y] = {filler} | set(self.tbox_concepts)
                     state["parent"][y] = x
                     state["edges"].append((x, r, y))
-                    self.log(depth, f"∃: x{x} 의 {show(C)} → 새 노드 x{y} : {show(filler)}")
+                    self.log(depth, f"∃: {show(C)} of x{x} → new node x{y} : {show(filler)}")
                     return self._expand(state, depth)
 
-        self.log(depth, "✔ 더 적용할 규칙 없음 → 모형 완성")
+        self.log(depth, "✔ no more applicable rules → model complete")
         return state
 
-    # -------- 포섭: C ⊑ D ⟺ C ⊓ ¬D 만족 불가능 --------
+    # -------- subsumption: C ⊑ D ⟺ C ⊓ ¬D unsatisfiable --------
     def subsumes(self, C, D):
         return not self.satisfiable(conj(C, neg(D)))
 
 # %% [markdown]
-# ## 5. 실습 2: 만족 가능성 — 추론 과정 따라가기
+# ## 5. Practice 2: satisfiability — following the reasoning
 #
-# `trace=True`로 두면 각 규칙 적용이 출력됩니다. 첫 예는 만족 가능한 개념입니다.
-# "와이어를 부분으로 가지고, 부분은 모두 금속인 것"
+# With `trace=True`, each rule application is printed. The first example is a satisfiable concept:
+# "has a wire as a part, and all its parts are metal"
 
 # %%
 Wire, Metal, Diamond = atom("Wire"), atom("Metal"), atom("Diamond")
 T = Tableau(trace=True)
 C1 = conj(some("hasPart", Wire), only("hasPart", Metal))
-print("만족 가능?", T.satisfiable(C1))
+print("satisfiable?", T.satisfiable(C1))
 
 # %% [markdown]
-# x0에서 ∃hasPart.Wire 때문에 x1이 생기고, ∀hasPart.Metal 때문에 x1에 Metal이 추가됐습니다. 충돌 없이 끝났으므로 모형이 있습니다: "금속 와이어를 부분으로 가진 것".
+# ∃hasPart.Wire at x0 created x1, and ∀hasPart.Metal added Metal to x1. It finished without a clash, so there is a model: "something with a metal wire as a part".
 #
-# 이번에는 만족 불가능한 개념입니다. "다이아몬드 부분이 있는데, 모든 부분은 다이아몬드가 아니다."
+# Now an unsatisfiable concept: "has a diamond part, but none of its parts is diamond."
 
 # %%
 T = Tableau(trace=True)
 C2 = conj(some("hasPart", Diamond), only("hasPart", neg(Diamond)))
-print("만족 가능?", T.satisfiable(C2))
+print("satisfiable?", T.satisfiable(C2))
 
 # %% [markdown]
-# x1에 Diamond와 ¬Diamond가 함께 생겨 충돌했고, 다른 선택지가 없으므로 만족 불가능입니다.
+# x1 got both Diamond and ¬Diamond and clashed; there are no other choices, so it is unsatisfiable.
 #
-# 세 번째는 **분기**가 필요한 경우입니다. "와이어이거나 풀리인 부분이 있고, 부분은 모두 와이어가 아니다."
+# The third needs **branching**: "has a part that is a wire or a pulley, and none of its parts is a wire."
 
 # %%
 T = Tableau(trace=True)
 Pulley = atom("Pulley")
 C3 = conj(some("hasPart", disj(Wire, Pulley)), only("hasPart", neg(Wire)))
-print("만족 가능?", T.satisfiable(C3))
+print("satisfiable?", T.satisfiable(C3))
 
 # %% [markdown]
-# x1에서 ⊔-규칙이 Wire를 먼저 시도했다가 ¬Wire와 충돌하자 **되추적**해서 Pulley를 시도했고, 그쪽은 성공했습니다. "풀리 부분을 가진 것"이 모형입니다.
-# EL에는 이런 분기가 없어서 다항 시간이 가능했고, ALC에서는 분기가 지수적으로 늘어날 수 있어 어려워집니다(PSPACE-완전).
+# At x1 the ⊔-rule tried Wire first, clashed with ¬Wire, then **backtracked** and tried Pulley, which succeeded. "Something with a pulley part" is the model.
+# EL has no branching like this, which is why it runs in polynomial time; in ALC branches can multiply exponentially, which makes it hard (PSPACE-complete).
 
 # %% [markdown]
-# ## 6. 실습 3: 포섭 검사
+# ## 6. Practice 3: subsumption checks
 #
-# C ⊑ D인지 알려면 C ⊓ ¬D가 만족 불가능한지 봅니다. 13장에서 무작위 해석으로 '추측'했던 법칙들을 이제 **증명**할 수 있습니다.
+# To know whether C ⊑ D, check whether C ⊓ ¬D is unsatisfiable. The laws we "guessed" with random interpretations in chapter 13 can now be **proved**.
 
 # %%
 A, B = atom("A"), atom("B")
@@ -278,29 +278,29 @@ checks = {
     "∀r.(A ⊔ B) ⊑ ∀r.A ⊔ ∀r.B": (only("r", disj(A, B)), disj(only("r", A), only("r", B))),
 }
 for name, (C, D) in checks.items():
-    print(f"{name:28s} → {'참 (증명됨)' if T.subsumes(C, D) else '거짓 (반례 모형 있음)'}")
+    print(f"{name:28s} → {'true (proved)' if T.subsumes(C, D) else 'false (counter-model exists)'}")
 
 # %% [markdown]
-# 세 번째 줄이 흥미롭습니다. "부분이 모두 A이고 B인 부분이 있으면, A이면서 B인 부분이 있다" — ∀와 ∃가 만나 같은 후계에 A와 B가 모두 붙기 때문에 참입니다.
-# 13장에서는 무작위 해석 2000개로 '반례 없음'을 확인했을 뿐이지만, 타블로는 모든 가능성을 체계적으로 따져 **확정**합니다.
+# The third line is interesting. "If all parts are A and there is a B part, then there is a part that is both A and B" — true, because ∀ and ∃ meet and both A and B land on the same successor.
+# Chapter 13 only confirmed "no counterexample" on 2,000 random interpretations; the tableau examines every possibility systematically and **settles** it.
 
 # %% [markdown]
-# ## 7. 실습 4: TBox와 차단
+# ## 7. Practice 4: TBoxes and blocking
 #
-# 이제 TBox 공리를 넣고 추론합니다. 첫 예는 차단이 꼭 필요한 순환 공리입니다.
+# Now we reason with TBox axioms. The first example is a cyclic axiom that needs blocking.
 
 # %%
 Human = atom("Human")
 T = Tableau(tbox=[(Human, some("hasParent", Human))], trace=False)
 print("TBox: Human ⊑ ∃hasParent.Human")
-print("Human은 만족 가능?", T.satisfiable(Human), f"(규칙 적용 {T.steps}회, 노드 {len(T.model_state['labels'])}개)")
-print("부모-자식 간선:", [(f"x{p}", r, f"x{c}") for p, r, c in T.model_state["edges"]])
+print("Is Human satisfiable?", T.satisfiable(Human), f"({T.steps} rule applications, {len(T.model_state['labels'])} nodes)")
+print("parent–child edges:", [(f"x{p}", r, f"x{c}") for p, r, c in T.model_state["edges"]])
 
 # %% [markdown]
-# x0이 Human이라 부모 x1을 만들었고, x1의 라벨이 x0의 라벨과 같아서 x1은 **차단**되었습니다. 그래서 노드 두 개로 끝났습니다.
-# 모형은 "x1의 부모는 다시 x1(또는 x0와 같은 처지의 누군가)"로 순환을 접어서 만듭니다. 무한한 조상 사슬을 유한하게 표현한 것입니다.
+# x0 is Human, so a parent x1 was created; x1's label equals x0's, so x1 was **blocked**. That's why it finished with two nodes.
+# The model is built by folding the cycle: "x1's parent is again x1 (or someone in the same situation as x0)". An infinite chain of ancestors represented finitely.
 #
-# 다음은 해체 영역의 TBox로 포섭을 추론하는 예입니다.
+# Next, an example of reasoning about subsumption with a TBox from the decommissioning domain.
 
 # %%
 WireSaw, CuttingDevice, Device = atom("WireSaw"), atom("CuttingDevice"), atom("Device")
@@ -309,31 +309,31 @@ tbox = [
     (WireSaw, CuttingDevice),
     (CuttingDevice, Device),
     (PlasmaTorch, CuttingDevice),
-    (PlasmaTorch, only("canCut", Steel)),          # 플라즈마 토치는 금속(강철)만 자른다
-    (Concrete, neg(Steel)),                        # 콘크리트는 강철이 아니다 (서로소)
+    (PlasmaTorch, only("canCut", Steel)),          # plasma torches cut only metal (steel)
+    (Concrete, neg(Steel)),                        # concrete is not steel (disjoint)
 ]
 T = Tableau(tbox=tbox)
 qs = {
     "WireSaw ⊑ Device": (WireSaw, Device),
-    "PlasmaTorch ⊓ ∃canCut.Concrete 는 가능한가?": None,
+    "Is PlasmaTorch ⊓ ∃canCut.Concrete possible?": None,
     "PlasmaTorch ⊑ ¬∃canCut.Concrete": (PlasmaTorch, neg(some("canCut", Concrete))),
     "WireSaw ⊑ ¬∃canCut.Concrete": (WireSaw, neg(some("canCut", Concrete))),
 }
 for q, pair in qs.items():
     if pair is None:
-        print(f"{q:42s} → {'예' if T.satisfiable(conj(PlasmaTorch, some('canCut', Concrete))) else '아니오 (만족 불가능)'}")
+        print(f"{q:42s} → {'yes' if T.satisfiable(conj(PlasmaTorch, some('canCut', Concrete))) else 'no (unsatisfiable)'}")
     else:
-        print(f"{q:42s} → {'참' if T.subsumes(*pair) else '거짓 (따라 나오지 않음)'}")
+        print(f"{q:42s} → {'true' if T.subsumes(*pair) else 'false (does not follow)'}")
 
 # %% [markdown]
-# - "콘크리트를 자르는 플라즈마 토치"는 **만족 불가능**합니다. 플라즈마 토치는 강철만 자르고, 콘크리트는 강철이 아니기 때문입니다. 추론기가 설계 모순을 잡아낸 셈입니다.
-# - "와이어 톱은 콘크리트를 자르지 않는다"는 따라 나오지 **않습니다**. 와이어 톱에 대해서는 그런 제약이 없기 때문입니다(열린 세계, 14장).
+# - "A plasma torch that cuts concrete" is **unsatisfiable**: plasma torches cut only steel, and concrete is not steel. The reasoner caught a design contradiction.
+# - "Wire saws don't cut concrete" does **not** follow, because there is no such constraint on wire saws (open world, chapter 14).
 
 # %% [markdown]
-# ## 8. 실습 5: 완성된 타블로에서 모형 꺼내기
+# ## 8. Practice 5: extracting a model from a finished tableau
 #
-# 타블로가 성공하면 그 그래프가 곧 모형입니다. 그래프를 13장 형식의 해석으로 바꾸고, **해석기로 원래 개념이 정말 참인지** 검증해 봅시다.
-# 추론기 두 개(타블로, 해석기)가 서로를 확인하는 것입니다.
+# When the tableau succeeds, its graph is a model. Let's turn the graph into a chapter-13-style interpretation and **check with the evaluator that the original concept really holds**.
+# Two reasoners (the tableau and the evaluator) checking each other.
 
 # %%
 def ext(C, I):
@@ -361,26 +361,26 @@ def extract_model(T):
 
 T = Tableau()
 C = conj(some("hasPart", disj(Wire, Pulley)), only("hasPart", neg(Wire)), some("hasPart", Metal))
-print("개념:", show(C))
-print("만족 가능?", T.satisfiable(C))
+print("concept:", show(C))
+print("satisfiable?", T.satisfiable(C))
 I = extract_model(T)
-print("꺼낸 모형:", I)
-print("x0 ∈ Cᴵ ? (해석기로 검증)", "x0" in ext(nnf(C), I))
+print("extracted model:", I)
+print("x0 ∈ Cᴵ ? (checked by the evaluator)", "x0" in ext(nnf(C), I))
 
 # %% [markdown]
-# 타블로가 만든 모형에서 해석기가 x0이 개념 C를 만족함을 독립적으로 확인했습니다.
-# (차단이 일어난 경우에는 차단된 노드의 간선을 조상 쪽으로 접는 처리가 더 필요합니다. 이 단순 구현에서는 생략했습니다.)
+# In the model built by the tableau, the evaluator independently confirmed that x0 satisfies concept C.
+# (When blocking occurs, blocked nodes' edges also need folding back to the ancestor. This simple implementation leaves that out.)
 
 # %% [markdown]
-# ## 8-1. 이 추론기는 맞는가? — 자동 교차 검증
+# ## 8-1. Is this reasoner correct? — automatic cross-checking
 #
-# 추론기를 직접 만들었다면 "맞게 동작한다"는 것을 몇 가지 예로만 보여서는 안 됩니다. 두 방향으로 **자동 검사**를 해 봅시다.
+# If you build a reasoner yourself, a few examples are not enough to show it "works". Let's run **automatic checks** in two directions.
 #
-# 1. **만족 가능 판정 검증**: TBox가 없으면 차단이 필요 없으므로(아래에서 이 점이 중요해집니다), 타블로가 "만족 가능"이라고 할 때마다 **꺼낸 모형으로 해석기가 직접 확인**할 수 있습니다. 하나라도 실패하면 버그입니다.
-# 2. **만족 불가능 판정 검증**: 타블로가 "만족 불가능"이라고 한 개념에 대해, 작은 영역(원소 1~2개)의 **모든 해석**과 원소 3개짜리 무작위 해석 수천 개에서 모형을 찾아봅니다. 하나라도 찾으면 버그입니다.
+# 1. **Checking "satisfiable" verdicts**: without a TBox no blocking is needed (this becomes important below), so whenever the tableau says "satisfiable", **the evaluator can check the extracted model directly**. Any failure is a bug.
+# 2. **Checking "unsatisfiable" verdicts**: for concepts the tableau calls unsatisfiable, look for a model among **all interpretations** over small domains (1–2 elements) and thousands of random 3-element interpretations. Finding one is a bug.
 #
-# 두 번째 검사는 완전한 증명이 아닙니다. 원소가 많아야만 모형이 생기는 개념이라면 놓칠 수 있습니다. 그래서 "반례를 찾지 못했다"고만 말할 수 있습니다.
-# 더 강한 확인이 필요하면 HermiT 같은 **독립 추론기**와 결과를 비교합니다(24, 29장).
+# The second check is not a complete proof: it can miss concepts whose models need many elements. So we can only say "no counterexample found".
+# For stronger confirmation, compare results with an **independent reasoner** such as HermiT (chapters 24, 29).
 
 # %%
 import random
@@ -424,63 +424,63 @@ for trial in range(300):
         I = extract_model(T)
         ok = "x0" in ext(nnf(C), I)
         stats["sat_verified" if ok else "sat_failed"] += 1
-        if not ok: print("✘ 모형 검증 실패:", show(C))
+        if not ok: print("✘ model check failed:", show(C))
     else:
         found = any(ext(nnf(C), I) for I in small_interps) or \
                 any(ext(nnf(C), random_interp(rng)) for _ in range(500))
         stats["unsat_counterexample" if found else "unsat_no_counterexample"] += 1
-        if found: print("✘ 만족 불가능이라 했는데 모형이 있음:", show(C))
-print("무작위 개념 300개 교차 검증:", stats)
+        if found: print("✘ called unsatisfiable but a model exists:", show(C))
+print("cross-check on 300 random concepts:", stats)
 
 # %% [markdown]
-# **이 검사가 실제로 잡아낸 것.** 이 장을 쓰면서 이 검사를 처음 돌렸을 때, 300개 중 **1개가 실패**했습니다: `∃r.∃r.A ⊓ ∃r.A`.
-# 원인은 차단이었습니다. 처음 구현은 TBox가 없어도 차단 검사를 했고, 새 노드 x1의 라벨 {∃r.A}가 x0의 라벨에 포함되어 **차단**되었습니다.
-# 차단 자체는 논리적으로 문제가 없습니다(x1의 후계는 x0의 후계를 빌려 쓰면 되므로 "만족 가능"이라는 답은 맞음). 그러나 `extract_model`은 차단된 노드를 접어 주지 않으므로, **꺼낸 모형이 불완전**했습니다.
-# TBox가 없는 ALC 타블로는 개념의 깊이가 유한해 차단 없이도 반드시 끝나므로, 지금 구현은 **TBox가 없으면 차단하지 않도록** 고쳤습니다. 고친 뒤의 결과가 위 출력입니다.
+# **What this check actually caught.** The first time this check was run while writing the chapter, **1 of 300 failed**: `∃r.∃r.A ⊓ ∃r.A`.
+# The cause was blocking. The first implementation checked for blocking even without a TBox, and the new node x1's label {∃r.A} was contained in x0's label, so x1 was **blocked**.
+# Blocking itself is logically fine (x1 can borrow x0's successors, so "satisfiable" was the right answer). But `extract_model` doesn't fold blocked nodes, so **the extracted model was incomplete**.
+# Without a TBox, an ALC tableau always terminates without blocking (concept depth is finite), so the implementation was fixed to **not block when there is no TBox**. The output above is after the fix.
 #
-# 작은 예 몇 개로는 드러나지 않던 결함을 무작위 교차 검증이 찾아낸 것입니다. 이것이 자동 검사의 가치입니다.
+# Random cross-checking found a defect that a few small examples never revealed. That is the value of automatic checks.
 #
-# **결과 읽기.**
-# - 만족 가능 판정은 모두 **꺼낸 모형으로 검증**되었습니다(실패 0).
-# - 만족 불가능 판정에 대해서는 작은 해석들에서 **반례를 찾지 못했습니다.**
+# **Reading the result.**
+# - Every "satisfiable" verdict was **verified with the extracted model** (0 failures).
+# - For "unsatisfiable" verdicts, **no counterexample was found** among small interpretations.
 #
-# 이것은 "이 구현이 옳다는 증명"이 아니라 **"버그를 찾으려 했지만 찾지 못했다"는 증거**입니다. 
-# 특히 TBox와 차단이 들어간 경우(7절)는 이 검사에 포함되지 않았습니다. 차단된 노드의 모형 추출을 구현하는 연습문제 16-3을 풀면, 그 경우도 같은 방식으로 검사할 수 있습니다.
-# 직접 만든 추론기의 결과를 실무에 쓸 때는 이런 자동 검사와 독립 추론기 비교를 반드시 거쳐야 합니다.
+# This is not "a proof that the implementation is correct" but **evidence that "we looked for bugs and didn't find any"**.
+# In particular, cases with a TBox and blocking (section 7) are not covered by this check. Solve exercise 16-3 (model extraction for blocked nodes) and those cases can be checked the same way.
+# Before using a home-made reasoner's results in practice, always run automatic checks like these and compare with an independent reasoner.
 
 # %% [markdown]
-# ## 9. 실제 추론기는 무엇이 더 있나
+# ## 9. What real reasoners add
 #
-# 우리가 만든 것은 교과서의 기본 알고리즘입니다. HermiT, Pellet 같은 실제 추론기는 다음을 더합니다.
-# - **표현력**: 역역할, 수 제한, 명목, 자료형, 역할 사슬(SROIQ) — 차단 조건이 훨씬 복잡해짐(쌍 차단 등)
-# - **최적화**: 흡수(absorption, TBox 공리를 ¬C ⊔ D로 모든 노드에 넣지 않고 필요한 곳에만), 의미 분기, 의존성 지향 되추적, 캐싱
-# - **분류 최적화**: 모든 개념 쌍을 검사하지 않고 계층을 따라가며 검사 횟수를 줄임
-# - HermiT는 타블로 대신 **하이퍼타블로**를 써서 비결정성(분기)을 줄입니다.
+# What we built is the textbook basic algorithm. Real reasoners such as HermiT and Pellet add:
+# - **Expressiveness**: inverse roles, number restrictions, nominals, datatypes, role chains (SROIQ) — blocking conditions get much more complex (pairwise blocking etc.)
+# - **Optimizations**: absorption (adding TBox axioms only where needed instead of ¬C ⊔ D on every node), semantic branching, dependency-directed backtracking, caching
+# - **Classification optimizations**: follow the hierarchy instead of testing every pair of concepts
+# - HermiT uses a **hypertableau** instead of a tableau to reduce non-determinism (branching).
 #
-# 그래도 핵심 발상은 같습니다. **"반례 모형을 만들어 보고, 만들 수 없으면 증명된 것이다."**
+# The core idea is the same: **"try to build a counter-model; if you can't, it's proved."**
 
 # %% [markdown]
-# ## 핵심 정리
+# ## Key points
 #
-# 1. 타블로 = **모형을 실제로 만들어 보는** 증명 방법. 성공하면 만족 가능, 모든 시도가 충돌하면 불가능.
-# 2. 확장 규칙: ⊓(추가), ⊔(**분기**), ∃(새 노드), ∀(후계에 전파). 충돌: A와 ¬A, 또는 ⊥.
-# 3. 분기와 되추적 때문에 ALC 추론은 EL보다 어렵다(PSPACE-완전 vs 다항).
-# 4. TBox 공리 C ⊑ D는 모든 노드의 ¬C ⊔ D로 **내재화**한다. 순환 공리의 무한 확장은 **차단**으로 막는다.
-# 5. **포섭 C ⊑ D ⟺ C ⊓ ¬D 만족 불가능.** 13장의 '추측'을 '증명'으로 바꿀 수 있다.
-# 6. 완성된 타블로는 모형이므로, 해석기로 독립 검증할 수 있다.
+# 1. Tableau = a proof method that **actually tries to build a model**. Success means satisfiable; if every attempt clashes, unsatisfiable.
+# 2. Expansion rules: ⊓ (add), ⊔ (**branch**), ∃ (new node), ∀ (propagate to successors). Clash: A and ¬A, or ⊥.
+# 3. Because of branching and backtracking, ALC reasoning is harder than EL (PSPACE-complete vs. polynomial).
+# 4. TBox axioms C ⊑ D are **internalized** as ¬C ⊔ D on every node. Infinite expansion from cyclic axioms is stopped by **blocking**.
+# 5. **Subsumption C ⊑ D ⟺ C ⊓ ¬D unsatisfiable.** Chapter 13's "guesses" become "proofs".
+# 6. A finished tableau is a model, so it can be checked independently with the evaluator — and random cross-checking can find real bugs.
 #
-# ## 생각해 볼 질문
+# ## Questions to think about
 #
-# 1. ⊔-규칙에서 어느 쪽을 먼저 시도하느냐에 따라 속도가 크게 달라질 수 있다. 어떤 휴리스틱이 좋을까?
-# 2. 타블로가 "만족 가능"이라고 답하며 돌려준 모형은 유일한가? 다른 모형이 있다면, 그것은 14장의 '모름'과 어떤 관계가 있는가?
+# 1. Which side the ⊔-rule tries first can make a big difference to speed. What heuristics would be good?
+# 2. Is the model the tableau returns with "satisfiable" unique? If there are other models, how do they relate to chapter 14's "unknown"?
 #
-# ## 연습문제
+# ## Exercises
 #
-# **문제 16-1.** `trace=True`로 `Tableau().subsumes(conj(only("r", A), some("r", B)), some("r", conj(A, B)))`를 실행하고, 충돌이 어디서 왜 생기는지 설명하세요.
+# **Exercise 16-1.** Run `Tableau().subsumes(conj(only("r", A), some("r", B)), some("r", conj(A, B)))` with `trace=True` and explain where and why the clash happens.
 #
-# **문제 16-2.** 실습 4의 TBox에 `(WireSaw, neg(PlasmaTorch))`를 추가했을 때 `WireSaw ⊓ PlasmaTorch`가 만족 불가능해지는지 확인하세요. 서로소 공리 없이도 만족 불가능해지는 경우가 있을까요?
+# **Exercise 16-2.** Check that `WireSaw ⊓ PlasmaTorch` becomes unsatisfiable when you add `(WireSaw, neg(PlasmaTorch))` to practice 4's TBox. Can it become unsatisfiable without a disjointness axiom?
 #
-# **문제 16-3.** `extract_model`을 고쳐 차단된 노드를 처리하세요: 차단된 노드 y가 있으면, y의 라벨을 포함하는 조상 z를 찾아 y로 들어오는 간선을 z로 돌리세요. `Human ⊑ ∃hasParent.Human` 예에서 만든 모형을 해석기로 검증하세요.
+# **Exercise 16-3.** Fix `extract_model` to handle blocked nodes: for a blocked node y, find an ancestor z whose label contains y's, and redirect edges into y to z. Verify the model for the `Human ⊑ ∃hasParent.Human` example with the evaluator.
 
 # %%
-# 문제 16-1 ~ 16-3 풀이 공간
+# Space for exercises 16-1 to 16-3

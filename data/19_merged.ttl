@@ -5,7 +5,7 @@
 ex:insp1 a ex:Inspection ;
     ex:hasAgent ex:park ;
     ex:inspects ex:saw2 ;
-    ex:result "장력 기준 미달"@ko ;
+    ex:result "Below tension spec"@en ;
     ex:startedAt "2026-12-02T15:00:00"^^xsd:dateTime .
 
 ex:op1 a ex:CuttingOperation ;
@@ -37,19 +37,19 @@ ex:op4 a ex:CuttingOperation ;
     ex:usesTool ex:torch1 .
 
 ex:robot1 a ex:CuttingRobot ;
-    rdfs:label "원격 절단 로봇"@ko ;
+    rdfs:label "Remote cutting robot"@en ;
     ex:hasPart ex:arm1 ;
     ex:locatedIn ex:roomA .
 
 ex:rvInsul a ex:Insulation ;
-    rdfs:label "압력용기 보온재"@ko ;
+    rdfs:label "Pressure vessel insulation"@en ;
     ex:locatedIn ex:roomA .
 
 ex:arm1 a ex:RobotArm ;
     ex:hasPart ex:saw1 .
 
 ex:auxBldg a ex:FacilityZone ;
-    rdfs:label "보조건물"@ko ;
+    rdfs:label "Auxiliary building"@en ;
     ex:partOf ex:site1 .
 
 ex:bead1 a ex:DiamondBead .
@@ -63,10 +63,10 @@ ex:bead4 a ex:DiamondBead .
 ex:bead5 a ex:DiamondBead .
 
 ex:lee a ex:Person ;
-    rdfs:label "이 기사"@ko .
+    rdfs:label "Technician Lee"@en .
 
 ex:torch1 a ex:PlasmaTorch ;
-    rdfs:label "플라즈마 토치"@ko ;
+    rdfs:label "Plasma torch"@en ;
     ex:locatedIn ex:auxBldg .
 
 ex:wire1 a ex:Wire ;
@@ -82,26 +82,26 @@ ex:wire2 a ex:Wire ;
 
 ex:containment a ex:FacilityZone ;
     rdfs:label "Containment building"@en,
-        "격납건물"@ko ;
+        "Bâtiment réacteur"@fr ;
     ex:partOf ex:site1 .
 
 ex:kim a ex:Person ;
-    rdfs:label "김 기사"@ko .
+    rdfs:label "Technician Kim"@en .
 
 ex:park a ex:Person ;
-    rdfs:label "박 반장"@ko .
+    rdfs:label "Foreman Park"@en .
 
 ex:pipe7 a ex:SteelPipe ;
-    rdfs:label "1차 냉각재 배관 7"@ko ;
+    rdfs:label "Primary coolant pipe 7"@en ;
     ex:doseRate 0.8 ;
     ex:locatedIn ex:roomB .
 
 ex:roomB a ex:FacilityZone ;
-    rdfs:label "증기발생기실"@ko ;
+    rdfs:label "Steam generator room"@en ;
     ex:partOf ex:containment .
 
 ex:saw2 a ex:WireSaw ;
-    rdfs:label "다이아몬드 와이어 톱 2호기"@ko ;
+    rdfs:label "Diamond wire saw #2"@en ;
     ex:hasPart ex:wire2 ;
     ex:inspectionValidUntil "2026-11-30"^^xsd:date ;
     ex:lastMaintenance "2026-10-02"^^xsd:date ;
@@ -110,16 +110,16 @@ ex:saw2 a ex:WireSaw ;
     ex:serialNumber "DWS-2022-0013" .
 
 ex:site1 a ex:FacilityZone ;
-    rdfs:label "가상 원전 부지"@ko .
+    rdfs:label "Fictional plant site"@en .
 
 ex:wall3 a ex:ConcreteWall ;
-    rdfs:label "생체 차폐벽"@ko ;
+    rdfs:label "Biological shield wall"@en ;
     ex:doseRate 3.5 ;
     ex:locatedIn ex:roomA .
 
 ex:saw1 a ex:WireSaw ;
     rdfs:label "Diamond wire saw #1"@en,
-        "다이아몬드 와이어 톱 1호기"@ko ;
+        "Scie à fil diamanté n°1"@fr ;
     ex:hasPart ex:wire1 ;
     ex:inspectionValidUntil "2026-12-31"^^xsd:date ;
     ex:lastMaintenance "2026-11-20"^^xsd:date ;
@@ -129,7 +129,7 @@ ex:saw1 a ex:WireSaw ;
     ex:surfaceContamination 12.5 .
 
 ex:roomA a ex:FacilityZone ;
-    rdfs:label "원자로실"@ko ;
+    rdfs:label "Reactor room"@en ;
     ex:areaDoseRate 2.1 ;
     ex:partOf ex:containment .
 

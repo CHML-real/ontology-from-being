@@ -8,15 +8,15 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <http://example.org/decom> a owl:Ontology ;
-    rdfs:label "원전 해체 절단 공정 온톨로지 (학습용)"@ko ;
-    dcterms:description "ontology-from-being 레포 28장 캡스톤. 가상의 예이며 실제 설비와 무관."@ko ;
+    rdfs:label "Nuclear decommissioning cutting ontology (for learning)"@en ;
+    dcterms:description "Capstone of chapter 28 in the ontology-from-being repo. A made-up example, unrelated to real facilities."@en ;
     owl:sameAs <http://example.org/decom> ;
     owl:versionInfo "0.1" .
 
 ex:lee a ex:Person,
         bfo:BFO_0000030,
         owl:Thing ;
-    rdfs:label "이 기사"@ko ;
+    rdfs:label "Technician Lee"@en ;
     owl:sameAs ex:lee .
 
 dcterms:description owl:sameAs dcterms:description .
@@ -192,7 +192,7 @@ skos:definition owl:sameAs skos:definition .
 
 ex:VLLW a ex:WasteClass,
         owl:Thing ;
-    rdfs:label "극저준위"@ko ;
+    rdfs:label "very low level"@en ;
     owl:differentFrom ex:ILW,
         ex:LLW ;
     owl:sameAs ex:VLLW .
@@ -200,7 +200,7 @@ ex:VLLW a ex:WasteClass,
 ex:kim a ex:Person,
         bfo:BFO_0000030,
         owl:Thing ;
-    rdfs:label "김 기사"@ko ;
+    rdfs:label "Technician Kim"@en ;
     owl:sameAs ex:kim .
 
 ex:st1 a ex:WasteStatus,
@@ -233,8 +233,8 @@ ex:wireB a ex:Wire,
     ex:partOf ex:saw_B ;
     owl:sameAs ex:wireB .
 
-ex:wp1 a _:nf1093c0a3603452b9f97d430479bd961b13,
-        _:nf1093c0a3603452b9f97d430479bd961b14,
+ex:wp1 a _:n7a206cd0ecbf4eef9084887b95d07cb1b13,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b14,
         ex:WasteObject,
         ex:WastePiece,
         bfo:BFO_0000030,
@@ -244,8 +244,8 @@ ex:wp1 a _:nf1093c0a3603452b9f97d430479bd961b13,
     ex:producedBy ex:op1 ;
     owl:sameAs ex:wp1 .
 
-ex:wp2 a _:nf1093c0a3603452b9f97d430479bd961b13,
-        _:nf1093c0a3603452b9f97d430479bd961b14,
+ex:wp2 a _:n7a206cd0ecbf4eef9084887b95d07cb1b13,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b14,
         ex:WasteObject,
         ex:WastePiece,
         bfo:BFO_0000030,
@@ -255,8 +255,8 @@ ex:wp2 a _:nf1093c0a3603452b9f97d430479bd961b13,
     ex:producedBy ex:op1 ;
     owl:sameAs ex:wp2 .
 
-ex:wp3 a _:nf1093c0a3603452b9f97d430479bd961b13,
-        _:nf1093c0a3603452b9f97d430479bd961b14,
+ex:wp3 a _:n7a206cd0ecbf4eef9084887b95d07cb1b13,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b14,
         ex:WasteObject,
         ex:WastePiece,
         bfo:BFO_0000030,
@@ -266,8 +266,8 @@ ex:wp3 a _:nf1093c0a3603452b9f97d430479bd961b13,
     ex:producedBy ex:op2 ;
     owl:sameAs ex:wp3 .
 
-ex:wp4 a _:nf1093c0a3603452b9f97d430479bd961b13,
-        _:nf1093c0a3603452b9f97d430479bd961b14,
+ex:wp4 a _:n7a206cd0ecbf4eef9084887b95d07cb1b13,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b14,
         ex:WasteObject,
         ex:WastePiece,
         bfo:BFO_0000030,
@@ -339,202 +339,200 @@ owl:TransitiveProperty owl:sameAs owl:TransitiveProperty .
 
 "site" owl:sameAs "site" .
 
+"A bead of diamond grit threaded on a wire to form the cutting surface."@en owl:sameAs "A bead of diamond grit threaded on a wire to form the cutting surface."@en .
+
+"A component located inside the containment building."@en owl:sameAs "A component located inside the containment building."@en .
+
+"A component such as a wall, floor or shield made of concrete."@en owl:sameAs "A component such as a wall, floor or shield made of concrete."@en .
+
+"A component that is the pressure-boundary vessel holding the reactor core."@en owl:sameAs "A component that is the pressure-boundary vessel holding the reactor core."@en .
+
+"A cutting device is suitable for cutting a given material."@en owl:sameAs "A cutting device is suitable for cutting a given material."@en .
+
+"A cutting device that cuts its target with a moving wire."@en owl:sameAs "A cutting device that cuts its target with a moving wire."@en .
+
+"A cutting device that cuts metal by melting it with a plasma arc."@en owl:sameAs "A cutting device that cuts metal by melting it with a plasma arc."@en .
+
+"A cutting operation targeting a component above the dose-rate threshold (classified in the rule layer)."@en owl:sameAs "A cutting operation targeting a component above the dose-rate threshold (classified in the rule layer)."@en .
+
+"A heat-exchange component that makes secondary-loop steam from primary-loop heat."@en owl:sameAs "A heat-exchange component that makes secondary-loop steam from primary-loop heat."@en .
+
+"A high-strength steel wire part mounted on a wire saw."@en owl:sameAs "A high-strength steel wire part mounted on a wire saw."@en .
+
+"A human who takes part in work."@en owl:sameAs "A human who takes part in work."@en .
+
+"A machine that performs work while operated remotely."@en owl:sameAs "A machine that performs work while operated remotely."@en .
+
+"A material made by hardening cement, aggregate and water."@en owl:sameAs "A material made by hardening cement, aggregate and water."@en .
+
+"A metal material whose main constituent is iron."@en owl:sameAs "A metal material whose main constituent is iron."@en .
+
+"A process that separates a component with a cutting device."@en owl:sameAs "A process that separates a component with a cutting device."@en .
+
+"A radioactivity-level category assigned to a waste status."@en owl:sameAs "A radioactivity-level category assigned to a waste status."@en .
+
+"A representative dose rate at the component's surface. Unit mSv/h."@en owl:sameAs "A representative dose rate at the component's surface. Unit mSv/h."@en .
+
+"A role by which an object is treated as radioactive waste under a regulatory judgment."@en owl:sameAs "A role by which an object is treated as radioactive waste under a regulatory judgment."@en .
+
+"A space enclosed by the facility's structures."@en owl:sameAs "A space enclosed by the facility's structures."@en .
+
+"A tube-shaped component that carries fluid."@en owl:sameAs "A tube-shaped component that carries fluid."@en .
+
+"A wire saw that has as a part a wire carrying diamond beads."@en owl:sameAs "A wire saw that has as a part a wire carrying diamond beads."@en .
+
+"An amount of stuff making up a component or device."@en owl:sameAs "An amount of stuff making up a component or device."@en .
+
+"An object designed to separate a target into two or more pieces."@en owl:sameAs "An object designed to separate a target into two or more pieces."@en .
+
+"An object is inside a facility zone. If a room is part of a building, what is in the room is also in the building."@en owl:sameAs "An object is inside a facility zone. If a room is part of a building, what is in the room is also in the building."@en .
+
+"An object making up the facility being decommissioned, which is a target of cutting and demolition."@en owl:sameAs "An object making up the facility being decommissioned, which is a target of cutting and demolition."@en .
+
+"An object that came into being through a cutting operation."@en owl:sameAs "An object that came into being through a cutting operation."@en .
+
+"An object that is the bearer of a waste status."@en owl:sameAs "An object that is the bearer of a waste status."@en .
+
+"Auxiliary building"@en owl:sameAs "Auxiliary building"@en .
+
+"Auxiliary pipe 7"@en owl:sameAs "Auxiliary pipe 7"@en .
+
+"Biological shield"@en owl:sameAs "Biological shield"@en .
+
+"Capstone of chapter 28 in the ontology-from-being repo. A made-up example, unrelated to real facilities."@en owl:sameAs "Capstone of chapter 28 in the ontology-from-being repo. A made-up example, unrelated to real facilities."@en .
+
+"Derived in the rule layer: a device can cut a component if it is suitable for the component's material."@en owl:sameAs "Derived in the rule layer: a device can cut a component if it is suitable for the component's material."@en .
+
+"Made-up plant site"@en owl:sameAs "Made-up plant site"@en .
+
+"Nuclear decommissioning cutting ontology (for learning)"@en owl:sameAs "Nuclear decommissioning cutting ontology (for learning)"@en .
+
+"One operation uses one device (functional)."@en owl:sameAs "One operation uses one device (functional)."@en .
+
+"Plasma torch 1"@en owl:sameAs "Plasma torch 1"@en .
+
+"Reactor pressure vessel"@en owl:sameAs "Reactor pressure vessel"@en .
+
+"Reactor room"@en owl:sameAs "Reactor room"@en .
+
+"Remote cutting robot"@en owl:sameAs "Remote cutting robot"@en .
+
+"Steam generator 1"@en owl:sameAs "Steam generator 1"@en .
+
+"Steam generator room"@en owl:sameAs "Steam generator room"@en .
+
+"Steel containing chromium, which resists corrosion."@en owl:sameAs "Steel containing chromium, which resists corrosion."@en .
+
+"Technician Kim"@en owl:sameAs "Technician Kim"@en .
+
+"Technician Lee"@en owl:sameAs "Technician Lee"@en .
+
+"The component–integral whole relation (transitive)."@en owl:sameAs "The component–integral whole relation (transitive)."@en .
+
+"The manufacturer's serial number, the identity criterion for a device."@en owl:sameAs "The manufacturer's serial number, the identity criterion for a device."@en .
+
+"The mass of an object. Unit kg."@en owl:sameAs "The mass of an object. Unit kg."@en .
+
+"Wire saw A"@en owl:sameAs "Wire saw A"@en .
+
+"Wire saw B"@en owl:sameAs "Wire saw B"@en .
+
+"bearer of"@en owl:sameAs "bearer of"@en .
+
+"can cut"@en owl:sameAs "can cut"@en .
+
+"carbon steel material"@en owl:sameAs "carbon steel material"@en .
+
 "component"@en owl:sameAs "component"@en .
 
-"1차 계통의 열로 2차 계통의 증기를 만드는 열교환 구성품"@ko owl:sameAs "1차 계통의 열로 2차 계통의 증기를 만드는 열교환 구성품"@ko .
+"component in containment"@en owl:sameAs "component in containment"@en .
 
-"ontology-from-being 레포 28장 캡스톤. 가상의 예이며 실제 설비와 무관."@ko owl:sameAs "ontology-from-being 레포 28장 캡스톤. 가상의 예이며 실제 설비와 무관."@ko .
+"concrete"@en owl:sameAs "concrete"@en .
 
-"~로 만들어졌다"@ko owl:sameAs "~로 만들어졌다"@ko .
+"concrete material"@en owl:sameAs "concrete material"@en .
 
-"~를 대상으로 한다"@ko owl:sameAs "~를 대상으로 한다"@ko .
+"concrete structure"@en owl:sameAs "concrete structure"@en .
 
-"~를 부분으로 가진다"@ko owl:sameAs "~를 부분으로 가진다"@ko .
+"containment building"@en owl:sameAs "containment building"@en .
 
-"~를 산출했다"@ko owl:sameAs "~를 산출했다"@ko .
+"cutting device"@en owl:sameAs "cutting device"@en .
 
-"~를 자를 수 있다"@ko owl:sameAs "~를 자를 수 있다"@ko .
+"cutting operation"@en owl:sameAs "cutting operation"@en .
 
-"~를 잘랐다"@ko owl:sameAs "~를 잘랐다"@ko .
+"diamond bead"@en owl:sameAs "diamond bead"@en .
 
-"~를 장치로 쓴다"@ko owl:sameAs "~를 장치로 쓴다"@ko .
+"diamond wire saw"@en owl:sameAs "diamond wire saw"@en .
 
-"~에 위치한다"@ko owl:sameAs "~에 위치한다"@ko .
+"facility zone"@en owl:sameAs "facility zone"@en .
 
-"~에 적합하다"@ko owl:sameAs "~에 적합하다"@ko .
+"has agent"@en owl:sameAs "has agent"@en .
 
-"~의 담지자다"@ko owl:sameAs "~의 담지자다"@ko .
+"has cut"@en owl:sameAs "has cut"@en .
 
-"~의 부분이다"@ko owl:sameAs "~의 부분이다"@ko .
+"has part"@en owl:sameAs "has part"@en .
 
-"가상 원전 부지"@ko owl:sameAs "가상 원전 부지"@ko .
+"intermediate level"@en owl:sameAs "intermediate level"@en .
 
-"강철"@ko owl:sameAs "강철"@ko .
+"located in"@en owl:sameAs "located in"@en .
 
-"격납건물"@ko owl:sameAs "격납건물"@ko .
+"low level"@en owl:sameAs "low level"@en .
 
-"격납건물 내 구성품"@ko owl:sameAs "격납건물 내 구성품"@ko .
+"made of"@en owl:sameAs "made of"@en .
 
-"격납건물 안에 위치한 구성품"@ko owl:sameAs "격납건물 안에 위치한 구성품"@ko .
+"mass (kg)"@en owl:sameAs "mass (kg)"@en .
 
-"구성품"@ko owl:sameAs "구성품"@ko .
+"material"@en owl:sameAs "material"@en .
 
-"구성품 표면의 대표 선량률. 단위 mSv/h"@ko owl:sameAs "구성품 표면의 대표 선량률. 단위 mSv/h"@ko .
+"object with waste status"@en owl:sameAs "object with waste status"@en .
 
-"구성품-통합체 관계 (추이적)"@ko owl:sameAs "구성품-통합체 관계 (추이적)"@ko .
+"operation requiring remote cutting"@en owl:sameAs "operation requiring remote cutting"@en .
 
-"구성품이나 장치를 이루는 물질의 일정량"@ko owl:sameAs "구성품이나 장치를 이루는 물질의 일정량"@ko .
+"part of"@en owl:sameAs "part of"@en .
 
-"규제 판정에 따라 물체가 방사성 폐기물로 취급되는 역할"@ko owl:sameAs "규제 판정에 따라 물체가 방사성 폐기물로 취급되는 역할"@ko .
+"person"@en owl:sameAs "person"@en .
 
-"규칙 층에서 도출: 장치가 구성품의 재료에 적합하면 자를 수 있다"@ko owl:sameAs "규칙 층에서 도출: 장치가 구성품의 재료에 적합하면 자를 수 있다"@ko .
+"pipe"@en owl:sameAs "pipe"@en .
 
-"극저준위"@ko owl:sameAs "극저준위"@ko .
+"plasma torch"@en owl:sameAs "plasma torch"@en .
 
-"김 기사"@ko owl:sameAs "김 기사"@ko .
+"produced"@en owl:sameAs "produced"@en .
 
-"다이아몬드 비드"@ko owl:sameAs "다이아몬드 비드"@ko .
+"reactor pressure vessel"@en owl:sameAs "reactor pressure vessel"@en .
 
-"다이아몬드 비드가 달린 와이어를 부분으로 가진 와이어 톱"@ko owl:sameAs "다이아몬드 비드가 달린 와이어를 부분으로 가진 와이어 톱"@ko .
+"remote-controlled robot"@en owl:sameAs "remote-controlled robot"@en .
 
-"다이아몬드 와이어 톱"@ko owl:sameAs "다이아몬드 와이어 톱"@ko .
+"serial number"@en owl:sameAs "serial number"@en .
 
-"대상을 둘 이상으로 분리하도록 설계된 물체"@ko owl:sameAs "대상을 둘 이상으로 분리하도록 설계된 물체"@ko .
+"stainless steel"@en owl:sameAs "stainless steel"@en .
 
-"등급"@ko owl:sameAs "등급"@ko .
+"stainless steel material"@en owl:sameAs "stainless steel material"@en .
 
-"물체가 시설 구역 안에 있음. 방이 건물의 부분이면 방 안의 것은 건물 안에도 있다"@ko owl:sameAs "물체가 시설 구역 안에 있음. 방이 건물의 부분이면 방 안의 것은 건물 안에도 있다"@ko .
+"steam generator"@en owl:sameAs "steam generator"@en .
 
-"물체의 질량. 단위 kg"@ko owl:sameAs "물체의 질량. 단위 kg"@ko .
+"steel"@en owl:sameAs "steel"@en .
 
-"배관"@ko owl:sameAs "배관"@ko .
+"suitable for"@en owl:sameAs "suitable for"@en .
 
-"보조 배관 7"@ko owl:sameAs "보조 배관 7"@ko .
+"surface dose rate (mSv/h)"@en owl:sameAs "surface dose rate (mSv/h)"@en .
 
-"보조건물"@ko owl:sameAs "보조건물"@ko .
+"targets"@en owl:sameAs "targets"@en .
 
-"사람"@ko owl:sameAs "사람"@ko .
+"uses device"@en owl:sameAs "uses device"@en .
 
-"생체 차폐체"@ko owl:sameAs "생체 차폐체"@ko .
+"very low level"@en owl:sameAs "very low level"@en .
 
-"선량률 기준을 넘는 구성품을 대상으로 하는 절단 작업 (규칙 층에서 분류)"@ko owl:sameAs "선량률 기준을 넘는 구성품을 대상으로 하는 절단 작업 (규칙 층에서 분류)"@ko .
+"waste piece"@en owl:sameAs "waste piece"@en .
 
-"스테인리스강"@ko owl:sameAs "스테인리스강"@ko .
+"waste status"@en owl:sameAs "waste status"@en .
 
-"스테인리스강 재료"@ko owl:sameAs "스테인리스강 재료"@ko .
+"wire"@en owl:sameAs "wire"@en .
 
-"시멘트·골재·물을 굳힌 재료"@ko owl:sameAs "시멘트·골재·물을 굳힌 재료"@ko .
-
-"시설 구역"@ko owl:sameAs "시설 구역"@ko .
-
-"시설의 구조물이 둘러싸 만든 공간"@ko owl:sameAs "시설의 구조물이 둘러싸 만든 공간"@ko .
-
-"와이어"@ko owl:sameAs "와이어"@ko .
-
-"와이어 톱"@ko owl:sameAs "와이어 톱"@ko .
-
-"와이어 톱 A"@ko owl:sameAs "와이어 톱 A"@ko .
-
-"와이어 톱 B"@ko owl:sameAs "와이어 톱 B"@ko .
-
-"와이어 톱에 장착되는 고강도 강선 부품"@ko owl:sameAs "와이어 톱에 장착되는 고강도 강선 부품"@ko .
-
-"와이어에 끼워 절삭면을 이루는 다이아몬드 입자 구슬"@ko owl:sameAs "와이어에 끼워 절삭면을 이루는 다이아몬드 입자 구슬"@ko .
-
-"원격 절단 로봇"@ko owl:sameAs "원격 절단 로봇"@ko .
-
-"원격 절단 필요 작업"@ko owl:sameAs "원격 절단 필요 작업"@ko .
-
-"원격 조작 로봇"@ko owl:sameAs "원격 조작 로봇"@ko .
-
-"원격으로 조작되어 작업을 수행하는 기계 물체"@ko owl:sameAs "원격으로 조작되어 작업을 수행하는 기계 물체"@ko .
-
-"원자로 노심을 담는 압력 경계 용기인 구성품"@ko owl:sameAs "원자로 노심을 담는 압력 경계 용기인 구성품"@ko .
-
-"원자로실"@ko owl:sameAs "원자로실"@ko .
-
-"원전 해체 절단 공정 온톨로지 (학습용)"@ko owl:sameAs "원전 해체 절단 공정 온톨로지 (학습용)"@ko .
-
-"유체를 나르는 관 형태의 구성품"@ko owl:sameAs "유체를 나르는 관 형태의 구성품"@ko .
-
-"이 기사"@ko owl:sameAs "이 기사"@ko .
-
-"일련번호"@ko owl:sameAs "일련번호"@ko .
-
-"작업 하나는 장치 하나를 쓴다 (함수적)"@ko owl:sameAs "작업 하나는 장치 하나를 쓴다 (함수적)"@ko .
-
-"작업에 참여하는 인간"@ko owl:sameAs "작업에 참여하는 인간"@ko .
-
-"장치의 동일성 기준이 되는 제조 일련번호"@ko owl:sameAs "장치의 동일성 기준이 되는 제조 일련번호"@ko .
-
-"재료"@ko owl:sameAs "재료"@ko .
-
-"저준위"@ko owl:sameAs "저준위"@ko .
-
-"절단 작업"@ko owl:sameAs "절단 작업"@ko .
-
-"절단 작업으로 생겨난 물체"@ko owl:sameAs "절단 작업으로 생겨난 물체"@ko .
-
-"절단 장치"@ko owl:sameAs "절단 장치"@ko .
-
-"절단 장치가 특정 재료의 절단에 적합함"@ko owl:sameAs "절단 장치가 특정 재료의 절단에 적합함"@ko .
-
-"절단 장치로 구성품을 분리하는 과정"@ko owl:sameAs "절단 장치로 구성품을 분리하는 과정"@ko .
-
-"중준위"@ko owl:sameAs "중준위"@ko .
-
-"증기발생기"@ko owl:sameAs "증기발생기"@ko .
-
-"증기발생기 1"@ko owl:sameAs "증기발생기 1"@ko .
-
-"증기발생기실"@ko owl:sameAs "증기발생기실"@ko .
-
-"질량(kg)"@ko owl:sameAs "질량(kg)"@ko .
-
-"철을 주성분으로 하는 금속 재료"@ko owl:sameAs "철을 주성분으로 하는 금속 재료"@ko .
-
-"콘크리트"@ko owl:sameAs "콘크리트"@ko .
-
-"콘크리트 구조물"@ko owl:sameAs "콘크리트 구조물"@ko .
-
-"콘크리트 재료"@ko owl:sameAs "콘크리트 재료"@ko .
-
-"콘크리트로 된 벽·바닥·차폐체 등의 구성품"@ko owl:sameAs "콘크리트로 된 벽·바닥·차폐체 등의 구성품"@ko .
-
-"크롬을 함유해 부식에 강한 강철"@ko owl:sameAs "크롬을 함유해 부식에 강한 강철"@ko .
-
-"탄소강 재료"@ko owl:sameAs "탄소강 재료"@ko .
-
-"폐기물 등급"@ko owl:sameAs "폐기물 등급"@ko .
-
-"폐기물 조각"@ko owl:sameAs "폐기물 조각"@ko .
-
-"폐기물 지위"@ko owl:sameAs "폐기물 지위"@ko .
-
-"폐기물 지위를 가진 물체"@ko owl:sameAs "폐기물 지위를 가진 물체"@ko .
-
-"폐기물 지위에 부여되는 방사능 준위 범주"@ko owl:sameAs "폐기물 지위에 부여되는 방사능 준위 범주"@ko .
-
-"폐기물 지위의 담지자인 물체"@ko owl:sameAs "폐기물 지위의 담지자인 물체"@ko .
-
-"표면 선량률(mSv/h)"@ko owl:sameAs "표면 선량률(mSv/h)"@ko .
-
-"플라즈마 아크로 금속을 녹여 절단하는 절단 장치"@ko owl:sameAs "플라즈마 아크로 금속을 녹여 절단하는 절단 장치"@ko .
-
-"플라즈마 토치"@ko owl:sameAs "플라즈마 토치"@ko .
-
-"플라즈마 토치 1"@ko owl:sameAs "플라즈마 토치 1"@ko .
-
-"해체 대상 시설을 이루는 물체로서, 절단·철거의 대상이 되는 것"@ko owl:sameAs "해체 대상 시설을 이루는 물체로서, 절단·철거의 대상이 되는 것"@ko .
-
-"행위자"@ko owl:sameAs "행위자"@ko .
-
-"회전하는 와이어로 대상을 절단하는 절단 장치"@ko owl:sameAs "회전하는 와이어로 대상을 절단하는 절단 장치"@ko .
+"wire saw"@en owl:sameAs "wire saw"@en .
 
 ex:aux_bldg a ex:FacilityZone,
         bfo:BFO_0000029,
         owl:Thing ;
-    rdfs:label "보조건물"@ko ;
+    rdfs:label "Auxiliary building"@en ;
     ex:partOf ex:site1 ;
     owl:sameAs ex:aux_bldg .
 
@@ -553,30 +551,30 @@ ex:beadA2 a ex:DiamondBead,
     owl:sameAs ex:beadA2 .
 
 ex:canCut a owl:ObjectProperty ;
-    rdfs:label "~를 자를 수 있다"@ko ;
+    rdfs:label "can cut"@en ;
     rdfs:subPropertyOf ex:canCut ;
     owl:equivalentProperty ex:canCut ;
     owl:sameAs ex:canCut ;
-    skos:definition "규칙 층에서 도출: 장치가 구성품의 재료에 적합하면 자를 수 있다"@ko .
+    skos:definition "Derived in the rule layer: a device can cut a component if it is suitable for the component's material."@en .
 
 ex:concrete_mat a ex:Concrete,
         ex:Material,
         bfo:BFO_0000027,
         owl:Thing ;
-    rdfs:label "콘크리트 재료"@ko ;
+    rdfs:label "concrete material"@en ;
     owl:sameAs ex:concrete_mat .
 
 ex:doseRate a owl:DatatypeProperty,
         owl:FunctionalProperty ;
-    rdfs:label "표면 선량률(mSv/h)"@ko ;
+    rdfs:label "surface dose rate (mSv/h)"@en ;
     rdfs:range xsd:decimal ;
     rdfs:subPropertyOf ex:doseRate ;
     owl:equivalentProperty ex:doseRate ;
     owl:sameAs ex:doseRate ;
-    skos:definition "구성품 표면의 대표 선량률. 단위 mSv/h"@ko .
+    skos:definition "A representative dose rate at the component's surface. Unit mSv/h."@en .
 
 ex:hasAgent a owl:ObjectProperty ;
-    rdfs:label "행위자"@ko ;
+    rdfs:label "has agent"@en ;
     rdfs:domain ex:CuttingOperation,
         bfo:BFO_0000015,
         owl:Thing ;
@@ -585,14 +583,14 @@ ex:hasAgent a owl:ObjectProperty ;
     owl:sameAs ex:hasAgent .
 
 ex:hasCut a owl:ObjectProperty ;
-    rdfs:label "~를 잘랐다"@ko ;
+    rdfs:label "has cut"@en ;
     rdfs:subPropertyOf ex:hasCut ;
     owl:equivalentProperty ex:hasCut ;
-    owl:propertyChainAxiom _:nf1093c0a3603452b9f97d430479bd961b17 ;
+    owl:propertyChainAxiom _:n7a206cd0ecbf4eef9084887b95d07cb1b17 ;
     owl:sameAs ex:hasCut .
 
 ex:madeOf a owl:ObjectProperty ;
-    rdfs:label "~로 만들어졌다"@ko ;
+    rdfs:label "made of"@en ;
     rdfs:range ex:Material,
         bfo:BFO_0000027,
         owl:Thing ;
@@ -602,12 +600,12 @@ ex:madeOf a owl:ObjectProperty ;
 
 ex:massKg a owl:DatatypeProperty,
         owl:FunctionalProperty ;
-    rdfs:label "질량(kg)"@ko ;
+    rdfs:label "mass (kg)"@en ;
     rdfs:range xsd:decimal ;
     rdfs:subPropertyOf ex:massKg ;
     owl:equivalentProperty ex:massKg ;
     owl:sameAs ex:massKg ;
-    skos:definition "물체의 질량. 단위 kg"@ko .
+    skos:definition "The mass of an object. Unit kg."@en .
 
 ex:op2 a ex:CuttingOperation,
         bfo:BFO_0000015,
@@ -629,7 +627,7 @@ ex:op3 a ex:CuttingOperation,
     owl:sameAs ex:op3 .
 
 ex:produced a owl:ObjectProperty ;
-    rdfs:label "~를 산출했다"@ko ;
+    rdfs:label "produced"@en ;
     rdfs:domain ex:CuttingOperation,
         bfo:BFO_0000015,
         owl:Thing ;
@@ -644,14 +642,14 @@ ex:produced a owl:ObjectProperty ;
 ex:robot1 a ex:Robot,
         bfo:BFO_0000030,
         owl:Thing ;
-    rdfs:label "원격 절단 로봇"@ko ;
+    rdfs:label "Remote cutting robot"@en ;
     owl:sameAs ex:robot1 .
 
 ex:saw_B a ex:CuttingDevice,
         ex:WireSaw,
         bfo:BFO_0000030,
         owl:Thing ;
-    rdfs:label "와이어 톱 B"@ko ;
+    rdfs:label "Wire saw B"@en ;
     ex:canCut ex:pipe7,
         ex:sg1 ;
     ex:hasPart ex:wireB ;
@@ -662,15 +660,15 @@ ex:saw_B a ex:CuttingDevice,
 
 ex:serialNumber a owl:DatatypeProperty,
         owl:FunctionalProperty ;
-    rdfs:label "일련번호"@ko ;
+    rdfs:label "serial number"@en ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf ex:serialNumber ;
     owl:equivalentProperty ex:serialNumber ;
     owl:sameAs ex:serialNumber ;
-    skos:definition "장치의 동일성 기준이 되는 제조 일련번호"@ko .
+    skos:definition "The manufacturer's serial number, the identity criterion for a device."@en .
 
 ex:suitableFor a owl:ObjectProperty ;
-    rdfs:label "~에 적합하다"@ko ;
+    rdfs:label "suitable for"@en ;
     rdfs:domain ex:CuttingDevice,
         bfo:BFO_0000030,
         owl:Thing ;
@@ -680,11 +678,11 @@ ex:suitableFor a owl:ObjectProperty ;
     rdfs:subPropertyOf ex:suitableFor ;
     owl:equivalentProperty ex:suitableFor ;
     owl:sameAs ex:suitableFor ;
-    skos:definition "절단 장치가 특정 재료의 절단에 적합함"@ko .
+    skos:definition "A cutting device is suitable for cutting a given material."@en .
 
 ex:usesDevice a owl:FunctionalProperty,
         owl:ObjectProperty ;
-    rdfs:label "~를 장치로 쓴다"@ko ;
+    rdfs:label "uses device"@en ;
     rdfs:domain ex:CuttingOperation,
         bfo:BFO_0000015,
         owl:Thing ;
@@ -695,10 +693,10 @@ ex:usesDevice a owl:FunctionalProperty,
     owl:equivalentProperty ex:usesDevice ;
     owl:inverseOf ex:deviceOf ;
     owl:sameAs ex:usesDevice ;
-    skos:definition "작업 하나는 장치 하나를 쓴다 (함수적)"@ko .
+    skos:definition "One operation uses one device (functional)."@en .
 
 ex:wasteClass a owl:ObjectProperty ;
-    rdfs:label "등급"@ko ;
+    rdfs:label "waste class"@en ;
     rdfs:domain ex:WasteStatus,
         bfo:BFO_0000023,
         owl:Thing ;
@@ -709,12 +707,12 @@ ex:wasteClass a owl:ObjectProperty ;
     owl:sameAs ex:wasteClass .
 
 owl:Nothing a owl:Class ;
-    rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b1,
-        _:nf1093c0a3603452b9f97d430479bd961b13,
-        _:nf1093c0a3603452b9f97d430479bd961b14,
-        _:nf1093c0a3603452b9f97d430479bd961b2,
-        _:nf1093c0a3603452b9f97d430479bd961b5,
-        _:nf1093c0a3603452b9f97d430479bd961b6,
+    rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b1,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b13,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b14,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b2,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b5,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b6,
         ex:Component,
         ex:Concrete,
         ex:ConcreteStructure,
@@ -750,21 +748,21 @@ owl:Nothing a owl:Class ;
     owl:equivalentClass owl:Nothing ;
     owl:sameAs owl:Nothing .
 
-"원자로 압력용기"@ko owl:sameAs "원자로 압력용기"@ko .
+"waste class"@en owl:sameAs "waste class"@en .
 
 ex:ILW a ex:WasteClass,
         owl:Thing ;
-    rdfs:label "중준위"@ko ;
+    rdfs:label "intermediate level"@en ;
     owl:sameAs ex:ILW .
 
 ex:LLW a ex:WasteClass,
         owl:Thing ;
-    rdfs:label "저준위"@ko ;
+    rdfs:label "low level"@en ;
     owl:differentFrom ex:ILW ;
     owl:sameAs ex:LLW .
 
 ex:bearerOf a owl:ObjectProperty ;
-    rdfs:label "~의 담지자다"@ko ;
+    rdfs:label "bearer of"@en ;
     rdfs:range ex:WasteStatus,
         bfo:BFO_0000023,
         owl:Thing ;
@@ -772,14 +770,14 @@ ex:bearerOf a owl:ObjectProperty ;
     owl:equivalentProperty ex:bearerOf ;
     owl:sameAs ex:bearerOf .
 
-ex:bioshield a _:nf1093c0a3603452b9f97d430479bd961b1,
-        _:nf1093c0a3603452b9f97d430479bd961b2,
+ex:bioshield a _:n7a206cd0ecbf4eef9084887b95d07cb1b1,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b2,
         ex:Component,
         ex:ConcreteStructure,
         ex:ContainmentComponent,
         bfo:BFO_0000030,
         owl:Thing ;
-    rdfs:label "생체 차폐체"@ko ;
+    rdfs:label "Biological shield"@en ;
     ex:doseRate 3.5 ;
     ex:locatedIn ex:containment,
         ex:room_RV,
@@ -800,18 +798,18 @@ ex:op1 a ex:CuttingOperation,
 
 ex:partOf a owl:ObjectProperty,
         owl:TransitiveProperty ;
-    rdfs:label "~의 부분이다"@ko ;
+    rdfs:label "part of"@en ;
     rdfs:subPropertyOf ex:partOf ;
     owl:equivalentProperty ex:partOf ;
     owl:inverseOf ex:hasPart ;
     owl:sameAs ex:partOf ;
-    skos:definition "구성품-통합체 관계 (추이적)"@ko .
+    skos:definition "The component–integral whole relation (transitive)."@en .
 
 ex:pipe7 a ex:Component,
         ex:Pipe,
         bfo:BFO_0000030,
         owl:Thing ;
-    rdfs:label "보조 배관 7"@ko ;
+    rdfs:label "Auxiliary pipe 7"@en ;
     ex:doseRate 0.05 ;
     ex:locatedIn ex:aux_bldg,
         ex:site1 ;
@@ -826,7 +824,7 @@ ex:producedBy a owl:ObjectProperty ;
 ex:room_SG a ex:FacilityZone,
         bfo:BFO_0000029,
         owl:Thing ;
-    rdfs:label "증기발생기실"@ko ;
+    rdfs:label "Steam generator room"@en ;
     ex:partOf ex:containment,
         ex:site1 ;
     owl:sameAs ex:room_SG .
@@ -836,11 +834,11 @@ ex:ss_mat a ex:Material,
         ex:Steel,
         bfo:BFO_0000027,
         owl:Thing ;
-    rdfs:label "스테인리스강 재료"@ko ;
+    rdfs:label "stainless steel material"@en ;
     owl:sameAs ex:ss_mat .
 
 ex:targets a owl:ObjectProperty ;
-    rdfs:label "~를 대상으로 한다"@ko ;
+    rdfs:label "targets"@en ;
     rdfs:domain ex:CuttingOperation,
         bfo:BFO_0000015,
         owl:Thing ;
@@ -855,7 +853,7 @@ ex:torch1 a ex:CuttingDevice,
         ex:PlasmaTorch,
         bfo:BFO_0000030,
         owl:Thing ;
-    rdfs:label "플라즈마 토치 1"@ko ;
+    rdfs:label "Plasma torch 1"@en ;
     ex:canCut ex:pipe7,
         ex:rv1,
         ex:sg1 ;
@@ -866,8 +864,8 @@ ex:torch1 a ex:CuttingDevice,
         ex:steel_mat ;
     owl:sameAs ex:torch1 .
 
-ex:wireA a _:nf1093c0a3603452b9f97d430479bd961b7,
-        _:nf1093c0a3603452b9f97d430479bd961b8,
+ex:wireA a _:n7a206cd0ecbf4eef9084887b95d07cb1b7,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b8,
         ex:Wire,
         bfo:BFO_0000030,
         owl:Thing ;
@@ -879,16 +877,16 @@ ex:wireA a _:nf1093c0a3603452b9f97d430479bd961b7,
 owl:DatatypeProperty owl:sameAs owl:DatatypeProperty .
 
 ex:Robot a owl:Class ;
-    rdfs:label "원격 조작 로봇"@ko ;
+    rdfs:label "remote-controlled robot"@en ;
     rdfs:subClassOf ex:Robot,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:Robot ;
     owl:sameAs ex:Robot ;
-    skos:definition "원격으로 조작되어 작업을 수행하는 기계 물체"@ko .
+    skos:definition "A machine that performs work while operated remotely."@en .
 
 ex:StainlessSteel a owl:Class ;
-    rdfs:label "스테인리스강"@ko ;
+    rdfs:label "stainless steel"@en ;
     rdfs:subClassOf ex:Material,
         ex:StainlessSteel,
         ex:Steel,
@@ -896,7 +894,7 @@ ex:StainlessSteel a owl:Class ;
         owl:Thing ;
     owl:equivalentClass ex:StainlessSteel ;
     owl:sameAs ex:StainlessSteel ;
-    skos:definition "크롬을 함유해 부식에 강한 강철"@ko .
+    skos:definition "Steel containing chromium, which resists corrosion."@en .
 
 ex:deviceOf a owl:ObjectProperty ;
     rdfs:subPropertyOf ex:deviceOf ;
@@ -904,29 +902,29 @@ ex:deviceOf a owl:ObjectProperty ;
     owl:sameAs ex:deviceOf .
 
 ex:locatedIn a owl:ObjectProperty ;
-    rdfs:label "~에 위치한다"@ko ;
+    rdfs:label "located in"@en ;
     rdfs:subPropertyOf ex:locatedIn ;
     owl:equivalentProperty ex:locatedIn ;
-    owl:propertyChainAxiom _:nf1093c0a3603452b9f97d430479bd961b19 ;
+    owl:propertyChainAxiom _:n7a206cd0ecbf4eef9084887b95d07cb1b19 ;
     owl:sameAs ex:locatedIn ;
-    skos:definition "물체가 시설 구역 안에 있음. 방이 건물의 부분이면 방 안의 것은 건물 안에도 있다"@ko .
+    skos:definition "An object is inside a facility zone. If a room is part of a building, what is in the room is also in the building."@en .
 
 ex:room_RV a ex:FacilityZone,
         bfo:BFO_0000029,
         owl:Thing ;
-    rdfs:label "원자로실"@ko ;
+    rdfs:label "Reactor room"@en ;
     ex:partOf ex:containment,
         ex:site1 ;
     owl:sameAs ex:room_RV .
 
-ex:rv1 a _:nf1093c0a3603452b9f97d430479bd961b1,
-        _:nf1093c0a3603452b9f97d430479bd961b2,
+ex:rv1 a _:n7a206cd0ecbf4eef9084887b95d07cb1b1,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b2,
         ex:Component,
         ex:ContainmentComponent,
         ex:ReactorVessel,
         bfo:BFO_0000030,
         owl:Thing ;
-    rdfs:label "원자로 압력용기"@ko ;
+    rdfs:label "Reactor pressure vessel"@en ;
     ex:doseRate 120.0 ;
     ex:locatedIn ex:containment,
         ex:room_RV,
@@ -939,99 +937,99 @@ owl:FunctionalProperty owl:sameAs owl:FunctionalProperty .
 owl:Restriction owl:sameAs owl:Restriction .
 
 ex:Concrete a owl:Class ;
-    rdfs:label "콘크리트"@ko ;
+    rdfs:label "concrete"@en ;
     rdfs:subClassOf ex:Concrete,
         ex:Material,
         bfo:BFO_0000027,
         owl:Thing ;
     owl:equivalentClass ex:Concrete ;
     owl:sameAs ex:Concrete ;
-    skos:definition "시멘트·골재·물을 굳힌 재료"@ko .
+    skos:definition "A material made by hardening cement, aggregate and water."@en .
 
 ex:ConcreteStructure a owl:Class ;
-    rdfs:label "콘크리트 구조물"@ko ;
+    rdfs:label "concrete structure"@en ;
     rdfs:subClassOf ex:Component,
         ex:ConcreteStructure,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:ConcreteStructure ;
     owl:sameAs ex:ConcreteStructure ;
-    skos:definition "콘크리트로 된 벽·바닥·차폐체 등의 구성품"@ko .
+    skos:definition "A component such as a wall, floor or shield made of concrete."@en .
 
 ex:Person a owl:Class ;
-    rdfs:label "사람"@ko ;
+    rdfs:label "person"@en ;
     rdfs:subClassOf ex:Person,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:Person ;
     owl:sameAs ex:Person ;
-    skos:definition "작업에 참여하는 인간"@ko .
+    skos:definition "A human who takes part in work."@en .
 
 ex:Pipe a owl:Class ;
-    rdfs:label "배관"@ko ;
+    rdfs:label "pipe"@en ;
     rdfs:subClassOf ex:Component,
         ex:Pipe,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:Pipe ;
     owl:sameAs ex:Pipe ;
-    skos:definition "유체를 나르는 관 형태의 구성품"@ko .
+    skos:definition "A tube-shaped component that carries fluid."@en .
 
 ex:PlasmaTorch a owl:Class ;
-    rdfs:label "플라즈마 토치"@ko ;
+    rdfs:label "plasma torch"@en ;
     rdfs:subClassOf ex:CuttingDevice,
         ex:PlasmaTorch,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:PlasmaTorch ;
     owl:sameAs ex:PlasmaTorch ;
-    skos:definition "플라즈마 아크로 금속을 녹여 절단하는 절단 장치"@ko .
+    skos:definition "A cutting device that cuts metal by melting it with a plasma arc."@en .
 
 ex:ReactorVessel a owl:Class ;
-    rdfs:label "원자로 압력용기"@ko ;
+    rdfs:label "reactor pressure vessel"@en ;
     rdfs:subClassOf ex:Component,
         ex:ReactorVessel,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:ReactorVessel ;
     owl:sameAs ex:ReactorVessel ;
-    skos:definition "원자로 노심을 담는 압력 경계 용기인 구성품"@ko .
+    skos:definition "A component that is the pressure-boundary vessel holding the reactor core."@en .
 
 ex:RemoteCuttingRequired a owl:Class ;
-    rdfs:label "원격 절단 필요 작업"@ko ;
+    rdfs:label "operation requiring remote cutting"@en ;
     rdfs:subClassOf ex:CuttingOperation,
         ex:RemoteCuttingRequired,
         bfo:BFO_0000015,
         owl:Thing ;
     owl:equivalentClass ex:RemoteCuttingRequired ;
     owl:sameAs ex:RemoteCuttingRequired ;
-    skos:definition "선량률 기준을 넘는 구성품을 대상으로 하는 절단 작업 (규칙 층에서 분류)"@ko .
+    skos:definition "A cutting operation targeting a component above the dose-rate threshold (classified in the rule layer)."@en .
 
 ex:SteamGenerator a owl:Class ;
-    rdfs:label "증기발생기"@ko ;
+    rdfs:label "steam generator"@en ;
     rdfs:subClassOf ex:Component,
         ex:SteamGenerator,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:SteamGenerator ;
     owl:sameAs ex:SteamGenerator ;
-    skos:definition "1차 계통의 열로 2차 계통의 증기를 만드는 열교환 구성품"@ko .
+    skos:definition "A heat-exchange component that makes secondary-loop steam from primary-loop heat."@en .
 
 ex:hasPart a owl:ObjectProperty ;
-    rdfs:label "~를 부분으로 가진다"@ko ;
+    rdfs:label "has part"@en ;
     rdfs:subPropertyOf ex:hasPart ;
     owl:equivalentProperty ex:hasPart ;
     owl:sameAs ex:hasPart .
 
-ex:saw_A a _:nf1093c0a3603452b9f97d430479bd961b5,
-        _:nf1093c0a3603452b9f97d430479bd961b6,
-        _:nf1093c0a3603452b9f97d430479bd961b8,
+ex:saw_A a _:n7a206cd0ecbf4eef9084887b95d07cb1b5,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b6,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b8,
         ex:CuttingDevice,
         ex:DiamondWireSaw,
         ex:WireSaw,
         bfo:BFO_0000030,
         owl:Thing ;
-    rdfs:label "와이어 톱 A"@ko ;
+    rdfs:label "Wire saw A"@en ;
     ex:canCut ex:bioshield,
         ex:pipe7,
         ex:rv1,
@@ -1051,14 +1049,14 @@ ex:saw_A a _:nf1093c0a3603452b9f97d430479bd961b5,
         ex:torch1 ;
     owl:sameAs ex:saw_A .
 
-ex:sg1 a _:nf1093c0a3603452b9f97d430479bd961b1,
-        _:nf1093c0a3603452b9f97d430479bd961b2,
+ex:sg1 a _:n7a206cd0ecbf4eef9084887b95d07cb1b1,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b2,
         ex:Component,
         ex:ContainmentComponent,
         ex:SteamGenerator,
         bfo:BFO_0000030,
         owl:Thing ;
-    rdfs:label "증기발생기 1"@ko ;
+    rdfs:label "Steam generator 1"@en ;
     ex:doseRate 0.8 ;
     ex:locatedIn ex:containment,
         ex:room_SG,
@@ -1070,37 +1068,37 @@ ex:steel_mat a ex:Material,
         ex:Steel,
         bfo:BFO_0000027,
         owl:Thing ;
-    rdfs:label "탄소강 재료"@ko ;
+    rdfs:label "carbon steel material"@en ;
     owl:sameAs ex:steel_mat .
 
 xsd:string a rdfs:Datatype ;
     owl:sameAs xsd:string .
 
 ex:DiamondBead a owl:Class ;
-    rdfs:label "다이아몬드 비드"@ko ;
+    rdfs:label "diamond bead"@en ;
     rdfs:subClassOf ex:DiamondBead,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:DiamondBead ;
     owl:sameAs ex:DiamondBead ;
-    skos:definition "와이어에 끼워 절삭면을 이루는 다이아몬드 입자 구슬"@ko .
+    skos:definition "A bead of diamond grit threaded on a wire to form the cutting surface."@en .
 
 ex:DiamondWireSaw a owl:Class ;
-    rdfs:label "다이아몬드 와이어 톱"@ko ;
-    rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b5,
-        _:nf1093c0a3603452b9f97d430479bd961b6,
+    rdfs:label "diamond wire saw"@en ;
+    rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b5,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b6,
         ex:CuttingDevice,
         ex:DiamondWireSaw,
         ex:WireSaw,
         bfo:BFO_0000030,
         owl:Thing ;
-    owl:equivalentClass _:nf1093c0a3603452b9f97d430479bd961b5,
+    owl:equivalentClass _:n7a206cd0ecbf4eef9084887b95d07cb1b5,
         ex:DiamondWireSaw ;
     owl:sameAs ex:DiamondWireSaw ;
-    skos:definition "다이아몬드 비드가 달린 와이어를 부분으로 가진 와이어 톱"@ko .
+    skos:definition "A wire saw that has as a part a wire carrying diamond beads."@en .
 
 ex:Steel a owl:Class ;
-    rdfs:label "강철"@ko ;
+    rdfs:label "steel"@en ;
     rdfs:subClassOf ex:Material,
         ex:Steel,
         bfo:BFO_0000027,
@@ -1108,29 +1106,29 @@ ex:Steel a owl:Class ;
     owl:disjointWith ex:Concrete ;
     owl:equivalentClass ex:Steel ;
     owl:sameAs ex:Steel ;
-    skos:definition "철을 주성분으로 하는 금속 재료"@ko .
+    skos:definition "A metal material whose main constituent is iron."@en .
 
 ex:WasteClass a owl:Class ;
-    rdfs:label "폐기물 등급"@ko ;
+    rdfs:label "waste class"@en ;
     rdfs:subClassOf ex:WasteClass,
         owl:Thing ;
     owl:equivalentClass ex:WasteClass ;
     owl:sameAs ex:WasteClass ;
-    skos:definition "폐기물 지위에 부여되는 방사능 준위 범주"@ko .
+    skos:definition "A radioactivity-level category assigned to a waste status."@en .
 
 ex:Wire a owl:Class ;
-    rdfs:label "와이어"@ko ;
+    rdfs:label "wire"@en ;
     rdfs:subClassOf ex:Wire,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:Wire ;
     owl:sameAs ex:Wire ;
-    skos:definition "와이어 톱에 장착되는 고강도 강선 부품"@ko .
+    skos:definition "A high-strength steel wire part mounted on a wire saw."@en .
 
 ex:containment a ex:FacilityZone,
         bfo:BFO_0000029,
         owl:Thing ;
-    rdfs:label "격납건물"@ko ;
+    rdfs:label "containment building"@en ;
     ex:hasPart ex:room_RV,
         ex:room_SG ;
     ex:partOf ex:site1 ;
@@ -1139,38 +1137,38 @@ ex:containment a ex:FacilityZone,
 () owl:sameAs () .
 
 ex:ContainmentComponent a owl:Class ;
-    rdfs:label "격납건물 내 구성품"@ko ;
-    rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b1,
-        _:nf1093c0a3603452b9f97d430479bd961b2,
+    rdfs:label "component in containment"@en ;
+    rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b1,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b2,
         ex:Component,
         ex:ContainmentComponent,
         bfo:BFO_0000030,
         owl:Thing ;
-    owl:equivalentClass _:nf1093c0a3603452b9f97d430479bd961b1,
+    owl:equivalentClass _:n7a206cd0ecbf4eef9084887b95d07cb1b1,
         ex:ContainmentComponent ;
     owl:sameAs ex:ContainmentComponent ;
-    skos:definition "격납건물 안에 위치한 구성품"@ko .
+    skos:definition "A component located inside the containment building."@en .
 
 ex:FacilityZone a owl:Class ;
-    rdfs:label "시설 구역"@ko ;
+    rdfs:label "facility zone"@en ;
     rdfs:subClassOf ex:FacilityZone,
         bfo:BFO_0000029,
         owl:Thing ;
     owl:equivalentClass ex:FacilityZone ;
     owl:sameAs ex:FacilityZone ;
-    skos:definition "시설의 구조물이 둘러싸 만든 공간"@ko .
+    skos:definition "A space enclosed by the facility's structures."@en .
 
 ex:WastePiece a owl:Class ;
-    rdfs:label "폐기물 조각"@ko ;
+    rdfs:label "waste piece"@en ;
     rdfs:subClassOf ex:WastePiece,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:WastePiece ;
     owl:sameAs ex:WastePiece ;
-    skos:definition "절단 작업으로 생겨난 물체"@ko .
+    skos:definition "An object that came into being through a cutting operation."@en .
 
 ex:WireSaw a owl:Class ;
-    rdfs:label "와이어 톱"@ko ;
+    rdfs:label "wire saw"@en ;
     rdfs:subClassOf ex:CuttingDevice,
         ex:WireSaw,
         bfo:BFO_0000030,
@@ -1178,12 +1176,12 @@ ex:WireSaw a owl:Class ;
     owl:disjointWith ex:PlasmaTorch ;
     owl:equivalentClass ex:WireSaw ;
     owl:sameAs ex:WireSaw ;
-    skos:definition "회전하는 와이어로 대상을 절단하는 절단 장치"@ko .
+    skos:definition "A cutting device that cuts its target with a moving wire."@en .
 
 ex:site1 a ex:FacilityZone,
         bfo:BFO_0000029,
         owl:Thing ;
-    rdfs:label "가상 원전 부지"@ko ;
+    rdfs:label "Made-up plant site"@en ;
     ex:hasPart ex:aux_bldg,
         ex:containment,
         ex:room_RV,
@@ -1191,16 +1189,16 @@ ex:site1 a ex:FacilityZone,
     owl:sameAs ex:site1 .
 
 ex:WasteObject a owl:Class ;
-    rdfs:label "폐기물 지위를 가진 물체"@ko ;
-    rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b13,
-        _:nf1093c0a3603452b9f97d430479bd961b14,
+    rdfs:label "object with waste status"@en ;
+    rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b13,
+        _:n7a206cd0ecbf4eef9084887b95d07cb1b14,
         ex:WasteObject,
         bfo:BFO_0000030,
         owl:Thing ;
-    owl:equivalentClass _:nf1093c0a3603452b9f97d430479bd961b13,
+    owl:equivalentClass _:n7a206cd0ecbf4eef9084887b95d07cb1b13,
         ex:WasteObject ;
     owl:sameAs ex:WasteObject ;
-    skos:definition "폐기물 지위의 담지자인 물체"@ko .
+    skos:definition "An object that is the bearer of a waste status."@en .
 
 bfo:BFO_0000029 a owl:Class ;
     rdfs:label "site" ;
@@ -1213,35 +1211,35 @@ bfo:BFO_0000029 a owl:Class ;
 owl:AnnotationProperty owl:sameAs owl:AnnotationProperty .
 
 ex:WasteStatus a owl:Class ;
-    rdfs:label "폐기물 지위"@ko ;
+    rdfs:label "waste status"@en ;
     rdfs:subClassOf ex:WasteStatus,
         bfo:BFO_0000023,
         owl:Thing ;
     owl:equivalentClass ex:WasteStatus ;
     owl:sameAs ex:WasteStatus ;
-    skos:definition "규제 판정에 따라 물체가 방사성 폐기물로 취급되는 역할"@ko .
+    skos:definition "A role by which an object is treated as radioactive waste under a regulatory judgment."@en .
 
 xsd:decimal a rdfs:Datatype ;
     owl:disjointWith xsd:string ;
     owl:sameAs xsd:decimal .
 
 ex:CuttingOperation a owl:Class ;
-    rdfs:label "절단 작업"@ko ;
+    rdfs:label "cutting operation"@en ;
     rdfs:subClassOf ex:CuttingOperation,
         bfo:BFO_0000015,
         owl:Thing ;
     owl:equivalentClass ex:CuttingOperation ;
     owl:sameAs ex:CuttingOperation ;
-    skos:definition "절단 장치로 구성품을 분리하는 과정"@ko .
+    skos:definition "A process that separates a component with a cutting device."@en .
 
 ex:Material a owl:Class ;
-    rdfs:label "재료"@ko ;
+    rdfs:label "material"@en ;
     rdfs:subClassOf ex:Material,
         bfo:BFO_0000027,
         owl:Thing ;
     owl:equivalentClass ex:Material ;
     owl:sameAs ex:Material ;
-    skos:definition "구성품이나 장치를 이루는 물질의 일정량"@ko .
+    skos:definition "An amount of stuff making up a component or device."@en .
 
 bfo:BFO_0000023 a owl:Class ;
     rdfs:label "role" ;
@@ -1251,13 +1249,13 @@ bfo:BFO_0000023 a owl:Class ;
     owl:sameAs bfo:BFO_0000023 .
 
 ex:CuttingDevice a owl:Class ;
-    rdfs:label "절단 장치"@ko ;
+    rdfs:label "cutting device"@en ;
     rdfs:subClassOf ex:CuttingDevice,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:CuttingDevice ;
     owl:sameAs ex:CuttingDevice ;
-    skos:definition "대상을 둘 이상으로 분리하도록 설계된 물체"@ko .
+    skos:definition "An object designed to separate a target into two or more pieces."@en .
 
 bfo:BFO_0000027 a owl:Class ;
     rdfs:label "object aggregate" ;
@@ -1274,14 +1272,13 @@ bfo:BFO_0000015 a owl:Class ;
     owl:sameAs bfo:BFO_0000015 .
 
 ex:Component a owl:Class ;
-    rdfs:label "component"@en,
-        "구성품"@ko ;
+    rdfs:label "component"@en ;
     rdfs:subClassOf ex:Component,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:Component ;
     owl:sameAs ex:Component ;
-    skos:definition "해체 대상 시설을 이루는 물체로서, 절단·철거의 대상이 되는 것"@ko .
+    skos:definition "An object making up the facility being decommissioned, which is a target of cutting and demolition."@en .
 
 owl:ObjectProperty owl:sameAs owl:ObjectProperty .
 
@@ -1303,133 +1300,133 @@ owl:Thing a owl:Class ;
     owl:equivalentClass owl:Thing ;
     owl:sameAs owl:Thing .
 
-_:nf1093c0a3603452b9f97d430479bd961b21 a owl:AllDisjointClasses ;
-    owl:members _:nf1093c0a3603452b9f97d430479bd961b22 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b21 .
+_:n7a206cd0ecbf4eef9084887b95d07cb1b21 a owl:AllDisjointClasses ;
+    owl:members _:n7a206cd0ecbf4eef9084887b95d07cb1b22 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b21 .
 
-_:nf1093c0a3603452b9f97d430479bd961b10 rdf:first _:nf1093c0a3603452b9f97d430479bd961b8 ;
+_:n7a206cd0ecbf4eef9084887b95d07cb1b10 rdf:first _:n7a206cd0ecbf4eef9084887b95d07cb1b8 ;
     rdf:rest () ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b10 .
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b10 .
 
-_:nf1093c0a3603452b9f97d430479bd961b11 rdf:first ex:WireSaw ;
-    rdf:rest _:nf1093c0a3603452b9f97d430479bd961b12 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b11 .
+_:n7a206cd0ecbf4eef9084887b95d07cb1b11 rdf:first ex:WireSaw ;
+    rdf:rest _:n7a206cd0ecbf4eef9084887b95d07cb1b12 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b11 .
 
-_:nf1093c0a3603452b9f97d430479bd961b12 rdf:first _:nf1093c0a3603452b9f97d430479bd961b6 ;
+_:n7a206cd0ecbf4eef9084887b95d07cb1b12 rdf:first _:n7a206cd0ecbf4eef9084887b95d07cb1b6 ;
     rdf:rest () ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b12 .
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b12 .
 
-_:nf1093c0a3603452b9f97d430479bd961b15 rdf:first bfo:BFO_0000030 ;
-    rdf:rest _:nf1093c0a3603452b9f97d430479bd961b16 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b15 .
+_:n7a206cd0ecbf4eef9084887b95d07cb1b15 rdf:first bfo:BFO_0000030 ;
+    rdf:rest _:n7a206cd0ecbf4eef9084887b95d07cb1b16 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b15 .
 
-_:nf1093c0a3603452b9f97d430479bd961b16 rdf:first _:nf1093c0a3603452b9f97d430479bd961b14 ;
+_:n7a206cd0ecbf4eef9084887b95d07cb1b16 rdf:first _:n7a206cd0ecbf4eef9084887b95d07cb1b14 ;
     rdf:rest () ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b16 .
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b16 .
 
-_:nf1093c0a3603452b9f97d430479bd961b17 rdf:first ex:deviceOf ;
-    rdf:rest _:nf1093c0a3603452b9f97d430479bd961b18 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b17 .
+_:n7a206cd0ecbf4eef9084887b95d07cb1b17 rdf:first ex:deviceOf ;
+    rdf:rest _:n7a206cd0ecbf4eef9084887b95d07cb1b18 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b17 .
 
-_:nf1093c0a3603452b9f97d430479bd961b18 rdf:first ex:targets ;
+_:n7a206cd0ecbf4eef9084887b95d07cb1b18 rdf:first ex:targets ;
     rdf:rest () ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b18 .
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b18 .
 
-_:nf1093c0a3603452b9f97d430479bd961b19 rdf:first ex:locatedIn ;
-    rdf:rest _:nf1093c0a3603452b9f97d430479bd961b20 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b19 .
+_:n7a206cd0ecbf4eef9084887b95d07cb1b19 rdf:first ex:locatedIn ;
+    rdf:rest _:n7a206cd0ecbf4eef9084887b95d07cb1b20 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b19 .
 
-_:nf1093c0a3603452b9f97d430479bd961b20 rdf:first ex:partOf ;
+_:n7a206cd0ecbf4eef9084887b95d07cb1b20 rdf:first ex:partOf ;
     rdf:rest () ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b20 .
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b20 .
 
-_:nf1093c0a3603452b9f97d430479bd961b22 rdf:first ex:ReactorVessel ;
-    rdf:rest _:nf1093c0a3603452b9f97d430479bd961b23 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b22 .
+_:n7a206cd0ecbf4eef9084887b95d07cb1b22 rdf:first ex:ReactorVessel ;
+    rdf:rest _:n7a206cd0ecbf4eef9084887b95d07cb1b23 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b22 .
 
-_:nf1093c0a3603452b9f97d430479bd961b23 rdf:first ex:SteamGenerator ;
-    rdf:rest _:nf1093c0a3603452b9f97d430479bd961b24 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b23 .
+_:n7a206cd0ecbf4eef9084887b95d07cb1b23 rdf:first ex:SteamGenerator ;
+    rdf:rest _:n7a206cd0ecbf4eef9084887b95d07cb1b24 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b23 .
 
-_:nf1093c0a3603452b9f97d430479bd961b24 rdf:first ex:Pipe ;
-    rdf:rest _:nf1093c0a3603452b9f97d430479bd961b25 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b24 .
+_:n7a206cd0ecbf4eef9084887b95d07cb1b24 rdf:first ex:Pipe ;
+    rdf:rest _:n7a206cd0ecbf4eef9084887b95d07cb1b25 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b24 .
 
-_:nf1093c0a3603452b9f97d430479bd961b25 rdf:first ex:ConcreteStructure ;
+_:n7a206cd0ecbf4eef9084887b95d07cb1b25 rdf:first ex:ConcreteStructure ;
     rdf:rest () ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b25 .
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b25 .
 
-_:nf1093c0a3603452b9f97d430479bd961b3 rdf:first ex:Component ;
-    rdf:rest _:nf1093c0a3603452b9f97d430479bd961b4 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b3 .
+_:n7a206cd0ecbf4eef9084887b95d07cb1b3 rdf:first ex:Component ;
+    rdf:rest _:n7a206cd0ecbf4eef9084887b95d07cb1b4 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b3 .
 
-_:nf1093c0a3603452b9f97d430479bd961b4 rdf:first _:nf1093c0a3603452b9f97d430479bd961b2 ;
+_:n7a206cd0ecbf4eef9084887b95d07cb1b4 rdf:first _:n7a206cd0ecbf4eef9084887b95d07cb1b2 ;
     rdf:rest () ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b4 .
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b4 .
 
-_:nf1093c0a3603452b9f97d430479bd961b9 rdf:first ex:Wire ;
-    rdf:rest _:nf1093c0a3603452b9f97d430479bd961b10 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b9 .
+_:n7a206cd0ecbf4eef9084887b95d07cb1b9 rdf:first ex:Wire ;
+    rdf:rest _:n7a206cd0ecbf4eef9084887b95d07cb1b10 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b9 .
 
-_:nf1093c0a3603452b9f97d430479bd961b7 rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b8,
+_:n7a206cd0ecbf4eef9084887b95d07cb1b7 rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b8,
         ex:Wire,
         bfo:BFO_0000030,
         owl:Thing ;
-    owl:intersectionOf _:nf1093c0a3603452b9f97d430479bd961b9 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b7 .
+    owl:intersectionOf _:n7a206cd0ecbf4eef9084887b95d07cb1b9 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b7 .
 
-_:nf1093c0a3603452b9f97d430479bd961b5 rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b6,
+_:n7a206cd0ecbf4eef9084887b95d07cb1b5 rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b6,
         ex:CuttingDevice,
         ex:DiamondWireSaw,
         ex:WireSaw,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:DiamondWireSaw ;
-    owl:intersectionOf _:nf1093c0a3603452b9f97d430479bd961b11 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b5 .
+    owl:intersectionOf _:n7a206cd0ecbf4eef9084887b95d07cb1b11 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b5 .
 
-_:nf1093c0a3603452b9f97d430479bd961b1 rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b2,
+_:n7a206cd0ecbf4eef9084887b95d07cb1b1 rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b2,
         ex:Component,
         ex:ContainmentComponent,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:ContainmentComponent ;
-    owl:intersectionOf _:nf1093c0a3603452b9f97d430479bd961b3 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b1 .
+    owl:intersectionOf _:n7a206cd0ecbf4eef9084887b95d07cb1b3 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b1 .
 
-_:nf1093c0a3603452b9f97d430479bd961b8 a owl:Restriction ;
-    rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b8 ;
-    owl:equivalentClass _:nf1093c0a3603452b9f97d430479bd961b8 ;
+_:n7a206cd0ecbf4eef9084887b95d07cb1b8 a owl:Restriction ;
+    rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b8 ;
+    owl:equivalentClass _:n7a206cd0ecbf4eef9084887b95d07cb1b8 ;
     owl:onProperty ex:hasPart ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b8 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b8 ;
     owl:someValuesFrom ex:DiamondBead .
 
-_:nf1093c0a3603452b9f97d430479bd961b13 rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b14,
+_:n7a206cd0ecbf4eef9084887b95d07cb1b13 rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b14,
         ex:WasteObject,
         bfo:BFO_0000030,
         owl:Thing ;
     owl:equivalentClass ex:WasteObject ;
-    owl:intersectionOf _:nf1093c0a3603452b9f97d430479bd961b15 ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b13 .
+    owl:intersectionOf _:n7a206cd0ecbf4eef9084887b95d07cb1b15 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b13 .
 
-_:nf1093c0a3603452b9f97d430479bd961b6 a owl:Restriction ;
-    rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b6 ;
-    owl:equivalentClass _:nf1093c0a3603452b9f97d430479bd961b6 ;
+_:n7a206cd0ecbf4eef9084887b95d07cb1b6 a owl:Restriction ;
+    rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b6 ;
+    owl:equivalentClass _:n7a206cd0ecbf4eef9084887b95d07cb1b6 ;
     owl:onProperty ex:hasPart ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b6 ;
-    owl:someValuesFrom _:nf1093c0a3603452b9f97d430479bd961b7 .
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b6 ;
+    owl:someValuesFrom _:n7a206cd0ecbf4eef9084887b95d07cb1b7 .
 
-_:nf1093c0a3603452b9f97d430479bd961b2 a owl:Restriction ;
-    rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b2 ;
-    owl:equivalentClass _:nf1093c0a3603452b9f97d430479bd961b2 ;
+_:n7a206cd0ecbf4eef9084887b95d07cb1b2 a owl:Restriction ;
+    rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b2 ;
+    owl:equivalentClass _:n7a206cd0ecbf4eef9084887b95d07cb1b2 ;
     owl:hasValue ex:containment ;
     owl:onProperty ex:locatedIn ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b2 .
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b2 .
 
-_:nf1093c0a3603452b9f97d430479bd961b14 a owl:Restriction ;
-    rdfs:subClassOf _:nf1093c0a3603452b9f97d430479bd961b14 ;
-    owl:equivalentClass _:nf1093c0a3603452b9f97d430479bd961b14 ;
+_:n7a206cd0ecbf4eef9084887b95d07cb1b14 a owl:Restriction ;
+    rdfs:subClassOf _:n7a206cd0ecbf4eef9084887b95d07cb1b14 ;
+    owl:equivalentClass _:n7a206cd0ecbf4eef9084887b95d07cb1b14 ;
     owl:onProperty ex:bearerOf ;
-    owl:sameAs _:nf1093c0a3603452b9f97d430479bd961b14 ;
+    owl:sameAs _:n7a206cd0ecbf4eef9084887b95d07cb1b14 ;
     owl:someValuesFrom ex:WasteStatus .
 

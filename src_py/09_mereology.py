@@ -9,72 +9,72 @@
 # ---
 
 # %% [markdown]
-# # 09. 메레올로지 — 부분과 전체의 논리
+# # 09. Mereology — the logic of parts and wholes
 #
-# **학습 목표**
-# - 메레올로지(mereology)가 집합론과 어떻게 다른지 설명할 수 있다.
-# - 기초 공리(반사성·반대칭성·추이성)와 정의되는 관계(진부분, 겹침, 분리)를 이해하고 코드로 검증한다.
-# - 보충 원리(약한·강한 보충)가 **모델링 누락**을 찾아 주는 것을 체험한다.
-# - 합(fusion)과 원자(atom), 합성의 문제(무엇이 모이면 하나가 되는가)를 이해한다.
-# - 일상의 '부분'이 여러 관계로 나뉘며, 섞으면 추이성이 깨진다는 것을 확인한다.
+# **Learning goals**
+# - Explain how mereology differs from set theory.
+# - Understand the basic axioms (reflexivity, antisymmetry, transitivity) and the defined relations (proper part, overlap, disjointness), and check them in code.
+# - See supplementation principles (weak and strong) **find modeling omissions**.
+# - Understand fusions, atoms and the composition problem (when do things come together to make one thing?).
+# - See that everyday "part" splits into several relations, and that mixing them breaks transitivity.
 #
 # ---
 #
-# ## 들어가며
+# ## Introduction
 #
-# 해체 장비를 기술하다 보면 '부분' 관계가 끝없이 나옵니다.
-# 다이아몬드 비드는 와이어의 부분이고, 와이어는 와이어 톱의 부분이고, 와이어 톱은 절단 시스템의 부분입니다.
-# 방은 층의 부분이고, 층은 건물의 부분입니다. 절단 단계는 해체 작업의 부분입니다.
+# Describe decommissioning equipment and parthood comes up endlessly.
+# A diamond bead is part of a wire, the wire is part of a wire saw, the wire saw is part of a cutting system.
+# A room is part of a floor, a floor is part of a building. A cutting phase is part of a dismantling job.
 #
-# 이 관계를 아무렇게나 쓰면 이상한 결론이 나옵니다. "작업자의 손은 작업자의 부분, 작업자는 작업팀의 부분, 그러므로 손은 작업팀의 부분."
-# 부분 관계에도 **논리**가 있어야 합니다. 그것이 **메레올로지(mereology, 그리스어 meros = 부분)**입니다.
+# Use the relation carelessly and odd conclusions follow: "The worker's hand is part of the worker, the worker is part of the crew, so the hand is part of the crew."
+# Parthood needs a **logic** too. That logic is **mereology** (Greek *meros* = part).
 #
-# 폴란드 논리학자 레시니에프스키(Leśniewski, 1916)가 집합론의 역설을 피하려고 만든 체계에서 출발했고, 지금은 형식 존재론의 핵심 도구입니다.
-# BFO, DOLCE 같은 상위 온톨로지와 OBO 관계 온톨로지의 `part_of`가 모두 메레올로지에 기반합니다.
+# It started with the system the Polish logician Leśniewski (1916) built to avoid the paradoxes of set theory, and it is now a core tool of formal ontology.
+# The `part_of` of upper ontologies such as BFO and DOLCE and of the OBO Relation Ontology are all based on mereology.
 
 # %% [markdown]
-# ## 1. 집합론과 무엇이 다른가
+# ## 1. How it differs from set theory
 #
-# | | 집합론 | 메레올로지 |
+# | | Set theory | Mereology |
 # |---|---|---|
-# | 기본 관계 | 원소 ∈ | 부분 ≤ (part-of) |
-# | 추이성 | ∈는 추이적이지 않음 (a ∈ {a} ∈ {{a}} 이지만 a ∉ {{a}}) | ≤는 추이적 |
-# | 공집합 | 있음 | 보통 '빈 부분'은 없음 |
-# | 같은 원소, 다른 대상? | {a}와 {{a}}는 다름 | 같은 부분들로 이루어진 것은 같음(외연성, 강한 체계에서) |
-# | 추상성 | 집합은 추상적 대상 | 합(sum)은 구체적 대상일 수 있음 |
+# | basic relation | membership ∈ | parthood ≤ (part-of) |
+# | transitivity | ∈ is not transitive (a ∈ {a} ∈ {{a}} but a ∉ {{a}}) | ≤ is transitive |
+# | empty thing | the empty set exists | usually no "empty part" |
+# | same members, different objects? | {a} and {{a}} differ | things made of the same parts are the same (extensionality, in strong systems) |
+# | abstractness | sets are abstract objects | a sum can be a concrete object |
 #
-# 와이어 톱은 부품들의 **집합**이 아닙니다. 부품들의 집합은 추상적 대상이고, 무게도 없고 무엇을 자르지도 못합니다.
-# 와이어 톱은 부품들이 **모여 이룬 구체적인 전체**입니다. 메레올로지는 이 '모여 이룸'을 다룹니다.
+# A wire saw is not **the set** of its parts. The set of parts is an abstract object; it has no weight and cuts nothing.
+# A wire saw is **a concrete whole made up of** its parts. Mereology deals with this "making up".
 
 # %% [markdown]
-# ## 2. 기초 메레올로지 (Ground Mereology, M)
+# ## 2. Ground mereology (M)
 #
-# 기본 관계 하나 **P(x, y): x는 y의 부분이다**와 세 개의 공리로 시작합니다.
+# Start with one basic relation **P(x, y): x is part of y** and three axioms.
 #
-# | 공리 | 식 | 뜻 |
+# | Axiom | Formula | Meaning |
 # |---|---|---|
-# | 반사성 | P(x, x) | 모든 것은 자기 자신의 (비진)부분이다 |
-# | 반대칭성 | P(x, y) ∧ P(y, x) → x = y | 서로가 서로의 부분이면 같은 것이다 |
-# | 추이성 | P(x, y) ∧ P(y, z) → P(x, z) | 부분의 부분은 부분이다 |
+# | reflexivity | P(x, x) | everything is an (improper) part of itself |
+# | antisymmetry | P(x, y) ∧ P(y, x) → x = y | things that are parts of each other are the same |
+# | transitivity | P(x, y) ∧ P(y, z) → P(x, z) | a part of a part is a part |
 #
-# 이 세 공리는 P가 **부분 순서(partial order)**라는 뜻입니다. 02장에서 공리 세 개로 512개의 해석이 19개로 줄었던 것이 바로 이것이었습니다.
+# These three axioms say P is a **partial order**. That's exactly what cut 512 interpretations down to 19 in chapter 02.
 #
-# 이 P로부터 다른 관계를 **정의**합니다.
+# Other relations are **defined** from P.
 #
-# - **진부분 PP(x, y)** := P(x, y) ∧ x ≠ y — 자기 자신이 아닌 부분
-# - **겹침 O(x, y)** := ∃z (P(z, x) ∧ P(z, y)) — 공통 부분이 있음
-# - **분리 D(x, y)** := ¬O(x, y) — 공통 부분이 없음
-# - **아래겹침 U(x, y)** := ∃z (P(x, z) ∧ P(y, z)) — 둘 다를 부분으로 갖는 무언가가 있음
+# - **Proper part PP(x, y)** := P(x, y) ∧ x ≠ y — a part other than the thing itself
+# - **Overlap O(x, y)** := ∃z (P(z, x) ∧ P(z, y)) — they share a part
+# - **Disjoint D(x, y)** := ¬O(x, y) — no shared part
+# - **Underlap U(x, y)** := ∃z (P(x, z) ∧ P(y, z)) — something has both as parts
 
 # %% [markdown]
-# ## 3. 실습 1: 메레올로지 검증기
+# ## 3. Practice 1: a mereology checker
 
 # %%
 from itertools import product
 
 class Mereology:
     def __init__(self, things, direct_parts):
-        """direct_parts: {(부분, 전체), ...} 직접 관계만 적으면 반사·추이 폐포를 계산한다."""
+        """direct_parts: {(part, whole), ...}. Write only the direct relations; reflexive/transitive closure is computed."""
         self.things = set(things)
         self.P = {(x, x) for x in self.things} | set(direct_parts)
         self._closure()
@@ -97,16 +97,16 @@ class Mereology:
     def check(self):
         T = self.things
         res = {
-            "반사성": all(self.part(x, x) for x in T),
-            "반대칭성": all(not (self.part(x, y) and self.part(y, x)) or x == y for x in T for y in T),
-            "추이성": all(not (self.part(x, y) and self.part(y, z)) or self.part(x, z) for x in T for y in T for z in T),
+            "reflexivity": all(self.part(x, x) for x in T),
+            "antisymmetry": all(not (self.part(x, y) and self.part(y, x)) or x == y for x in T for y in T),
+            "transitivity": all(not (self.part(x, y) and self.part(y, z)) or self.part(x, z) for x in T for y in T for z in T),
         }
         weak = [(x, y) for x in T for y in T if self.proper_part(x, y)
                 and not any(self.part(z, y) and self.disjoint(z, x) for z in T)]
-        res["약한 보충"] = not weak
+        res["weak supplementation"] = not weak
         return res, weak
 
-# 절단 로봇 시스템 (일반적인 구성, 학습용)
+# a cutting robot system (generic configuration, for teaching)
 things = ["CuttingSystem", "RobotArm", "WireSawUnit", "Wire", "DiamondBead", "Pulley",
           "Joint1", "Joint2", "Controller"]
 direct = {
@@ -116,95 +116,95 @@ direct = {
 }
 M = Mereology(things, direct)
 report, weak_violations = M.check()
-print("공리 검사:", report)
+print("axiom check:", report)
 print()
-print("DiamondBead는 CuttingSystem의 부분인가? (추이성으로 도출)", M.part("DiamondBead", "CuttingSystem"))
-print("Wire와 WireSawUnit은 겹치는가?", M.overlap("Wire", "WireSawUnit"))
-print("Wire와 RobotArm은 분리되어 있는가?", M.disjoint("Wire", "RobotArm"))
-print("원자(더 쪼갤 부분이 없는 것):", sorted(M.atoms()))
+print("Is DiamondBead part of CuttingSystem? (derived by transitivity)", M.part("DiamondBead", "CuttingSystem"))
+print("Do Wire and WireSawUnit overlap?", M.overlap("Wire", "WireSawUnit"))
+print("Are Wire and RobotArm disjoint?", M.disjoint("Wire", "RobotArm"))
+print("atoms (things with no proper parts):", sorted(M.atoms()))
 
 # %% [markdown]
-# 직접 관계 8개만 적었는데, 추이성 덕분에 "비드는 절단 시스템의 부분이다" 같은 사실이 자동으로 나왔습니다.
-# 그런데 **약한 보충**이 실패했습니다. 이것이 무슨 뜻인지 보겠습니다.
+# We wrote only 8 direct relations, and transitivity automatically produced facts like "the bead is part of the cutting system".
+# But **weak supplementation** failed. Let's see what that means.
 
 # %% [markdown]
-# ## 4. 보충 원리 — 부분이 하나뿐인 전체는 없다
+# ## 4. Supplementation — no whole has only one part
 #
-# 다음 상황을 생각해 봅시다. x가 y의 진부분인데, y에는 x 말고 다른 부분이 **전혀 없다**.
-# 그렇다면 y는 x보다 '더 큰' 무엇인가요? y에서 x를 빼면 아무것도 남지 않습니다. 이상합니다.
-# 이 직관을 공리로 만든 것이 보충 원리입니다.
+# Consider this: x is a proper part of y, but y has **no other part at all** besides x.
+# Then in what sense is y "bigger" than x? Take x away from y and nothing is left. That's strange.
+# Supplementation principles turn this intuition into axioms.
 #
-# - **약한 보충 (Weak Supplementation)**: PP(x, y) → ∃z (P(z, y) ∧ D(z, x))
-#   "y에 진부분 x가 있다면, y에는 x와 겹치지 않는 다른 부분도 있다."
-# - **강한 보충 (Strong Supplementation)**: ¬P(y, x) → ∃z (P(z, y) ∧ D(z, x))
-#   "y가 x의 부분이 아니라면, y에는 x와 겹치지 않는 부분이 있다." (같은 부분을 가진 둘은 같다는 외연성을 함축)
+# - **Weak supplementation**: PP(x, y) → ∃z (P(z, y) ∧ D(z, x))
+#   "If y has a proper part x, then y also has another part that does not overlap x."
+# - **Strong supplementation**: ¬P(y, x) → ∃z (P(z, y) ∧ D(z, x))
+#   "If y is not part of x, then y has a part that does not overlap x." (Implies extensionality: two things with the same parts are the same.)
 #
-# 기초 메레올로지 M에 약한 보충을 더하면 **최소 메레올로지(MM)**, 강한 보충을 더하면 **외연적 메레올로지(EM)**라고 부릅니다.
+# Ground mereology M plus weak supplementation is called **minimal mereology (MM)**; with strong supplementation it is **extensional mereology (EM)**.
 
 # %%
-print("약한 보충 위반:", weak_violations)
+print("weak supplementation violations:", weak_violations)
 
 # %% [markdown]
-# **위반: (DiamondBead, Wire).** 우리는 와이어의 부분으로 다이아몬드 비드 **하나만** 적었습니다.
-# 그러면 와이어 = 비드 + (아무것도 없음)이 되어, 와이어가 비드와 다른 무엇이라는 게 설명되지 않습니다.
-# 실제로 와이어에는 비드를 꿰고 있는 **강선 코어**가 있습니다. 우리가 **빼먹은** 것입니다.
+# **Violation: (DiamondBead, Wire).** We wrote down **only one** diamond bead as a part of the wire.
+# Then wire = bead + (nothing), and there is no account of how the wire differs from the bead.
+# In reality the wire has a **steel core** that the beads are threaded on. We **left it out**.
 
 # %%
 M2 = Mereology(things + ["SteelCore"], direct | {("SteelCore", "Wire")})
-print("강선 코어 추가 후:", M2.check()[0])
+print("after adding the steel core:", M2.check()[0])
 
 # %% [markdown]
-# 공리 검사가 **모델링 누락**을 찾아 주었습니다. 형식 공리의 실무적 가치가 바로 여기에 있습니다.
-# 공리는 "세계는 이래야 한다"는 주장이고, 데이터가 공리를 어기면 데이터가 불완전하거나 틀렸다는 신호입니다.
-# (OWL에서는 이런 검사를 직접 하기 어렵고, 25~26장의 SHACL로 하게 됩니다.)
+# The axiom check found a **modeling omission**. This is where formal axioms earn their keep in practice.
+# An axiom is a claim that "the world must be like this", and data that breaks an axiom signals that the data is incomplete or wrong.
+# (Checks like this are hard to do directly in OWL; we do them with SHACL in chapters 25–26.)
 
 # %% [markdown]
-# ## 5. 합(fusion)과 합성의 문제
+# ## 5. Fusions and the composition problem
 #
-# **합(sum, fusion)**: 여러 대상 a, b, …의 합은 "그것들을 모두 부분으로 가지면서, 그것들과 겹치지 않는 부분은 없는 것"입니다.
-# 대략 "그것들을 딱 모아 놓은 것"입니다.
+# **Sum (fusion)**: the sum of objects a, b, … is "the thing that has all of them as parts and has no part that overlaps none of them".
+# Roughly, "exactly those things put together".
 #
-# 이제 어려운 질문이 생깁니다. **아무 것들이나 모으면 그 합이 존재하는가?**
+# Now a hard question comes up: **if you put any things together, does their sum exist?**
 #
-# - **무제한 합성 (unrestricted composition)**: 그렇다. 내 왼쪽 신발과 달의 합도 하나의 대상이다. (고전 외연적 메레올로지, 루이스)
-# - **허무주의 (nihilism)**: 아니다. 진짜로 있는 것은 부분 없는 원자들뿐이고, '와이어 톱'은 "와이어 톱 모양으로 배열된 원자들"일 뿐이다.
-# - **중간 입장**: 반 인와겐(van Inwagen)의 **특수 합성 질문**: "언제 여러 것이 모여 하나가 되는가?" 그의 답은 "그것들의 활동이 하나의 생명을 이룰 때"였다(생물만 진짜 복합체).
+# - **Unrestricted composition**: yes. The sum of my left shoe and the moon is one object too. (Classical extensional mereology, Lewis)
+# - **Nihilism**: no. Only partless atoms really exist; a "wire saw" is just "atoms arranged wire-saw-wise".
+# - **In between**: van Inwagen's **special composition question**: "When do several things come together to make one?" His answer: "when their activity constitutes a life" (only organisms are genuine composites).
 #
-# 공학 온톨로지는 보통 실용적인 중간 입장을 택합니다. **기능적으로 통합된 것**(조립된 장비, 건물)은 하나의 대상으로 인정하고, 임의의 모음(신발 + 달)은 인정하지 않습니다.
-# 이 판단 기준이 18장 OntoClean의 **통일성(unity)** 메타속성입니다.
+# Engineering ontologies usually take a pragmatic middle position: **functionally integrated things** (assembled equipment, buildings) count as one object; arbitrary collections (shoe + moon) do not.
+# The criterion for this judgment is OntoClean's **unity** meta-property (chapter 18).
 
 # %%
 def fusion_candidates(M, members):
-    """members를 모두 부분으로 가지는 것들 중 가장 작은 것(최소 상한)을 찾는다 — 이 유한 모형 안에서의 합."""
+    """Find the smallest things having all members as parts (least upper bounds) — the sum within this finite model."""
     uppers = [y for y in M.things if all(M.part(m, y) for m in members)]
     minimal = [y for y in uppers if not any(M.proper_part(z, y) for z in uppers)]
     return minimal
 
-print("Wire와 Pulley의 합:", fusion_candidates(M2, ["Wire", "Pulley"]))
-print("Joint1과 Wire의 합:", fusion_candidates(M2, ["Joint1", "Wire"]))
-print("Joint1과 Joint2의 합:", fusion_candidates(M2, ["Joint1", "Joint2"]))
+print("sum of Wire and Pulley:", fusion_candidates(M2, ["Wire", "Pulley"]))
+print("sum of Joint1 and Wire:", fusion_candidates(M2, ["Joint1", "Wire"]))
+print("sum of Joint1 and Joint2:", fusion_candidates(M2, ["Joint1", "Joint2"]))
 
 # %% [markdown]
-# **결과 읽기.**
-# - Wire + Pulley의 합은 WireSawUnit입니다. 와이어 톱 유닛이 딱 이 둘로 이루어졌기 때문입니다.
-# - Joint1 + Wire를 모두 포함하는 가장 작은 것은 CuttingSystem 전체입니다. 그러나 엄밀히 말해 CuttingSystem은 이 둘의 **합이 아닙니다**(Controller 등 둘과 겹치지 않는 부분이 있으므로). 이 모형에는 "Joint1 + Wire"라는 대상이 따로 없습니다.
-# - 무제한 합성을 받아들인다면 "Joint1 + Wire"라는 이름 없는 대상을 영역에 추가해야 합니다. 그것이 정말 필요한가? 이것이 합성의 문제입니다.
+# **Reading the result.**
+# - The sum of Wire + Pulley is WireSawUnit, because the wire saw unit is made of exactly those two.
+# - The smallest thing containing both Joint1 and Wire is the whole CuttingSystem. Strictly, though, CuttingSystem is **not their sum** (it has parts, like Controller, that overlap neither). There is no "Joint1 + Wire" object in this model.
+# - If you accept unrestricted composition, you have to add a nameless "Joint1 + Wire" object to the domain. Do you really need it? That is the composition problem.
 
 # %% [markdown]
-# ## 6. '부분'은 하나가 아니다
+# ## 6. "Part" is not one relation
 #
-# 언어학자·심리학자 Winston, Chaffin, Herrmann(1987)은 일상 언어의 '부분'을 여러 관계로 분류했습니다.
+# The linguists/psychologists Winston, Chaffin and Herrmann (1987) classified the everyday "part" into several relations.
 #
-# | 종류 | 예 | 특징 |
+# | Kind | Example | Feature |
 # |---|---|---|
-# | 구성품 – 통합체 (component / integral object) | 바퀴 – 자동차, 비드 – 와이어 | 구조적·기능적 역할이 있음 |
-# | 구성원 – 집합체 (member / collection) | 나무 – 숲, 작업자 – 작업팀 | 구성원은 같은 종류, 역할 구분 없음 |
-# | 몫 – 덩어리 (portion / mass) | 조각 – 파이, 시료 – 콘크리트 | 몫과 전체가 같은 종류의 물질 |
-# | 재료 – 대상 (stuff / object) | 강철 – 와이어, 콘크리트 – 차폐벽 | "~로 만들어졌다" |
-# | 단계 – 활동 (feature / activity) | 절단 – 해체 작업 | 시간적 부분 |
-# | 장소 – 영역 (place / area) | 방 – 건물, 오아시스 – 사막 | 공간적 포함 |
+# | component / integral object | wheel – car, bead – wire | a structural, functional role |
+# | member / collection | tree – forest, worker – crew | members are of the same kind, no division of roles |
+# | portion / mass | slice – pie, sample – concrete | the portion and the whole are the same stuff |
+# | stuff / object | steel – wire, concrete – shield wall | "is made of" |
+# | feature / activity | cutting – dismantling job | a temporal part |
+# | place / area | room – building, oasis – desert | spatial inclusion |
 #
-# 같은 종류끼리는 추이성이 대체로 성립하지만, **종류를 섞으면 추이성이 깨지는 것처럼 보입니다.**
+# Transitivity mostly holds within one kind, but **mixing kinds seems to break it**.
 
 # %%
 typed_parts = {
@@ -224,24 +224,24 @@ def naive_chain(rel):
     return out
 
 for (pair, t1, t2) in naive_chain(typed_parts):
-    ok = "✔ 그럴듯함" if t1 == t2 else "✘ 이상함"
-    print(f"{pair[0]:12s} part-of {pair[1]:8s}  (근거: {t1} + {t2})  {ok}")
+    ok = "✔ plausible" if t1 == t2 else "✘ odd"
+    print(f"{pair[0]:12s} part-of {pair[1]:8s}  (from: {t1} + {t2})  {ok}")
 
 # %% [markdown]
-# - "김 기사의 손은 작업팀 A의 부분이다" — 이상합니다. 구성품 관계와 구성원 관계를 이었기 때문입니다.
-# - "강철은 톱의 부분이다" — 미묘합니다. 재료 관계와 구성품 관계를 이었습니다. "톱은 (부분적으로) 강철로 만들어졌다"는 참이지만 "강철이 톱의 부분"이라고 하지는 않습니다.
+# - "Kim's hand is part of team A" — odd. It chains a component relation with a member relation.
+# - "Steel is part of the saw" — subtle. It chains stuff with component. "The saw is (partly) made of steel" is true, but we don't say "steel is a part of the saw".
 #
-# 그래서 잘 설계된 온톨로지는 관계를 **나눕니다**.
-# - OBO 관계 온톨로지: `part_of`(추이적), `member_of`(추이적이지 않음), `has_component`
-# - 이 레포의 캡스톤(28장): `partOf`(구성품, 추이적), `madeOf`(재료), `locatedIn`(장소)
+# So well-designed ontologies **split the relations**.
+# - OBO Relation Ontology: `part_of` (transitive), `member_of` (not transitive), `has_component`
+# - This repo's capstone (chapter 28): `partOf` (component, transitive), `madeOf` (stuff), `locatedIn` (place)
 #
-# 그리고 서로 다른 관계 사이에 **허용되는 사슬만** 명시합니다. 예를 들어 "locatedIn ∘ partOf → locatedIn"(방 안에 있으면, 방이 속한 건물 안에도 있다)은 허용됩니다(24장 OWL 속성 사슬).
+# And they state **only the chains that are allowed** between different relations. For example "locatedIn ∘ partOf → locatedIn" (if you're in a room, you're also in the building the room belongs to) is allowed (OWL property chains, chapter 24).
 
 # %% [markdown]
-# ## 7. 직접 부분과 추이적 부분
+# ## 7. Direct parts and transitive parts
 #
-# 추이성은 강력하지만 실무에서는 문제도 만듭니다. "와이어 톱의 부품 목록을 보여 달라"고 하면, 추이적 partOf는 비드 수백 개와 나사 하나하나까지 모두 돌려줍니다.
-# 그래서 많은 온톨로지는 **직접 부분(directPartOf, 추이적이지 않음)**과 **부분(partOf, 추이적)**을 함께 두고, 직접 부분을 부분의 하위 속성으로 선언합니다.
+# Transitivity is powerful but causes problems in practice too. Ask "show me the parts list of the wire saw" and a transitive partOf returns hundreds of beads and every single screw.
+# So many ontologies keep both **directPartOf (not transitive)** and **partOf (transitive)**, declaring directPartOf a subproperty of partOf.
 
 # %%
 direct_part_of = {("DiamondBead", "Wire"), ("SteelCore", "Wire"), ("Wire", "WireSawUnit"),
@@ -249,33 +249,33 @@ direct_part_of = {("DiamondBead", "Wire"), ("SteelCore", "Wire"), ("Wire", "Wire
 M3 = Mereology({x for p in direct_part_of for x in p}, direct_part_of)
 
 whole = "CuttingSystem"
-print("직접 부분 (BOM 1단계):", sorted(a for (a, b) in direct_part_of if b == whole))
-print("모든 진부분 (전개 BOM):", sorted(x for x in M3.parts_of(whole) if x != whole))
+print("direct parts (single-level BOM):", sorted(a for (a, b) in direct_part_of if b == whole))
+print("all proper parts (indented BOM):", sorted(x for x in M3.parts_of(whole) if x != whole))
 
 # %% [markdown]
-# 제조업의 부품표(BOM)에서 '1단계 BOM'과 '전개 BOM'의 구분이 바로 이것입니다.
-# 온톨로지에서는 `directPartOf rdfs:subPropertyOf partOf`, `partOf a owl:TransitiveProperty`로 표현합니다(22, 24장).
+# This is exactly the distinction in manufacturing bills of materials (BOMs) between a "single-level BOM" and an "indented (exploded) BOM".
+# In an ontology it is expressed as `directPartOf rdfs:subPropertyOf partOf` and `partOf a owl:TransitiveProperty` (chapters 22, 24).
 
 # %% [markdown]
-# ## 핵심 정리
+# ## Key points
 #
-# 1. 메레올로지는 **부분(≤)**을 기본 관계로 하는 형식 체계다. 원소(∈)와 달리 추이적이고, 합은 구체적 대상일 수 있다.
-# 2. 기초 공리: **반사성, 반대칭성, 추이성** → 부분 순서. 진부분·겹침·분리는 정의된다.
-# 3. **보충 원리**: 부분이 하나뿐인 전체는 없다. 이 공리 검사가 모델링 누락을 찾아 준다.
-# 4. **합성의 문제**: 무엇이 모이면 하나의 대상이 되는가. 공학은 기능적 통합(통일성)을 기준으로 삼는다.
-# 5. 일상의 '부분'은 여러 관계(구성품, 구성원, 재료, 장소, 단계)다. **섞으면 추이성이 깨진다** → 관계를 나눠라.
-# 6. 실무에서는 **직접 부분**과 **추이적 부분**을 함께 둔다.
+# 1. Mereology is a formal system with **parthood (≤)** as its basic relation. Unlike membership (∈) it is transitive, and a sum can be a concrete object.
+# 2. Basic axioms: **reflexivity, antisymmetry, transitivity** → a partial order. Proper part, overlap and disjointness are defined.
+# 3. **Supplementation**: no whole has only one part. Checking this axiom finds modeling omissions.
+# 4. **The composition problem**: when do things make up one object? Engineering uses functional integration (unity) as the criterion.
+# 5. Everyday "part" is several relations (component, member, stuff, place, phase). **Mixing them breaks transitivity** → split the relations.
+# 6. In practice, keep both **direct parts** and **transitive parts**.
 #
-# ## 생각해 볼 질문
+# ## Questions to think about
 #
-# 1. 방사화된 원자로 부품을 절단해 여러 조각으로 나눴을 때, 각 조각은 원래 부품의 무엇인가? (부분? 몫? 산출물?) 절단 후에도 원래 부품은 존재하는가?
-# 2. 무제한 합성을 받아들이면 "격납건물 + 보조건물의 모든 강철"이라는 대상이 생긴다. 방사성 폐기물 재고 관리에서 이런 대상이 유용할 수 있을까?
+# 1. When an activated reactor component is cut into several pieces, what is each piece in relation to the original component? (A part? A portion? A product?) Does the original component still exist after cutting?
+# 2. Accepting unrestricted composition gives you an object "all the steel in the containment building + auxiliary building". Could such an object be useful in radioactive waste inventory management?
 #
-# ## 연습문제
+# ## Exercises
 #
-# **문제 9-1.** `Mereology` 클래스에 **강한 보충** 검사 메서드를 추가하고, 약한 보충은 만족하지만 강한 보충은 어기는 작은 예를 만드세요. (힌트: 서로 다른 두 대상이 정확히 같은 부분들을 가진 경우)
+# **Exercise 9-1.** Add a **strong supplementation** check method to `Mereology`, and build a small example that satisfies weak supplementation but violates strong supplementation. (Hint: two different objects with exactly the same parts.)
 #
-# **문제 9-2.** `typed_parts`에서 "같은 종류끼리만 추이적으로 잇고, 'locatedIn ∘ place → locatedIn' 같은 허용된 사슬만 추가로 허용하는" 추론 함수를 만드세요.
+# **Exercise 9-2.** Write an inference function for `typed_parts` that chains transitively only within the same kind, plus only explicitly allowed chains such as "locatedIn ∘ place → locatedIn".
 
 # %%
-# 문제 9-1, 9-2 풀이 공간
+# Space for exercises 9-1 and 9-2

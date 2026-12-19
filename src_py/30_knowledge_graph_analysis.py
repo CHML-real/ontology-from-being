@@ -9,23 +9,23 @@
 # ---
 
 # %% [markdown]
-# # 30. 지식그래프 분석 — 보고, 재고, 설명하기
+# # 30. Knowledge graph analysis — seeing, measuring, explaining
 #
-# **학습 목표**
-# - RDF 그래프를 일반 그래프 라이브러리(networkx)로 옮겨 **시각화**하고, 명시된 사실과 추론된 사실을 구분해 보여 준다.
-# - **중심성**으로 그래프의 핵심 개체를 찾고, 그 의미를 영역 언어로 해석한다.
-# - 두 개체 사이의 **경로**로 추론 결과를 사람이 확인할 수 있는 '설명'으로 바꾼다.
-# - **영향 분석**(이 장치가 고장 나면 무엇이 영향을 받는가)을 그래프 탐색으로 수행한다.
-# - 온톨로지(의미가 있는 그래프)와 단순 그래프 분석의 차이를 이해한다.
+# **Learning goals**
+# - Move an RDF graph into a general graph library (networkx) to **visualize** it, showing asserted and inferred facts apart.
+# - Find the graph's key individuals with **centrality**, and interpret what that means in domain language.
+# - Turn inference results into "explanations" a person can check, using **paths** between two individuals.
+# - Do **impact analysis** (if this device breaks, what is affected?) by graph traversal.
+# - Understand the difference between an ontology (a graph with meaning) and plain graph analysis.
 #
 # ---
 #
-# ## 들어가며
+# ## Introduction
 #
-# 29장까지 만든 것은 **지식그래프(knowledge graph)**입니다. 개체가 노드, 관계가 간선이고, 그 의미는 온톨로지(TBox)가 정합니다.
-# '지식그래프'라는 말은 2012년 구글이 검색에 도입하며 널리 퍼졌지만, 본질은 이 레포에서 만든 것과 같습니다. **스키마(온톨로지) + 데이터(사실) + 추론**.
+# What we built up to chapter 29 is a **knowledge graph**. Individuals are nodes, relations are edges, and the ontology (TBox) fixes what they mean.
+# The term "knowledge graph" spread after Google brought it into search in 2012, but the essence is the same as what this repo built: **schema (ontology) + data (facts) + inference**.
 #
-# 이 장에서는 지식그래프를 '그래프'로서 분석합니다. 그림으로 보고, 중요한 노드를 찾고, 경로를 따라 설명합니다.
+# This chapter analyzes the knowledge graph as a "graph": look at it in pictures, find important nodes, and explain by following paths.
 
 # %%
 from pathlib import Path
@@ -37,18 +37,18 @@ import matplotlib.pyplot as plt
 DATA = Path("../data")
 EX = Namespace("http://example.org/decom#")
 full_path, abox_path, tbox_path = DATA / "29_decom_full_inferred.ttl", DATA / "29_decom_abox.ttl", DATA / "28_decom_tbox.ttl"
-assert full_path.exists(), "먼저 28, 29장 노트북을 실행하세요."
+assert full_path.exists(), "Run the chapter 28 and 29 notebooks first."
 
 kg = Graph().parse(full_path)
 asserted = Graph().parse(abox_path) + Graph().parse(tbox_path)
 local = lambda x: str(x).split("#")[-1]
-print(f"추론된 전체 그래프 {len(kg)} 트리플 / 명시된 사실 {len(asserted)} 트리플")
+print(f"full inferred graph {len(kg)} triples / asserted facts {len(asserted)} triples")
 
 # %% [markdown]
-# ## 1. RDF에서 networkx로
+# ## 1. From RDF to networkx
 #
-# RDF 그래프에는 스키마 트리플(클래스 정의, 공리)과 자잘한 추론 결과(모든 것은 owl:Thing이다 등)가 섞여 있습니다.
-# 분석에는 **개체 사이의 의미 있는 관계**만 골라서 씁니다. 어떤 관계를 고를지가 곧 분석의 관점입니다.
+# An RDF graph mixes schema triples (class definitions, axioms) with trivial inference results (everything is an owl:Thing, etc.).
+# For analysis, pick only **meaningful relations between individuals**. Which relations you pick is the analysis's point of view.
 
 # %%
 RELATIONS = {
@@ -70,12 +70,12 @@ def to_networkx(graph, relations, nodes):
 
 G = to_networkx(kg, RELATIONS, INDIVIDUALS)
 n_inf = sum(1 for *_, d in G.edges(data=True) if d["inferred"])
-print(f"노드 {G.number_of_nodes()}개, 간선 {G.number_of_edges()}개 (그중 추론된 간선 {n_inf}개)")
+print(f"{G.number_of_nodes()} nodes, {G.number_of_edges()} edges ({n_inf} of them inferred)")
 
 # %% [markdown]
-# ## 2. 시각화: 명시된 것과 추론된 것
+# ## 2. Visualization: asserted versus inferred
 #
-# 개체 유형별로 색을 칠하고, 추론된 간선은 붉은 점선으로 그립니다. 역관계(hasPart)는 partOf와 중복이라 그림에서 뺍니다.
+# Color by individual type, and draw inferred edges as red dashed lines. The inverse (hasPart) duplicates partOf, so it's left out of the picture.
 
 # %%
 def kind_color(n):
@@ -110,20 +110,20 @@ nx.draw_networkx_edge_labels(V, pos, edge_labels={(u, v): d["rel"] for u, v, d i
 plt.title("Decommissioning KG (solid: asserted, red dashed: inferred)\n"
           "orange=component, blue=device, green=operation, purple=material, yellow=waste, pink=agent")
 plt.axis("off"); plt.show()
-print(f"그림 속 명시 간선 {len(solid)}개, 추론 간선 {len(dashed)}개")
+print(f"in the picture: {len(solid)} asserted edges, {len(dashed)} inferred edges")
 
 # %% [markdown]
-# 붉은 점선은 사람이 적지 않았지만 추론기와 규칙이 만들어 낸 관계입니다(위치 사슬, 자를 수 있음 등).
-# **추론된 것을 구분해 보여 주는 것**은 중요합니다. 사용자는 "이건 누가 입력했지?"를 궁금해하고, 추론된 사실은 근거(공리)를 따라가 확인할 수 있어야 하기 때문입니다.
+# The red dashed lines are relations nobody wrote, made by the reasoner and the rules (the location chain, can-cut, etc.).
+# **Showing inferred facts apart** matters. Users want to know "who entered this?", and inferred facts must be checkable by following their basis (the axioms).
 
 # %% [markdown]
-# ## 3. 중심성: 그래프의 핵심 개체
+# ## 3. Centrality: the graph's key individuals
 #
-# 그래프 이론의 중심성 지표는 "어떤 노드가 중요한가"를 여러 관점에서 수치로 보여 줍니다.
-# - **연결 중심성(degree)**: 연결이 많은 노드
-# - **매개 중심성(betweenness)**: 다른 노드들 사이의 최단 경로에 자주 끼는 노드 = '다리' 역할
+# Centrality measures from graph theory quantify "which nodes matter" from several angles.
+# - **Degree centrality**: nodes with many connections
+# - **Betweenness centrality**: nodes that often sit on shortest paths between others = "bridges"
 #
-# 단, 숫자 자체는 의미가 없습니다. **영역 언어로 해석**해야 합니다.
+# The numbers mean nothing by themselves, though. They must be **interpreted in domain language**.
 
 # %%
 UG = nx.Graph()
@@ -132,36 +132,36 @@ for u, v, d in G.edges(data=True):
         UG.add_edge(u, v)
 deg = nx.degree_centrality(UG)
 btw = nx.betweenness_centrality(UG)
-print(f"{'개체':14s} {'연결 중심성':>10s} {'매개 중심성':>10s}")
+print(f"{'individual':14s} {'degree':>10s} {'betweenness':>12s}")
 for n in sorted(UG.nodes, key=lambda x: -btw[x])[:8]:
-    print(f"{n:14s} {deg[n]:10.3f} {btw[n]:10.3f}")
+    print(f"{n:14s} {deg[n]:10.3f} {btw[n]:12.3f}")
 
 # %% [markdown]
-# **해석.**
-# - **saw_A**의 매개 중심성이 압도적으로 높습니다. 여러 작업(op1, op3)과 여러 구성품·재료를 잇는 '다리'입니다. saw_A가 고장 나거나 saw_A의 정보가 틀리면 그래프의 많은 부분이 영향을 받습니다(5절에서 확인).
-# - 작업 노드(op1~op3)도 높습니다. 사건 노드가 장치·대상·행위자·산출물을 한데 묶는 허브이기 때문입니다(11장 사건 의미론의 구조적 효과).
-# - **sg1**이 구성품 중 가장 높은 것은, 세 장치 모두가 자를 수 있다는 추론(canCut) 간선을 많이 받았기 때문입니다.
-# - 즉 매개 중심성이 높은 개체는 **데이터 품질 관리와 위험 관리의 우선순위**가 됩니다.
+# **Interpretation.**
+# - **saw_A** has by far the highest betweenness. It's the "bridge" linking several operations (op1, op3) and several components and materials. If saw_A breaks, or saw_A's information is wrong, much of the graph is affected (checked in section 5).
+# - The operation nodes (op1–op3) are high too. An event node is a hub tying together device, target, agent and outputs (a structural effect of chapter 11's event semantics).
+# - **sg1** is the highest among components because it receives many inferred canCut edges: all three devices can cut it.
+# - So individuals with high betweenness become **priorities for data quality and risk management**.
 #
-# 다만 이 숫자는 우리가 고른 관계(1절의 RELATIONS)에 따라 완전히 달라집니다. 관계 선택이 곧 분석 관점이라는 점을 잊지 마세요.
+# These numbers change completely depending on the relations we chose (RELATIONS in section 1). Don't forget that choosing relations is choosing a point of view.
 
 # %% [markdown]
-# ## 4. 경로로 설명하기
+# ## 4. Explaining with paths
 #
-# "왜 saw_A는 rv1을 자를 수 있는가?"에 대한 답은 그래프 위의 **경로**입니다.
-# 추론된 간선(canCut)을 **명시된 사실의 경로**로 풀어 보여 주면, 15장에서 본 '근거 추적'을 지식그래프 수준에서 하는 셈입니다.
+# The answer to "why can saw_A cut rv1?" is a **path** on the graph.
+# Unfolding an inferred edge (canCut) into a **path of asserted facts** is chapter 15's "tracing the basis", done at the knowledge graph level.
 
 # %%
-AG = nx.Graph()      # 명시된 사실만으로 이루어진 무방향 그래프
+AG = nx.Graph()      # undirected graph of asserted facts only
 for s, p, o in asserted:
     if p in RELATIONS and isinstance(o, URIRef) and str(s).startswith(str(EX)) and str(o).startswith(str(EX)):
         AG.add_edge(local(s), local(o), rel=RELATIONS[p], s=local(s), o=local(o))
 
 def explain(a, b, max_len=4):
-    """명시된 사실만으로 a와 b를 잇는 짧은 경로들을 사람이 읽을 문장으로."""
+    """Short paths of asserted facts linking a and b, as readable sentences."""
     paths = list(nx.all_simple_paths(AG, a, b, cutoff=max_len))
     if not paths:
-        return [f"{a}와 {b}를 잇는 명시된 사실의 경로가 없습니다 (모순이 아니라 '근거 없음')."]
+        return [f"No path of asserted facts links {a} and {b} (not a contradiction, just 'no basis')."]
     out = []
     for path in sorted(paths, key=len)[:3]:
         steps = []
@@ -171,27 +171,27 @@ def explain(a, b, max_len=4):
         out.append(" ; ".join(steps))
     return out
 
-print("[왜 saw_A는 rv1을 자를 수 있나?]")
+print("[Why can saw_A cut rv1?]")
 for e in explain("saw_A", "rv1"): print("  ", e)
-print("\n[왜 rv1은 격납건물 안에 있나?]")
+print("\n[Why is rv1 inside the containment?]")
 for e in explain("rv1", "containment"): print("  ", e)
-print("\n[wp4는 어디서 나왔나?]")
+print("\n[Where did wp4 come from?]")
 for e in explain("wp4", "rv1"): print("  ", e)
 
 # %% [markdown]
-# 첫 질문의 경로 중 "saw_A --suitableFor--> ss_mat ; rv1 --madeOf--> ss_mat"가 규칙 R1의 근거입니다.
-# 경로가 여러 개 나오면(예: 작업 op3을 거치는 경로) 그것은 **또 다른 근거**입니다. "실제로 op3에서 saw_A가 rv1을 잘랐으니 자를 수 있다"는 경험적 근거인 셈입니다.
+# In the first question's paths, "saw_A --suitableFor--> ss_mat ; rv1 --madeOf--> ss_mat" is rule R1's basis.
+# When several paths come out (e.g. one through operation op3), that is **another basis**: "saw_A actually cut rv1 in op3, so it can cut it" is empirical support.
 #
-# 반면 세 번째 경로(saw_A → 콘크리트 → 차폐체 → 같은 원자로실 → rv1)는 **근거가 아닙니다.** 같은 방에 있다는 것은 자를 수 있는 이유와 무관합니다.
-# 그래프 경로는 의미를 모르기 때문에 이런 우연한 연결도 찾아냅니다. 그래서 실무에서는 **경로 길이를 제한**하거나, **허용하는 관계 조합**(예: suitableFor+madeOf, usesDevice+targets)만 근거로 인정합니다(연습문제 30-3).
+# The third path, though (saw_A → concrete → shield → same reactor room → rv1), is **not a basis**. Being in the same room has nothing to do with whether it can be cut.
+# Graph paths don't know meaning, so they find accidental connections like this too. That's why in practice you **limit path length** or accept only **allowed combinations of relations** as a basis (e.g. suitableFor+madeOf, usesDevice+targets) (exercise 30-3).
 #
-# 이렇게 경로 설명은 **LLM의 답변과 지식그래프의 답변의 결정적 차이**를 보여 줍니다. 지식그래프는 "왜?"에 대해 확인 가능한 근거를 댈 수 있습니다(32장).
+# Path explanations show **the decisive difference between an LLM's answer and a knowledge graph's answer**. A knowledge graph can give a checkable basis for "why?" (chapter 32).
 
 # %% [markdown]
-# ## 5. 영향 분석
+# ## 5. Impact analysis
 #
-# "saw_A가 고장 나면 무엇이 영향을 받는가?"
-# 그래프에서 saw_A로부터 **특정 관계를 따라** 도달할 수 있는 개체를 찾으면 됩니다. 여기서도 어떤 관계를 따라갈지가 핵심입니다.
+# "If saw_A breaks, what is affected?"
+# Find the individuals reachable from saw_A **along particular relations**. Here too, which relations to follow is the key.
 
 # %%
 def impact_of_device(dev):
@@ -204,25 +204,25 @@ def impact_of_device(dev):
     return ops, comps, alternatives
 
 ops, comps, alts = impact_of_device("saw_A")
-print("saw_A 고장 시")
-print("   영향받는 작업:", ops)
-print("   영향받는 구성품:", comps)
+print("if saw_A breaks")
+print("   affected operations:", ops)
+print("   affected components:", comps)
 for c, a in alts.items():
-    flag = "  ← 대체 장치 없음!" if not a else ""
-    print(f"   {c}의 대체 가능 장치: {a}{flag}")
+    flag = "  ← no alternative device!" if not a else ""
+    print(f"   alternative devices for {c}: {a}{flag}")
 
 # %% [markdown]
-# **생체 차폐체(bioshield)**는 콘크리트라서 saw_A 외에 자를 수 있는 장치가 없습니다. 장비 계획에서 가장 먼저 확인해야 할 위험입니다.
-# 이 분석은 추론된 `canCut`(규칙 R1) 위에서만 가능합니다. 단순 데이터베이스였다면 재료 적합성 조인을 매번 손으로 짜야 했을 것입니다.
+# The **biological shield (bioshield)** is concrete, so no device other than saw_A can cut it. That's the first risk to check in equipment planning.
+# This analysis is possible only on top of the inferred `canCut` (rule R1). With a plain database, you'd have to hand-write the material suitability join every time.
 
 # %% [markdown]
-# ## 6. 자아 그래프: 한 개체 주변 보기
+# ## 6. Ego graphs: looking around one individual
 #
-# 특정 개체의 **이웃**만 잘라 보면, 그 개체에 대한 '모든 것'을 한눈에 볼 수 있습니다. 33장의 GraphRAG가 LLM에게 줄 맥락을 고르는 방식이 이것입니다.
+# Cut out just the **neighborhood** of one individual and you see "everything" about it at a glance. This is how chapter 33's GraphRAG chooses context to give an LLM.
 
 # %%
 ego = nx.ego_graph(UG, "rv1", radius=2)
-print(f"rv1의 2-홉 이웃: {ego.number_of_nodes()}개 노드")
+print(f"2-hop neighborhood of rv1: {ego.number_of_nodes()} nodes")
 plt.figure(figsize=(8, 6))
 pos = nx.spring_layout(ego, seed=2)
 nx.draw(ego, pos, with_labels=True, node_color=[kind_color(n) for n in ego.nodes], node_size=1300, font_size=8)
@@ -230,41 +230,41 @@ plt.title("Ego graph of rv1 (radius 2)")
 plt.show()
 
 # %% [markdown]
-# ## 7. 그래프 분석과 온톨로지의 차이
+# ## 7. Graph analysis versus ontology
 #
-# networkx는 노드와 간선만 압니다. "partOf는 추이적이다", "WireSaw와 PlasmaTorch는 서로소다" 같은 **의미는 모릅니다.**
-# 그래서 이 장의 분석은 모두 **추론을 먼저 마친 그래프** 위에서 했습니다.
+# networkx knows only nodes and edges. It **doesn't know meaning** like "partOf is transitive" or "WireSaw and PlasmaTorch are disjoint".
+# That's why all of this chapter's analysis ran on **a graph where inference had already been done**.
 #
-# | | 그래프 분석 (networkx) | 온톨로지 추론 (OWL) |
+# | | Graph analysis (networkx) | Ontology reasoning (OWL) |
 # |---|---|---|
-# | 아는 것 | 연결 구조 | 관계의 의미, 클래스, 공리 |
-# | 강점 | 중심성, 경로, 군집, 시각화 | 분류, 모순 탐지, 새 사실 |
-# | 약점 | 의미 없는 연결도 똑같이 셈 | 대규모 구조 분석에는 부적합 |
+# | Knows | connection structure | meaning of relations, classes, axioms |
+# | Strengths | centrality, paths, clusters, visualization | classification, contradiction detection, new facts |
+# | Weaknesses | counts meaningless connections the same | unsuited to large-scale structural analysis |
 #
-# 두 가지를 순서대로 쓰는 것이 일반적입니다. **추론으로 그래프를 완성하고, 그래프 알고리즘으로 분석한다.**
+# The usual approach is to use both in order: **complete the graph by inference, then analyze it with graph algorithms.**
 
 # %% [markdown]
-# ## 핵심 정리
+# ## Key points
 #
-# 1. 지식그래프 = **스키마(온톨로지) + 데이터 + 추론**. 분석 전에 **어떤 관계를 볼지** 고르는 것이 관점이다.
-# 2. 시각화에서는 **명시된 사실과 추론된 사실을 구분**해 보여 준다.
-# 3. 중심성 같은 수치는 **영역 언어로 해석**해야 의미가 있다(매개 중심성 = 품질 관리 우선순위).
-# 4. **경로 설명**으로 추론 결과의 근거를 보여 줄 수 있다. 이것이 LLM 답변과의 결정적 차이다.
-# 5. **영향 분석**은 추론된 관계 위에서 할 때 강력하다(대체 장치 없는 구성품 발견).
-# 6. 그래프 알고리즘은 의미를 모른다 → **추론으로 완성한 뒤 분석**한다.
+# 1. Knowledge graph = **schema (ontology) + data + inference**. Choosing **which relations to look at** before analysis is your point of view.
+# 2. In visualizations, show **asserted and inferred facts apart**.
+# 3. Numbers like centrality mean something only **interpreted in domain language** (betweenness = data quality priority).
+# 4. **Path explanations** can show the basis for inference results. This is the decisive difference from LLM answers.
+# 5. **Impact analysis** is powerful on top of inferred relations (finding components with no alternative device).
+# 6. Graph algorithms don't know meaning → **complete by inference, then analyze**.
 #
-# ## 생각해 볼 질문
+# ## Questions to think about
 #
-# 1. 중심성이 높은 개체가 데이터 입력 실수 때문에 생긴 것이라면(잘못된 연결) 어떻게 구별할 수 있을까?
-# 2. 경로 설명이 여러 개일 때, 사용자에게 어떤 순서로 보여 주는 것이 좋을까? (짧은 경로? 명시된 사실이 많은 경로? 규칙 기반 경로?)
+# 1. If a high-centrality individual exists because of a data-entry mistake (a wrong link), how could you tell?
+# 2. When there are several path explanations, in what order should they be shown to users? (Shortest? Most asserted facts? Rule-based paths first?)
 #
-# ## 연습문제
+# ## Exercises
 #
-# **문제 30-1.** `impact_of_device`를 확장해, 장치 고장 시 **대체 장치로 다시 계획할 수 있는 작업**과 **계획이 불가능한 작업**을 나눠 출력하세요.
+# **Exercise 30-1.** Extend `impact_of_device` to print separately, when a device breaks, **operations that can be replanned with an alternative device** and **operations that can't be replanned**.
 #
-# **문제 30-2.** RELATIONS에서 `canCut`과 `suitableFor`를 빼고 중심성을 다시 계산하세요. 순위가 어떻게 바뀌며, 그것은 무엇을 뜻하나요?
+# **Exercise 30-2.** Remove `canCut` and `suitableFor` from RELATIONS and recompute centrality. How does the ranking change, and what does that mean?
 #
-# **문제 30-3.** `explain`이 돌려주는 경로마다 '규칙 근거'(suitableFor+madeOf), '경험 근거'(usesDevice+targets) 같은 라벨을 붙이는 함수를 만드세요.
+# **Exercise 30-3.** Write a function that labels each path `explain` returns, e.g. "rule basis" (suitableFor+madeOf) or "empirical basis" (usesDevice+targets).
 
 # %%
-# 문제 30-1 ~ 30-3 풀이 공간
+# Space for exercises 30-1 to 30-3

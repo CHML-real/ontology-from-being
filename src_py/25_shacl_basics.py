@@ -9,51 +9,51 @@
 # ---
 
 # %% [markdown]
-# # 25. SHACL 기초 — 데이터가 규칙을 지키는지 검사하기
+# # 25. SHACL basics — checking that data follows the rules
 #
-# **학습 목표**
-# - OWL(세계에 대한 추론)과 SHACL(데이터에 대한 검증)의 역할 차이를 설명할 수 있다.
-# - **형상 그래프(shapes graph)**와 **데이터 그래프**, **대상 선언(target)**, **노드 형상과 속성 형상**의 구조를 이해한다.
-# - 개수·자료형·클래스·값 범위·문자열 패턴·값 목록·언어 제약을 작성한다.
-# - 검증 보고서(validation report)를 읽고, 심각도(severity)와 메시지를 활용한다.
-# - sh:or, sh:not, sh:closed로 논리 조합과 닫힌 형상을 만든다.
+# **Learning goals**
+# - Explain the difference in roles between OWL (reasoning about the world) and SHACL (validating data).
+# - Understand the structure of a **shapes graph** and a **data graph**, **target declarations**, and **node shapes vs. property shapes**.
+# - Write cardinality, datatype, class, value range, string pattern, value list and language constraints.
+# - Read a validation report and make use of severities and messages.
+# - Build logical combinations and closed shapes with sh:or, sh:not and sh:closed.
 #
 # ---
 #
-# ## 들어가며
+# ## Introduction
 #
-# 23~24장에서 OWL이 데이터 검증에 약하다는 것을 여러 번 봤습니다.
-# - 장비를 두 개 적은 작업 → 모순이 아니라 "두 장비가 같다"고 추론 (23장 8절)
-# - 와이어 정보가 없는 톱 → "어딘가 와이어가 있겠지" (23장 8절)
-# - 목록에 없는 폐기물 등급 → "목록 중 하나의 다른 이름이겠지" (23장 9절)
-# - 커피 타임이 usesTool을 가짐 → "커피 타임은 작업이다" (22장 5절)
+# Chapters 23–24 showed several times that OWL is weak at validating data.
+# - An operation recorded with two tools → not a contradiction, but "the two tools are the same" (chapter 23, section 8)
+# - A saw with no wire information → "there's a wire somewhere" (chapter 23, section 8)
+# - A waste class not on the list → "probably another name for one on the list" (chapter 23, section 9)
+# - A coffee break with usesTool → "the coffee break is an operation" (chapter 22, section 5)
 #
-# 모두 열린 세계 가정과 UNA 부재 때문입니다. OWL은 **세계에 대한 주장**이므로, 데이터가 불완전하다고 오류를 내지 않습니다.
+# All because of the open-world assumption and the absence of UNA. OWL makes **claims about the world**, so it doesn't raise errors when data is incomplete.
 #
-# 그런데 업무에서는 "작업 기록에는 **반드시** 장비가 하나 적혀 있어야 한다", "등급은 이 목록 중 **하나여야** 한다" 같은 **기록 규범**이 필요합니다.
-# 이것을 위해 W3C가 2017년 표준화한 것이 **SHACL(Shapes Constraint Language)**입니다.
+# But a business needs **recording norms** such as "a work record **must** name exactly one tool" and "the class **must** be one of these".
+# That's what W3C standardized in 2017 as **SHACL (Shapes Constraint Language)**.
 #
-# 14장의 정리를 다시 쓰면: **추론은 OWA(OWL), 검증은 CWA(SHACL).**
+# Restating chapter 14's summary: **inference under OWA (OWL), validation under CWA (SHACL).**
 
 # %% [markdown]
-# ## 1. SHACL의 구조
+# ## 1. The structure of SHACL
 #
-# SHACL은 두 개의 그래프를 다룹니다.
-# - **데이터 그래프**: 검증할 데이터
-# - **형상 그래프(shapes graph)**: 데이터가 따라야 할 '모양(shape)'의 정의. 이것도 RDF로 씁니다.
+# SHACL deals with two graphs.
+# - **Data graph**: the data to validate
+# - **Shapes graph**: definitions of the "shapes" the data must follow. Also written in RDF.
 #
-# 형상은 두 종류입니다.
-# - **노드 형상 (sh:NodeShape)**: "이런 노드는 이런 모양이어야 한다"
-# - **속성 형상 (sh:PropertyShape)**: "이 노드의 이 속성은 이런 값이어야 한다" (보통 노드 형상 안에 `sh:property [...]`로 씀)
+# There are two kinds of shape.
+# - **Node shape (sh:NodeShape)**: "nodes like this must have this shape"
+# - **Property shape (sh:PropertyShape)**: "this property of the node must have values like this" (usually written inside a node shape as `sh:property [...]`)
 #
-# 형상이 **어떤 노드에 적용되는지**는 대상 선언(target)으로 정합니다.
+# **Which nodes a shape applies to** is set by its target declaration.
 #
-# | 대상 선언 | 적용 대상 |
+# | Target | Applies to |
 # |---|---|
-# | `sh:targetClass ex:C` | C의 인스턴스 (rdf:type C, 하위 클래스 포함) |
-# | `sh:targetNode ex:a` | 특정 노드 a |
-# | `sh:targetSubjectsOf ex:p` | p의 주어가 되는 모든 노드 |
-# | `sh:targetObjectsOf ex:p` | p의 목적어가 되는 모든 노드 |
+# | `sh:targetClass ex:C` | instances of C (rdf:type C, including subclasses) |
+# | `sh:targetNode ex:a` | the specific node a |
+# | `sh:targetSubjectsOf ex:p` | every node that is a subject of p |
+# | `sh:targetObjectsOf ex:p` | every node that is an object of p |
 
 # %%
 from rdflib import Graph, Namespace, URIRef
@@ -86,15 +86,15 @@ def run(data_ttl, shapes_ttl, inference="none", ont_ttl=None, show=True):
         rows.append((str(v(SH.resultSeverity)).split("#")[-1], short(v(SH.focusNode)), short(v(SH.resultPath)),
                      val_s, str(v(SH.resultMessage) or "")))
     if show:
-        print("적합(conforms):", conforms)
+        print("conforms:", conforms)
         for sev, focus, path, val, msg in sorted(rows, key=lambda r: (r[1], r[2])):
-            print(f"  [{sev:9s}] {focus:12s} {path:16s} 값={val[:20]:20s} {msg}")
+            print(f"  [{sev:9s}] {focus:12s} {path:16s} value={val[:20]:20s} {msg}")
     return conforms, rows
 
 # %% [markdown]
-# ## 2. 첫 형상: 개수와 자료형
+# ## 2. A first shape: cardinality and datatype
 #
-# "모든 절단 작업에는 장비가 **정확히 하나**, 절단 면적이 **하나 이상**, 면적은 **0보다 큰 소수**"
+# "Every cutting operation has **exactly one** tool and **at least one** cut area, and the area is **a decimal greater than 0**."
 
 # %%
 shapes = """
@@ -103,14 +103,14 @@ ex:CuttingOperationShape a sh:NodeShape ;
     sh:property [
         sh:path ex:usesTool ;
         sh:minCount 1 ; sh:maxCount 1 ;
-        sh:message "절단 작업에는 장비가 정확히 하나 기록되어야 합니다." ;
+        sh:message "A cutting operation must record exactly one tool." ;
     ] ;
     sh:property [
         sh:path ex:cutAreaM2 ;
         sh:minCount 1 ;
         sh:datatype xsd:decimal ;
         sh:minExclusive 0 ;
-        sh:message "절단 면적(m²)은 0보다 큰 소수로 기록해야 합니다." ;
+        sh:message "The cut area (m²) must be recorded as a decimal greater than 0." ;
     ] .
 """
 data = """
@@ -121,43 +121,43 @@ ex:op3 a ex:CuttingOperation ; ex:cutAreaM2 "2.5" .
 run(data, shapes);
 
 # %% [markdown]
-# **결과 읽기.**
-# - **op2**: 장비가 두 개 → `maxCount 1` 위반. 23장에서 OWL은 같은 상황에서 "saw1 = saw_A"라고 추론했습니다. SHACL은 **UNA처럼** 동작해 "값이 두 개"라고 셉니다.
-# - **op2**: 면적이 음수 → `minExclusive 0` 위반.
-# - **op3**: 장비 없음 → `minCount 1` 위반. OWL이라면 "어딘가 있겠지"였습니다. SHACL은 **닫힌 세계처럼** "없으니 위반"입니다.
-# - **op3**: 면적이 문자열("2.5", 자료형 없음) → `datatype` 위반.
+# **Reading the result.**
+# - **op2**: two tools → violates `maxCount 1`. In chapter 23, OWL inferred "saw1 = saw_A" in the same situation. SHACL behaves **as if under UNA** and counts "two values".
+# - **op2**: negative area → violates `minExclusive 0`.
+# - **op3**: no tool → violates `minCount 1`. OWL would say "there's one somewhere". SHACL treats it **like a closed world**: "missing, so a violation".
+# - **op3**: area is a plain string ("2.5", no datatype) → violates `datatype`.
 #
-# 같은 메시지가 두 번 나온 줄은, 한 속성 형상 안의 제약 두 개(예: 자료형과 값 범위)를 함께 어겨 각각 보고된 것입니다. 제약마다 다른 메시지를 주고 싶으면 속성 형상을 나눠 쓰면 됩니다.
+# Where the same message appears twice, two constraints inside one property shape (e.g. datatype and value range) were both violated and reported separately. To give each constraint its own message, split the property shape.
 #
-# 같은 요구사항이 OWL과 SHACL에서 이렇게 다르게 동작한다는 것이 이 장의 핵심입니다.
+# The core of this chapter is that the same requirement behaves this differently in OWL and in SHACL.
 
 # %% [markdown]
-# ## 3. 자주 쓰는 제약 모음
+# ## 3. Commonly used constraints
 #
-# | 범주 | 제약 | 뜻 |
+# | Category | Constraint | Meaning |
 # |---|---|---|
-# | 개수 | `sh:minCount`, `sh:maxCount` | 값의 개수 |
-# | 값의 종류 | `sh:datatype` | 리터럴 자료형 |
-# | | `sh:class` | 값이 이 클래스의 인스턴스 |
-# | | `sh:nodeKind` | `sh:IRI`, `sh:Literal`, `sh:BlankNode` 등 |
-# | 값 범위 | `sh:minInclusive`, `sh:maxInclusive`, `sh:minExclusive`, `sh:maxExclusive` | 숫자·날짜 범위 |
-# | 문자열 | `sh:pattern`, `sh:minLength`, `sh:maxLength` | 정규 표현식, 길이 |
-# | | `sh:languageIn`, `sh:uniqueLang` | 언어 태그 |
-# | 값 목록 | `sh:in ( ... )` | 이 목록 중 하나 |
-# | | `sh:hasValue` | 이 값을 반드시 포함 |
-# | 한정 개수 | `sh:qualifiedValueShape` + `sh:qualifiedMinCount` | "이런 모양의 값이 적어도 n개" |
-# | 속성 비교 | `sh:equals`, `sh:disjoint`, `sh:lessThan` | 두 속성 값 비교 |
-# | 메타 | `sh:severity`, `sh:message`, `sh:deactivated` | 심각도, 메시지, 끄기 |
+# | cardinality | `sh:minCount`, `sh:maxCount` | number of values |
+# | kind of value | `sh:datatype` | literal datatype |
+# | | `sh:class` | the value is an instance of this class |
+# | | `sh:nodeKind` | `sh:IRI`, `sh:Literal`, `sh:BlankNode` etc. |
+# | value range | `sh:minInclusive`, `sh:maxInclusive`, `sh:minExclusive`, `sh:maxExclusive` | numeric/date ranges |
+# | strings | `sh:pattern`, `sh:minLength`, `sh:maxLength` | regular expression, length |
+# | | `sh:languageIn`, `sh:uniqueLang` | language tags |
+# | value lists | `sh:in ( ... )` | one of this list |
+# | | `sh:hasValue` | must include this value |
+# | qualified cardinality | `sh:qualifiedValueShape` + `sh:qualifiedMinCount` | "at least n values of this shape" |
+# | property comparison | `sh:equals`, `sh:disjoint`, `sh:lessThan` | compare two properties' values |
+# | meta | `sh:severity`, `sh:message`, `sh:deactivated` | severity, message, switch off |
 
 # %% [markdown]
-# ## 4. 실습: 장비 기록 검증
+# ## 4. Practice: validating equipment records
 #
-# 여러 제약을 한꺼번에 써 봅시다.
-# - 일련번호: 형식 `DWS-연도4자리-번호4자리`, 정확히 하나
-# - 이름: 한국어 이름 필수, 언어별 하나씩
-# - 부품: 와이어가 적어도 하나 (한정 개수)
-# - 위치: 반드시 시설 구역(FacilityZone)
-# - 점검 기한: 날짜 형식
+# Let's use several constraints at once.
+# - Serial number: format `DWS-4-digit-year-4-digit-number`, exactly one
+# - Label: at least one, and at most one per language
+# - Parts: at least one wire (qualified cardinality)
+# - Location: must be a FacilityZone
+# - Inspection deadline: date format
 
 # %%
 equip_shapes = """
@@ -166,51 +166,51 @@ ex:WireSawShape a sh:NodeShape ;
     sh:property [
         sh:path ex:serialNumber ; sh:minCount 1 ; sh:maxCount 1 ;
         sh:pattern "^DWS-[0-9]{4}-[0-9]{4}$" ;
-        sh:message "일련번호는 DWS-YYYY-NNNN 형식으로 정확히 하나여야 합니다." ;
+        sh:message "There must be exactly one serial number, in the format DWS-YYYY-NNNN." ;
     ] ;
     sh:property [
         sh:path rdfs:label ; sh:minCount 1 ; sh:uniqueLang true ;
-        sh:message "이름이 필요하며, 같은 언어로 두 개를 적을 수 없습니다." ;
+        sh:message "A label is required, and there can't be two in the same language." ;
     ] ;
     sh:property [
         sh:path ex:hasPart ;
         sh:qualifiedValueShape [ sh:class ex:Wire ] ; sh:qualifiedMinCount 1 ;
-        sh:message "와이어 톱에는 와이어가 적어도 하나 부품으로 있어야 합니다." ;
+        sh:message "A wire saw must have at least one wire as a part." ;
     ] ;
     sh:property [
         sh:path ex:locatedIn ; sh:maxCount 1 ; sh:class ex:FacilityZone ; sh:nodeKind sh:IRI ;
-        sh:message "위치는 시설 구역(IRI) 하나여야 합니다." ;
+        sh:message "The location must be a single facility zone (IRI)." ;
     ] ;
     sh:property [
         sh:path ex:inspectionValidUntil ; sh:datatype xsd:date ;
         sh:severity sh:Warning ;
-        sh:message "점검 기한은 xsd:date 형식을 권장합니다." ;
+        sh:message "The inspection deadline should be in xsd:date format." ;
     ] .
 """
 equip_data = """
 ex:roomA a ex:FacilityZone .
-ex:saw1 a ex:WireSaw ; ex:serialNumber "DWS-2021-0007" ; rdfs:label "와이어 톱 1호기"@ko , "Wire saw 1"@en ;
+ex:saw1 a ex:WireSaw ; ex:serialNumber "DWS-2021-0007" ; rdfs:label "Wire saw 1"@en , "Scie à fil 1"@fr ;
     ex:hasPart ex:wire1 ; ex:locatedIn ex:roomA ; ex:inspectionValidUntil "2026-12-31"^^xsd:date .
 ex:wire1 a ex:Wire .
 
-ex:saw2 a ex:WireSaw ; ex:serialNumber "DWS20220013" ; rdfs:label "톱 2"@ko , "2호기"@ko ;
-    ex:hasPart ex:pulley2 ; ex:locatedIn "증기발생기실" ; ex:inspectionValidUntil "2026/11/30" .
+ex:saw2 a ex:WireSaw ; ex:serialNumber "DWS20220013" ; rdfs:label "Saw 2"@en , "Unit #2"@en ;
+    ex:hasPart ex:pulley2 ; ex:locatedIn "steam generator room" ; ex:inspectionValidUntil "2026/11/30" .
 ex:pulley2 a ex:Pulley .
 """
 run(equip_data, equip_shapes);
 
 # %% [markdown]
-# saw2의 기록에서 다섯 가지 문제가 한 번에 드러났습니다.
-# - 일련번호 형식 오류(하이픈 없음)
-# - 한국어 이름 두 개(uniqueLang)
-# - 와이어가 없음(풀리만 있음)
-# - 위치가 IRI가 아니라 문자열 → 연결된 데이터가 아님(19장: 값이 아니라 대상을 가리켜야 함)
-# - 점검 기한 형식 → **Warning**(경고). 심각도를 나눠 두면 반드시 고칠 것과 권고를 구분할 수 있습니다.
+# saw2's record revealed five problems at once.
+# - wrong serial number format (no hyphens)
+# - two English labels (uniqueLang)
+# - no wire (only a pulley)
+# - the location is a string, not an IRI → not linked data (chapter 19: it should point to an object, not a value)
+# - inspection deadline format → a **Warning**. Splitting severities separates what must be fixed from what is recommended.
 
 # %% [markdown]
-# ## 5. 값 목록과 닫힌 목록 — sh:in
+# ## 5. Value lists and closed lists — sh:in
 #
-# 23장 9절에서 OWL의 `oneOf`는 목록에 없는 값을 막지 못했습니다(다른 이름일 수 있으므로). SHACL의 `sh:in`은 막습니다.
+# In chapter 23, section 9, OWL's `oneOf` couldn't block a value not on the list (it might be another name). SHACL's `sh:in` does.
 
 # %%
 waste_shapes = """
@@ -219,12 +219,12 @@ ex:WasteDrumShape a sh:NodeShape ;
     sh:property [
         sh:path ex:wasteClass ; sh:minCount 1 ; sh:maxCount 1 ;
         sh:in ( ex:VLLW ex:LLW ex:ILW ex:HLW ) ;
-        sh:message "폐기물 등급은 VLLW / LLW / ILW / HLW 중 하나여야 합니다." ;
+        sh:message "The waste class must be one of VLLW / LLW / ILW / HLW." ;
     ] ;
     sh:property [
         sh:path ex:massKg ; sh:minCount 1 ; sh:datatype xsd:decimal ;
         sh:minExclusive 0 ; sh:maxInclusive 1000 ;
-        sh:message "드럼 질량은 0 초과 1000kg 이하의 소수여야 합니다." ;
+        sh:message "Drum mass must be a decimal above 0 and at most 1000 kg." ;
     ] .
 """
 waste_data = """
@@ -235,9 +235,9 @@ ex:drum3 a ex:WasteDrum ; ex:massKg "88.0"^^xsd:decimal .
 run(waste_data, waste_shapes);
 
 # %% [markdown]
-# ## 6. 논리 조합: sh:or, sh:not, sh:and, sh:xone
+# ## 6. Logical combinations: sh:or, sh:not, sh:and, sh:xone
 #
-# "작업의 행위자는 **사람이거나 로봇**이어야 한다", "대상은 **장비가 아니어야** 한다"처럼 조건을 조합할 수 있습니다.
+# Conditions can be combined, as in "an operation's agent must be **a person or a robot**" and "the target must **not be equipment**".
 
 # %%
 logic_shapes = """
@@ -246,12 +246,12 @@ ex:OpLogicShape a sh:NodeShape ;
     sh:property [
         sh:path ex:hasAgent ; sh:minCount 1 ;
         sh:or ( [ sh:class ex:Person ] [ sh:class ex:Robot ] ) ;
-        sh:message "행위자는 사람이나 로봇이어야 합니다." ;
+        sh:message "The agent must be a person or a robot." ;
     ] ;
     sh:property [
         sh:path ex:targets ;
         sh:not [ sh:class ex:Equipment ] ;
-        sh:message "절단 대상으로 장비를 지정할 수 없습니다 (장비 해체는 별도 작업 유형)." ;
+        sh:message "Equipment can't be a cutting target (dismantling equipment is a separate kind of job)." ;
     ] .
 """
 logic_data = """
@@ -263,10 +263,10 @@ ex:op3 a ex:CuttingOperation ; ex:hasAgent ex:dog1 ;   ex:targets ex:pipe7 .
 run(logic_data, logic_shapes);
 
 # %% [markdown]
-# ## 7. 닫힌 형상 — sh:closed
+# ## 7. Closed shapes — sh:closed
 #
-# 열린 세계의 RDF에서는 아무 속성이나 추가할 수 있습니다. 하지만 어떤 데이터는 **정해진 속성만** 가져야 할 때가 있습니다(예: 외부 기관 제출용 양식).
-# `sh:closed true`는 "여기 나열된 속성 외에는 허용하지 않는다"를 뜻합니다.
+# In open-world RDF you can add any property you like. But some data should have **only specified properties** (e.g. a form submitted to an external agency).
+# `sh:closed true` means "no properties other than those listed here are allowed".
 
 # %%
 closed_shapes = """
@@ -279,59 +279,59 @@ ex:SubmissionShape a sh:NodeShape ;
 """
 closed_data = """
 ex:sub1 a ex:WasteSubmission ; ex:drum ex:drum1 ; ex:submittedAt "2026-12-15"^^xsd:date .
-ex:sub2 a ex:WasteSubmission ; ex:drum ex:drum2 ; ex:submittedAt "2026-12-15"^^xsd:date ; ex:internalNote "단가 협상 중" .
+ex:sub2 a ex:WasteSubmission ; ex:drum ex:drum2 ; ex:submittedAt "2026-12-15"^^xsd:date ; ex:internalNote "price still under negotiation" .
 """
 run(closed_data, closed_shapes);
 
 # %% [markdown]
-# sub2에는 내부 메모가 들어가 있어 위반입니다. 외부 제출 데이터에 내부 정보가 새어 나가는 것을 막는 실용적인 쓰임입니다.
-# `sh:closed`는 열린 세계 가정과 정반대의 태도입니다. **같은 RDF 데이터라도, 용도에 따라 열린 세계로도 닫힌 세계로도 다룰 수 있다**는 것을 보여 줍니다.
+# sub2 contains an internal note, so it's a violation. A practical use: keeping internal information from leaking into data submitted externally.
+# `sh:closed` is the exact opposite attitude to the open-world assumption. It shows that **the same RDF data can be treated as an open world or a closed world depending on the purpose**.
 
 # %% [markdown]
-# ## 8. 검증 보고서의 구조
+# ## 8. The structure of a validation report
 #
-# 검증 결과도 RDF 그래프입니다. 그래서 다른 도구로 저장·질의·시각화할 수 있습니다. 결과 하나는 다음 정보를 담습니다.
+# Validation results are an RDF graph too, so other tools can store, query and visualize them. Each result holds:
 #
-# | 속성 | 뜻 |
+# | Property | Meaning |
 # |---|---|
-# | `sh:focusNode` | 위반한 노드 |
-# | `sh:resultPath` | 문제의 속성 경로 |
-# | `sh:value` | 문제의 값 (있을 때) |
-# | `sh:sourceConstraintComponent` | 어긴 제약 종류 (예: `sh:MinCountConstraintComponent`) |
-# | `sh:sourceShape` | 어긴 형상 |
+# | `sh:focusNode` | the node that violated |
+# | `sh:resultPath` | the property path at issue |
+# | `sh:value` | the offending value (when there is one) |
+# | `sh:sourceConstraintComponent` | the kind of constraint violated (e.g. `sh:MinCountConstraintComponent`) |
+# | `sh:sourceShape` | the shape violated |
 # | `sh:resultSeverity` | `sh:Violation`, `sh:Warning`, `sh:Info` |
-# | `sh:resultMessage` | 사람이 읽을 메시지 |
+# | `sh:resultMessage` | a human-readable message |
 #
-# 보고서를 SPARQL로 집계하면 "가장 많이 어기는 규칙", "문제가 가장 많은 장비" 같은 데이터 품질 지표를 만들 수 있습니다.
+# Aggregating reports with SPARQL gives data-quality indicators like "the rules broken most often" and "the equipment with the most problems".
 
 # %%
 _, rows = run(equip_data + waste_data, equip_shapes + waste_shapes, show=False)
 from collections import Counter
-print("노드별 위반 수:", dict(Counter(r[1] for r in rows)))
-print("심각도별:", dict(Counter(r[0] for r in rows)))
+print("violations per node:", dict(Counter(r[1] for r in rows)))
+print("by severity:", dict(Counter(r[0] for r in rows)))
 
 # %% [markdown]
-# ## 핵심 정리
+# ## Key points
 #
-# 1. **SHACL = 데이터 검증**, OWL = 세계 추론. SHACL은 데이터를 **닫힌 세계처럼, UNA처럼** 센다.
-# 2. 구조: **형상 그래프**(규칙) + **데이터 그래프**. 노드 형상 + 속성 형상, **대상 선언**(targetClass 등).
-# 3. 핵심 제약: minCount/maxCount, datatype, class, nodeKind, 값 범위, pattern, languageIn/uniqueLang, **in**, qualifiedValueShape.
-# 4. OWL에서 sameAs나 "어딘가 있겠지"가 되던 상황이 SHACL에서는 **위반**으로 드러난다.
-# 5. sh:or/not/and로 조합, **sh:closed**로 허용 속성 제한, **sh:severity**로 위반과 경고 구분.
-# 6. 검증 보고서도 RDF다 → 저장·질의·품질 지표화.
+# 1. **SHACL = data validation**, OWL = reasoning about the world. SHACL counts data **as if in a closed world, as if under UNA**.
+# 2. Structure: **shapes graph** (rules) + **data graph**. Node shapes + property shapes, **target declarations** (targetClass etc.).
+# 3. Core constraints: minCount/maxCount, datatype, class, nodeKind, value ranges, pattern, languageIn/uniqueLang, **in**, qualifiedValueShape.
+# 4. Situations that became sameAs or "there's one somewhere" in OWL show up as **violations** in SHACL.
+# 5. Combine with sh:or/not/and, restrict allowed properties with **sh:closed**, separate violations from warnings with **sh:severity**.
+# 6. Validation reports are RDF too → store, query, turn into quality indicators.
 #
-# ## 생각해 볼 질문
+# ## Questions to think about
 #
-# 1. 같은 요구사항 "모든 와이어 톱에는 와이어가 있다"를 OWL 공리로 넣을 때와 SHACL 형상으로 넣을 때, 각각 무엇을 주장하는가? 둘 다 넣는다면 모순인가?
-# 2. 위반(Violation)과 경고(Warning)를 나누는 기준을 어떻게 정해야 할까? 해체 현장에서 '반드시'와 '권고'의 예를 들어 보자.
+# 1. The same requirement, "every wire saw has a wire": what does it claim as an OWL axiom, and as a SHACL shape? If you include both, is that a contradiction?
+# 2. How should you decide between Violation and Warning? Give examples of "must" and "recommended" on a decommissioning site.
 #
-# ## 연습문제
+# ## Exercises
 #
-# **문제 25-1.** 사람(ex:Person) 형상을 만드세요: 이름(한국어) 필수, 방사선 작업 종사자 번호(`ex:workerId`, 형식 `RW-` + 숫자 6자리) 정확히 하나, 소속(`ex:memberOf`)은 ex:Team 인스턴스.
+# **Exercise 25-1.** Write a shape for people (ex:Person): a label is required, exactly one radiation worker ID (`ex:workerId`, format `RW-` + 6 digits), and membership (`ex:memberOf`) must be an ex:Team instance.
 #
-# **문제 25-2.** `sh:lessThan`을 써서 "작업 시작 시각(`ex:startedAt`)은 종료 시각(`ex:endedAt`)보다 앞서야 한다"를 검사하세요.
+# **Exercise 25-2.** Use `sh:lessThan` to check that "the start time (`ex:startedAt`) must be before the end time (`ex:endedAt`)".
 #
-# **문제 25-3.** `sh:targetSubjectsOf ex:usesTool`로 대상을 바꿔, 유형(rdf:type)이 적혀 있지 않은 작업 기록도 검사되게 하세요. targetClass와 결과가 어떻게 달라지나요?
+# **Exercise 25-3.** Change the target to `sh:targetSubjectsOf ex:usesTool` so that work records with no rdf:type are checked too. How do the results differ from targetClass?
 
 # %%
-# 문제 25-1 ~ 25-3 풀이 공간
+# Space for exercises 25-1 to 25-3

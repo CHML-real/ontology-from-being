@@ -9,99 +9,99 @@
 # ---
 
 # %% [markdown]
-# # 00. 오리엔테이션 — 이 레포를 따라가는 법
+# # 00. Orientation — how to follow this repo
 #
-# 이 레포는 "온톨로지"라는 말을 **철학의 존재론**에서 출발해 **시맨틱 웹 표준과 LLM 검증**까지 끊기지 않게 따라가도록 짜여 있습니다.
-# 많은 온톨로지 입문서가 곧바로 OWL 문법부터 시작합니다.
-# 그러면 `subClassOf`와 `type`이 왜 다른지, 왜 "장비"를 클래스로 두면 안 되는지, 왜 추론기가 엉뚱한 결론을 내리는지를 **외워서** 처리하게 됩니다.
-# 이 레포는 그 '왜'를 철학에서 먼저 이해한 다음, 같은 구분이 코드에서 어떻게 나타나는지 확인하는 순서로 갑니다.
+# This repo follows the word "ontology" without a break, from **philosophical ontology** all the way to **Semantic Web standards and LLM verification**.
+# Many introductions to ontology start straight away with OWL syntax.
+# You then end up **memorizing** why `subClassOf` and `type` differ, why "equipment" shouldn't be a class, and why a reasoner reaches strange conclusions.
+# This repo first looks at the "why" from the philosophical side, then checks how the same distinctions show up in code.
 #
-# > **이 레포의 관점: 역사가 아니라 재해석.** 철학에서 OWL까지를 한 줄로 이어 놓았지만, 이것이 실제 역사의 필연적 발전 경로라는 주장은 아닙니다.
-# > 정보과학의 온톨로지는 1990년대 인공지능의 지식 공유 문제에서 나왔고, 철학에서는 주로 **단어와 몇 가지 구분**을 빌려 왔습니다.
-# > 이 레포는 오래된 철학적 구분들을 **오늘의 지식 표현 언어로 다시 읽어 보는** 시도이며, 그 과정에서 무엇이 보존되고 무엇이 잘려 나가는지에 주목합니다.
+# > **The stance of this repo: reinterpretation, not history.** It lines philosophy up with OWL, but it does not claim that this was the necessary path of historical development.
+# > Ontology in computer science came out of the knowledge-sharing problems of 1990s AI, and it borrowed mainly **a word and a handful of distinctions** from philosophy.
+# > This repo tries to **reread old philosophical distinctions in today's knowledge representation languages**, paying attention to what is kept and what is cut away along the way.
 #
-# ## 1. 전체 지도
+# ## 1. The map
 #
-# **Part I. 철학적 존재론 (01~11장)**
-# "무엇이 있는가?"라는 질문과, 있는 것들을 나누는 방법을 다룹니다.
-# 실체와 속성, 범주, 정의, 보편자와 개별자, 존재론적 개입, 부분과 전체, 동일성, 의존과 사건.
-# 코드는 이 개념들을 **손으로 만져 보는 도구**로 씁니다. 라이브러리 없이 순수 파이썬으로 작성합니다.
+# **Part I. Philosophical ontology (chapters 01–11)**
+# The question "what is there?" and ways of dividing up what there is.
+# Substance and attribute, categories, definition, universals and particulars, ontological commitment, parts and wholes, identity, dependence and events.
+# Code is used as **a tool for handling these concepts with your hands**. Everything is written in plain Python, without libraries.
 #
-# **Part II. 논리와 형식 온톨로지 (12~18장)**
-# 철학의 구분을 **기계가 계산할 수 있는 논리**로 옮깁니다.
-# 1차 논리의 모형 이론, 서술논리, 그리고 추론기 두 종류(EL 분류기, 타블로)를 직접 구현합니다.
-# 마지막으로 상위 온톨로지 BFO와 설계 검사법 OntoClean을 봅니다.
+# **Part II. Logic and formal ontology (chapters 12–18)**
+# Moves the philosophical distinctions into **logic that a machine can compute with**.
+# Model theory for first-order logic, description logic, and two reasoners (an EL classifier and a tableau) implemented from scratch.
+# Finally, the upper ontology BFO and the design check OntoClean.
 #
-# **Part III. 시맨틱 웹 표준 (19~26장)**
-# W3C 표준인 RDF, SPARQL, RDFS, OWL, SHACL을 `rdflib`, `owlrl`, `pyshacl`로 실습합니다.
-# Part II에서 직접 만든 것과 표준 도구가 같은 일을 한다는 것을 확인하게 됩니다.
+# **Part III. Semantic Web standards (chapters 19–26)**
+# Hands-on with the W3C standards RDF, SPARQL, RDFS, OWL and SHACL using `rdflib`, `owlrl` and `pyshacl`.
+# You will see that the standard tools do the same things you built by hand in Part II.
 #
-# **Part IV. 설계와 응용 (27~33장)**
-# 설계 방법론을 익힌 뒤, 원전 해체 공정을 소재로 온톨로지를 처음부터 만듭니다(캡스톤).
-# 그 결과물을 지식그래프로 분석하고, LLM 출력을 검증하는 데 씁니다.
+# **Part IV. Design and applications (chapters 27–33)**
+# After a design methodology, we build an ontology from scratch for a nuclear decommissioning process (the capstone).
+# The result is then analyzed as a knowledge graph and used to verify LLM output.
 #
-# ## 2. 각 장의 구성
+# ## 2. How each chapter is organized
 #
-# 모든 장은 같은 흐름을 따릅니다.
+# Every chapter follows the same flow.
 #
-# 1. **학습 목표**: 이 장을 마치면 할 수 있어야 하는 것
-# 2. **들어가며**: 이 장의 질문이 왜 생기는가
-# 3. **개념 설명**: 정의, 예시, 흔한 오해
-# 4. **실습**: 코드 셀마다 앞에는 "무엇을 왜 하는가", 뒤에는 "결과를 어떻게 읽는가"
-# 5. **핵심 정리**: 다음 장으로 가져갈 것
-# 6. **생각해 볼 질문 / 연습문제**
+# 1. **Learning goals**: what you should be able to do after the chapter
+# 2. **Introduction**: why the chapter's question comes up
+# 3. **Concepts**: definitions, examples, common misunderstandings
+# 4. **Practice**: before each code cell, "what we do and why"; after it, "how to read the result"
+# 5. **Key points**: what to take into the next chapter
+# 6. **Questions to think about / exercises**
 #
-# ## 3. 학습 경로 제안
+# ## 3. Suggested paths
 #
-# - **처음부터 끝까지 (권장)**: 00 → 33. 한 장에 30~60분 정도.
-# - **철학 중심**: Part I 전체 + 17, 18장 + 27장
-# - **실무 중심**: 02, 07, 09, 14장으로 기초를 잡고 → Part III 전체 → Part IV
-# - **LLM 연구 중심**: 02, 08, 14장 → 19~24장 → 28~33장
+# - **Start to finish (recommended)**: 00 → 33. About 30–60 minutes per chapter.
+# - **Philosophy first**: all of Part I + chapters 17, 18 + 27
+# - **Practitioner**: chapters 02, 07, 09, 14 for the foundations → all of Part III → Part IV
+# - **LLM research**: chapters 02, 08, 14 → 19–24 → 28–33
 #
-# 단, **29장은 28장이, 30~33장은 29장이 만든 파일을 읽습니다.** 이 장들은 순서대로 실행하세요.
+# Note: **chapter 29 reads files written by 28, and chapters 30–33 read files written by 29.** Run these in order.
 
 # %% [markdown]
-# ## 4. 이 레포에서 쓰는 표기
+# ## 4. Notation used in this repo
 #
-# 서로 다른 전통의 기호가 섞이므로, 처음에 정리해 둡니다.
+# Symbols from different traditions get mixed, so here they are up front.
 #
-# **철학·논리 기호**
+# **Philosophy and logic**
 #
-# | 기호 | 읽기 | 뜻 |
+# | Symbol | Read as | Meaning |
 # |---|---|---|
-# | ∀x | 모든 x에 대해 | 보편 양화 |
-# | ∃x | 어떤 x가 있어 | 존재 양화 |
-# | ¬, ∧, ∨, → | 아니다, 그리고, 또는, 이면 | 논리 연결사 |
-# | a ∈ C | a는 C의 원소 | 개별자가 클래스에 속함 |
-# | C ⊆ D | C는 D에 포함 | 집합 포함 |
+# | ∀x | for every x | universal quantifier |
+# | ∃x | there is an x | existential quantifier |
+# | ¬, ∧, ∨, → | not, and, or, if…then | connectives |
+# | a ∈ C | a is a member of C | an individual belongs to a class |
+# | C ⊆ D | C is included in D | set inclusion |
 #
-# **서술논리(DL) 기호** — 13장부터
+# **Description logic (DL)** — from chapter 13
 #
-# | 기호 | 뜻 | 예 |
+# | Symbol | Meaning | Example |
 # |---|---|---|
-# | C ⊑ D | C는 D에 포섭된다 (모든 C는 D) | Human ⊑ Animal |
-# | C ≡ D | C와 D는 동치 (정의) | Mother ≡ Woman ⊓ ∃hasChild.⊤ |
-# | C ⊓ D, C ⊔ D | 교집합, 합집합 | |
-# | ∃r.C | r 관계로 C인 것을 적어도 하나 가짐 | ∃hasPart.Wire |
-# | ∀r.C | r 관계로 연결된 것은 모두 C | ∀hasChild.Doctor |
-# | ⊤, ⊥ | 모든 것, 아무것도 아닌 것 | |
+# | C ⊑ D | C is subsumed by D (every C is a D) | Human ⊑ Animal |
+# | C ≡ D | C and D are equivalent (a definition) | Mother ≡ Woman ⊓ ∃hasChild.⊤ |
+# | C ⊓ D, C ⊔ D | intersection, union | |
+# | ∃r.C | has at least one r-successor that is a C | ∃hasPart.Wire |
+# | ∀r.C | everything reached by r is a C | ∀hasChild.Doctor |
+# | ⊤, ⊥ | everything, nothing | |
 #
-# **RDF/Turtle 접두사** — 19장부터
+# **RDF/Turtle prefixes** — from chapter 19
 #
-# | 접두사 | 이름공간 |
+# | Prefix | Namespace |
 # |---|---|
-# | `rdf:` | 기본 RDF 어휘 (`rdf:type`) |
-# | `rdfs:` | RDF 스키마 (`rdfs:subClassOf`, `rdfs:label`) |
-# | `owl:` | 웹 온톨로지 언어 |
-# | `xsd:` | 자료형 (`xsd:decimal`, `xsd:dateTime`) |
+# | `rdf:` | core RDF vocabulary (`rdf:type`) |
+# | `rdfs:` | RDF Schema (`rdfs:subClassOf`, `rdfs:label`) |
+# | `owl:` | Web Ontology Language |
+# | `xsd:` | datatypes (`xsd:decimal`, `xsd:dateTime`) |
 # | `sh:` | SHACL |
-# | `ex:` | 이 레포의 예제 어휘 `http://example.org/decom#` |
+# | `ex:` | this repo's example vocabulary `http://example.org/decom#` |
 
 # %% [markdown]
-# ## 5. 환경 확인
+# ## 5. Check your environment
 #
-# 아래 셀을 실행해 필요한 패키지가 모두 설치되어 있는지 확인하세요.
-# Part I~II는 표준 라이브러리와 `networkx`, `matplotlib`만, Part III~IV는 `rdflib`, `owlrl`, `pyshacl`을 씁니다.
+# Run the cell below to check that the required packages are installed.
+# Parts I–II use only the standard library plus `networkx` and `matplotlib`; Parts III–IV use `rdflib`, `owlrl` and `pyshacl`.
 
 # %%
 import importlib, sys
@@ -112,14 +112,9 @@ for pkg in ["networkx", "matplotlib", "rdflib", "owlrl", "pyshacl", "owlready2"]
         m = importlib.import_module(pkg)
         print(f"  ✔ {pkg:10s} {getattr(m, '__version__', '')}")
     except ImportError:
-        print(f"  ✘ {pkg:10s} 설치 필요 → pip install -r requirements.txt")
+        print(f"  ✘ {pkg:10s} missing → pip install -r requirements.txt")
 
 # %% [markdown]
-# 모두 ✔이면 준비가 끝났습니다. `owlready2`는 24장의 선택 셀에서만 씁니다.
+# If everything shows ✔, you're ready. `owlready2` is only used by the optional HermiT cells in chapters 24 and 29.
 #
-# ## 6. 그래프 그림의 글자에 대하여
-#
-# matplotlib는 기본 글꼴에 한글이 없어 그래프 안의 한글이 네모로 깨질 수 있습니다.
-# 그래서 이 레포의 그림은 **노드 이름을 영어로** 표기합니다. 설명과 출력은 한국어입니다.
-#
-# 이제 01장으로 가서, 2500년 된 질문부터 시작합니다.
+# Now on to chapter 01, starting with a 2,500-year-old question.

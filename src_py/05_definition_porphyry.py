@@ -9,62 +9,62 @@
 # ---
 
 # %% [markdown]
-# # 05. 정의의 이론 — 포르피리오스의 나무와 다섯 술어
+# # 05. The theory of definition — Porphyry's tree and the five predicables
 #
-# **학습 목표**
-# - 포르피리오스가 정리한 **다섯 술어(유, 종, 종차, 고유성, 우유성)**를 구분할 수 있다.
-# - "유 + 종차" 정의 방식을 이해하고, 좋은 정의의 규칙(너무 넓지도 좁지도 않게, 순환하지 않게, 본질적으로)을 코드로 검사할 수 있다.
-# - 포르피리오스의 나무를 구현하고, 다중 상속 앞에서 나무가 그래프(DAG)로 바뀌어야 하는 이유를 확인한다.
-# - 이 정의 방식이 OWL의 `equivalentClass` 정의와 어떻게 이어지는지 미리 본다.
+# **Learning goals**
+# - Distinguish the **five predicables (genus, species, differentia, property, accident)** as laid out by Porphyry.
+# - Understand definition by "genus + differentia", and check in code the rules of good definition (neither too broad nor too narrow, not circular, essential).
+# - Implement Porphyry's tree, and see why the tree has to become a graph (a DAG) once multiple inheritance appears.
+# - Preview how this way of defining connects to OWL `equivalentClass` definitions.
 #
 # ---
 #
-# ## 들어가며
+# ## Introduction
 #
-# 온톨로지의 클래스마다 우리는 **정의**를 적어야 합니다. 그런데 좋은 정의란 무엇일까요?
-# "와이어 톱: 와이어 톱 장비" 같은 정의는 쓸모가 없습니다(순환). "와이어 톱: 무언가를 자르는 장비"는 너무 넓습니다(플라즈마 토치도 포함).
-# "와이어 톱: 이건 주식회사 OO가 만든 다이아몬드 비드 와이어 톱"은 너무 좁습니다.
+# Every class in an ontology needs a **definition**. But what is a good definition?
+# "Wire saw: wire saw equipment" is useless (circular). "Wire saw: a device that cuts something" is too broad (it includes plasma torches).
+# "Wire saw: a diamond-bead wire saw made by company X" is too narrow.
 #
-# 서양 논리학은 2000년 가까이 "정의는 **최근류(가장 가까운 유) + 종차**로 하라"는 원칙을 가르쳐 왔습니다.
-# 이 원칙의 직접적인 출처가 3세기 신플라톤주의자 포르피리오스의 『이사고게(입문)』입니다.
-# 이 책은 아리스토텔레스 『범주론』의 입문서로 쓰였고, 중세 내내 논리학 교과서의 첫 권이었습니다.
+# For nearly 2,000 years Western logic taught one principle: "define by **proximate genus + differentia**".
+# Its direct source is the *Isagoge* (Introduction) of the 3rd-century Neoplatonist Porphyry.
+# It was written as an introduction to Aristotle's *Categories*, and throughout the Middle Ages it was the first volume of the logic curriculum.
 
 # %% [markdown]
-# ## 1. 다섯 술어 (Predicables)
+# ## 1. The five predicables
 #
-# 포르피리오스는 어떤 것이 다른 것에 대해 **어떤 방식으로** 말해지는지를 다섯 가지로 정리했습니다.
-# 03~04장의 범주가 "무엇에 대해 말하는가"였다면, 다섯 술어는 "**어떤 관계로** 말하는가"입니다.
+# Porphyry sorted the **ways in which** one thing can be said of another into five.
+# If the categories of chapters 03–04 were about "what we say of something", the predicables are about "**in what relation** we say it".
 #
-# **① 종 (species, eidos).** 개별자에 대해 그것이 무엇인지 말해 주는 가장 가까운 보편자.
-# 소크라테스 → "사람이다".
+# **① Species (eidos).** The closest universal that says what an individual is.
+# Socrates → "is a human".
 #
-# **② 유 (genus, genos).** 종이 다른 여러 것에 대해 그것이 무엇인지 말해 주는 더 넓은 보편자.
-# 사람, 말, 소 → "동물이다". 유는 여러 종을 포함합니다.
+# **② Genus (genos).** A wider universal that says what things of different species are.
+# Human, horse, ox → "is an animal". A genus contains several species.
 #
-# **③ 종차 (differentia, diaphora).** 같은 유 안에서 한 종을 다른 종과 구별해 주는 본질적 특징.
-# 동물 중에서 사람을 구별하는 '이성적'.
+# **③ Differentia (diaphora).** The essential feature that distinguishes one species from others in the same genus.
+# "Rational", which distinguishes humans among animals.
 #
-# **④ 고유성 (proprium, idion).** 본질은 아니지만 그 종에 **반드시 그리고 오직** 속하는 특징.
-# 사람만이, 그리고 모든 사람이 '웃을 수 있다'(포르피리오스의 예). 고유성은 종과 외연이 같지만, 그 종이 **무엇인지**를 말해 주지는 않습니다. 본질(이성적임)로부터 따라 나오는 것입니다.
+# **④ Property (proprium, idion).** A feature that is not the essence but belongs **necessarily and only** to the species.
+# Only humans, and all humans, "can laugh" (Porphyry's example). A property has the same extension as the species but does not say **what** the species is; it follows from the essence (rationality).
 #
-# **⑤ 우유성 (accident, symbebekos).** 있어도 되고 없어도 되는 특징. 소크라테스가 '앉아 있다', '희다'.
+# **⑤ Accident (symbebekos).** A feature that may or may not be present. Socrates "is sitting", "is pale".
 #
-# 이 구분이 왜 중요할까요?
-# **정의에는 유와 종차만 들어가야 합니다.** 고유성으로 정의하면 외연은 맞지만 본질을 놓치고, 우유성으로 정의하면 외연부터 틀립니다.
+# Why does this matter?
+# **A definition should contain only genus and differentia.** Define by a property and you get the extension right but miss the essence; define by an accident and even the extension is wrong.
 #
-# | 술어 | 외연이 종과 같은가 | 본질을 말하는가 | 정의에 쓰는가 |
+# | Predicable | Same extension as the species? | Says the essence? | Used in definitions? |
 # |---|---|---|---|
-# | 유 | 아니오 (더 넓음) | 예 (일부) | 예 |
-# | 종차 | 대체로 예 | 예 | 예 |
-# | 고유성 | 예 | 아니오 | 아니오 |
-# | 우유성 | 아니오 | 아니오 | 아니오 |
+# | genus | no (wider) | yes (in part) | yes |
+# | differentia | mostly yes | yes | yes |
+# | property | yes | no | no |
+# | accident | no | no | no |
 
 # %% [markdown]
-# ### 실습 1: 다섯 술어 판별하기
+# ### Practice 1: telling the five predicables apart
 #
-# 어떤 특징이 다섯 술어 중 무엇인지 판정하려면 세 가지를 물으면 됩니다.
-# (a) 그 종의 **모든** 개체에 속하는가? (b) 그 종의 개체에**만** 속하는가? (c) 그 종이 **무엇인지**를 말하는가(본질적인가)?
-# 세 번째 질문은 사람의 판단이 필요하므로 입력으로 받습니다.
+# To decide which predicable a feature is, ask three things:
+# (a) Does it belong to **every** member of the species? (b) Does it belong **only** to members of the species? (c) Does it say **what** the species is (is it essential)?
+# The third question needs human judgment, so it is an input.
 
 # %%
 def predicable(feature, species, world, essential):
@@ -73,12 +73,12 @@ def predicable(feature, species, world, essential):
     all_members = members <= has          # (a)
     only_members = has <= members         # (b)
     if feature in world["genera"].get(species, []):
-        return "유"
+        return "genus"
     if all_members and only_members:
-        return "종차" if essential else "고유성"
+        return "differentia" if essential else "property (proprium)"
     if all_members and essential:
-        return "유에 속하는 본질적 특징 (더 넓은 범위)"
-    return "우유성"
+        return "essential feature of the genus (wider scope)"
+    return "accident"
 
 world = {
     "kinds": {"saw1": {"WireSaw"}, "saw2": {"WireSaw"}, "torch1": {"PlasmaTorch"}, "grinder1": {"Grinder"}},
@@ -96,116 +96,125 @@ for feat, ess in [("CuttingDevice", True), ("cuts_with_moving_wire", True),
     print(f"{feat:22s} → {predicable(feat, 'WireSaw', world, ess)}")
 
 # %% [markdown]
-# **결과 읽기.**
-# - `cuts_with_moving_wire`(움직이는 와이어로 자른다)는 모든 와이어 톱에, 와이어 톱에만 있고, 와이어 톱이 **무엇인지**를 말합니다 → 종차.
-# - `can_cut_concrete`(콘크리트를 자를 수 있다)는 이 작은 세계에서 외연이 와이어 톱과 같지만, 와이어 톱이 무엇인지를 말하지 않습니다. 와이어로 자르는 방식 때문에 **따라 나오는** 능력입니다 → 고유성.
-#   (실제 세계에서는 워터젯도 콘크리트를 자르므로 고유성조차 아니게 됩니다. 고유성 판정은 세계의 범위에 따라 달라집니다.)
-# - `painted_yellow`는 우유성. 이것으로 정의하면 saw2가 와이어 톱이 아니게 됩니다.
-# - `makes_noise`는 모든 와이어 톱에 있지만 다른 장비에도 있습니다 → 우유성(이 기준표에서는). 엄밀히는 '절단 장비'라는 유 수준의 공통 특징에 가깝습니다.
+# **Reading the result.**
+# - `cuts_with_moving_wire` belongs to every wire saw, only to wire saws, and says **what** a wire saw is → differentia.
+# - `can_cut_concrete` has the same extension as wire saw in this small world but does not say what a wire saw is. It is a capacity that **follows from** cutting with a wire → property.
+#   (In the real world water jets also cut concrete, so it is not even a property. Judgments of property depend on the scope of the world.)
+# - `painted_yellow` is an accident. Define by it and saw2 stops being a wire saw.
+# - `makes_noise` belongs to every wire saw but also to other devices → accident (by this table). Strictly, it is closer to a feature shared at the level of the genus *cutting device*.
 
 # %% [markdown]
-# ## 2. 좋은 정의의 규칙
+# ## 2. Rules of good definition
 #
-# 전통 논리학이 가르쳐 온 정의의 규칙은 대략 다음과 같습니다.
+# The rules traditional logic taught are roughly these.
 #
-# 1. **외연이 일치해야 한다**: 정의항은 피정의항과 정확히 같은 대상들에 적용되어야 한다. 너무 넓어도(broad), 너무 좁아도(narrow) 안 된다.
-# 2. **순환하지 않아야 한다**: 정의하려는 말을 정의 안에서 (직접이든 간접이든) 쓰지 않는다.
-# 3. **부정적이지 않아야 한다**: 가능하면 "~이 아닌 것"으로 정의하지 않는다. ("식물은 동물이 아닌 생물" — 균류는?)
-# 4. **본질을 말해야 한다**: 고유성이나 우유성이 아니라 유와 종차로.
-# 5. **더 잘 알려진 말로 해야 한다**: 정의항이 피정의항보다 더 어려우면 안 된다.
+# 1. **The extension must match**: the definiens must apply to exactly the same objects as the definiendum. Neither too broad nor too narrow.
+# 2. **No circularity**: do not use the word being defined inside its definition (directly or indirectly).
+# 3. **Not negative**: avoid defining by "what is not …" where possible. ("A plant is a living thing that is not an animal" — what about fungi?)
+# 4. **Say the essence**: by genus and differentia, not by properties or accidents.
+# 5. **Use better-known words**: the definiens should not be harder than the definiendum.
 #
-# 1번과 2번은 기계로 검사할 수 있습니다.
+# Rules 1 and 2 can be checked by machine.
 
 # %% [markdown]
-# ### 실습 2: 외연 검사 — 너무 넓은 정의, 너무 좁은 정의
+# ### Practice 2: checking extension — too broad, too narrow
 
 # %%
 devices = {
-    "saw1":    {"type": "WireSaw",     "cuts": True, "wire": True,  "diamond": True,  "maker": "A사"},
-    "saw2":    {"type": "WireSaw",     "cuts": True, "wire": True,  "diamond": False, "maker": "B사"},
-    "torch1":  {"type": "PlasmaTorch", "cuts": True, "wire": False, "diamond": False, "maker": "C사"},
-    "winch1":  {"type": "Winch",       "cuts": False, "wire": True, "diamond": False, "maker": "A사"},
+    "saw1":    {"type": "WireSaw",     "cuts": True,  "wire": True,  "diamond": True,  "maker": "A"},
+    "saw2":    {"type": "WireSaw",     "cuts": True,  "wire": True,  "diamond": False, "maker": "B"},
+    "torch1":  {"type": "PlasmaTorch", "cuts": True,  "wire": False, "diamond": False, "maker": "C"},
+    "winch1":  {"type": "Winch",       "cuts": False, "wire": True,  "diamond": False, "maker": "A"},
 }
 true_extension = {n for n, d in devices.items() if d["type"] == "WireSaw"}
 
 candidate_definitions = {
-    "자르는 장비":                     lambda d: d["cuts"],
-    "와이어를 가진 장비":               lambda d: d["wire"],
-    "A사가 만든 다이아몬드 와이어 장비": lambda d: d["wire"] and d["diamond"] and d["maker"] == "A사",
-    "와이어로 자르는 장비 (유+종차)":   lambda d: d["cuts"] and d["wire"],
+    "device that cuts":                      lambda d: d["cuts"],
+    "device that has a wire":                lambda d: d["wire"],
+    "diamond wire device made by A":         lambda d: d["wire"] and d["diamond"] and d["maker"] == "A",
+    "device that cuts with a wire (g + d)":  lambda d: d["cuts"] and d["wire"],
 }
 
 def check_extension(defn):
     ext = {n for n, d in devices.items() if defn(d)}
     too_broad = ext - true_extension
     too_narrow = true_extension - ext
-    verdict = "✔ 외연 일치" if not too_broad and not too_narrow else \
-              (f"너무 넓음 {sorted(too_broad)}" if too_broad else "") + \
-              (f" 너무 좁음 {sorted(too_narrow)}" if too_narrow else "")
+    verdict = "✔ extension matches" if not too_broad and not too_narrow else \
+              (f"too broad {sorted(too_broad)}" if too_broad else "") + \
+              (f" too narrow {sorted(too_narrow)}" if too_narrow else "")
     return verdict
 
 for name, defn in candidate_definitions.items():
-    print(f"{name:30s} → {check_extension(defn)}")
+    print(f"{name:38s} → {check_extension(defn)}")
 
 # %% [markdown]
-# "자르는 장비"는 유만 있고 종차가 없어서 너무 넓습니다. "와이어를 가진 장비"는 종차 후보만 있고 유가 빠져 윈치를 끌어들입니다.
-# **유가 범위를 잡고, 종차가 그 안에서 좁힌다**는 구조가 왜 필요한지 보여 줍니다.
+# "Device that cuts" has a genus but no differentia, so it is too broad. "Device that has a wire" has only a differentia candidate and no genus, so it pulls in the winch.
+# This shows why the structure **"the genus sets the range, the differentia narrows it"** is needed.
 #
-# 다만 외연 검사는 **우리가 가진 데이터 안에서만** 유효합니다. 데이터에 없는 '와이어로 자르는 다른 장비'(예: 와이어 방전가공기)가 나타나면 "와이어로 자르는 장비" 정의도 너무 넓어질 수 있습니다.
-# 정의는 데이터가 아니라 **영역 전체**에 대한 주장이라는 것을 기억하세요.
+# But an extension check is only valid **within the data we have**. If some other "device that cuts with a wire" shows up (say, a wire EDM machine), even "device that cuts with a wire" can become too broad.
+# Remember that a definition is a claim about **the whole domain**, not about your data.
 
 # %% [markdown]
-# ### 실습 3: 순환 정의 찾기
+# ### Practice 3: finding circular definitions
 #
-# 용어집에서 각 용어의 정의가 다른 용어를 참조하는 관계를 그래프로 만들고, **순환(cycle)**을 찾습니다.
-# 사내 용어집을 점검할 때 실제로 쓸 수 있는 방법입니다.
+# Build a graph of which terms each glossary definition refers to, and look for **cycles**.
+# You can use this to check a real company glossary.
 
 # %%
+import re
 import networkx as nx
 
 glossary = {
-    "절단 장비":   "대상을 둘 이상으로 분리하는 장비",
-    "와이어 톱":   "와이어로 자르는 절단 장비",
-    "와이어":      "와이어 톱에 쓰이는 강선",                # ← 와이어 톱을 참조
-    "다이아몬드 비드": "와이어에 끼우는 다이아몬드 절삭 구슬",
-    "장비":        "작업에 쓰이는 기계나 도구",
-    "기계":        "동력으로 작동하는 장비",                 # ← 장비를 참조
+    "cutting device": "a device that separates an object into two or more pieces",
+    "wire saw":       "a cutting device that cuts with a wire",
+    "wire":           "the steel strand used in a wire saw",              # ← refers to wire saw
+    "diamond bead":   "a diamond cutting bead threaded on a wire",
+    "device":         "a machine or tool used for work",
+    "machine":        "a powered device",                                   # ← refers to device
 }
+
+def mentions(definition, term):
+    """Does the definition mention `term` as a whole phrase (not inside a longer glossary term)?"""
+    longer = [t for t in glossary if t != term and term in t]
+    text = definition
+    for t in longer:
+        text = text.replace(t, "")        # 'device' inside 'cutting device' does not count as 'device'
+    return re.search(rf"\b{re.escape(term)}\b", text) is not None
 
 G = nx.DiGraph()
 for term, definition in glossary.items():
     for other in glossary:
-        if other != term and other in definition:
+        if other != term and mentions(definition, other):
             G.add_edge(term, other)
 
 cycles = list(nx.simple_cycles(G))
-print("정의 참조 관계:", sorted(G.edges()))
-print("순환 정의:", cycles if cycles else "없음")
+print("definition references:", sorted(G.edges()))
+print("circular definitions:", cycles if cycles else "none")
 
 # %% [markdown]
-# 두 개의 순환이 나옵니다.
-# - **와이어 ↔ 와이어 톱**: 와이어 톱은 와이어로 정의되고, 와이어는 와이어 톱으로 정의됩니다. 와이어를 "고강도 강선"처럼 와이어 톱과 독립적으로 정의해야 합니다.
-# - **장비 ↔ 기계**: 이런 순환은 실제 사전에서 아주 흔합니다. 결국 어딘가에서는 **정의하지 않고 받아들이는 원초적 용어(primitive)**가 필요합니다.
+# Two cycles come out.
+# - **wire ↔ wire saw**: a wire saw is defined by the wire, and the wire by the wire saw. Define the wire independently of the saw, e.g. "a high-strength steel strand".
+# - **device ↔ machine**: cycles like this are very common in real dictionaries. Eventually you need **primitive terms** that are accepted without definition.
 #
-# 원초적 용어의 존재는 온톨로지에서 **원시 클래스(primitive class, 필요조건만 있음)**와 **정의된 클래스(defined class, 필요충분조건)**의 구분으로 나타납니다(13~15장).
-# 모든 것을 정의할 수는 없습니다. 무엇을 원초적으로 둘지는 설계자의 선택입니다.
+# The existence of primitive terms shows up in ontologies as the distinction between **primitive classes (necessary conditions only)** and **defined classes (necessary and sufficient conditions)** (chapters 13–15).
+# Not everything can be defined. What to leave primitive is the designer's choice.
 
 # %% [markdown]
-# ## 3. 포르피리오스의 나무
+# ## 3. Porphyry's tree
 #
-# 포르피리오스는 실체 범주를 종차로 계속 이분하며 내려가는 구조를 제시했고, 중세에 이것이 나무 그림으로 그려졌습니다.
+# Porphyry presented the category of substance as repeatedly divided in two by differentiae; in the Middle Ages this was drawn as a tree.
 #
 # ```
-# 실체 ─물체적─▶ 물체 ─생명 있는─▶ 생물 ─감각 있는─▶ 동물 ─이성적─▶ 사람 ─▶ 소크라테스, 플라톤
-#   └비물체적       └생명 없는          └감각 없는         └비이성적
+# Substance ─corporeal─▶ Body ─animate─▶ Living ─sentient─▶ Animal ─rational─▶ Human ─▶ Socrates, Plato
+#    └incorporeal          └inanimate       └insentient        └irrational
 # ```
 #
-# 몇 가지 용어:
-# - **최고류 (summum genus)**: 더 위의 유가 없는 것. 여기서는 '실체'. 정의할 수 없습니다(위의 유가 없으므로). → 범주 자체가 최고류입니다.
-# - **최하종 (infima species)**: 더 아래의 종이 없는 것. 여기서는 '사람'. 그 아래는 개별자뿐입니다.
-# - **중간 유/종**: 위에 대해서는 종, 아래에 대해서는 유. '동물'은 생물의 종이자 사람의 유입니다.
+# Some terms:
+# - **Highest genus (summum genus)**: has no genus above it. Here, "substance". It cannot be defined (there is no genus above). → the categories themselves are the highest genera.
+# - **Lowest species (infima species)**: has no species below it. Here, "human". Below it there are only individuals.
+# - **Intermediate genus/species**: a species relative to what is above, a genus relative to what is below. "Animal" is a species of living thing and the genus of human.
 #
-# 이 나무에서 정의가 **자동으로** 나옵니다. 어떤 노드의 정의 = 부모 노드(최근류) + 그 노드로 내려올 때 쓴 종차.
+# Definitions fall out of this tree **automatically**: the definition of a node = its parent (the proximate genus) + the differentia used to come down to it.
 
 # %%
 class TreeNode:
@@ -223,7 +232,7 @@ class TreeNode:
 
     def definition(self):
         if not self.parent:
-            return f"{self.name}: 최고류 — 더 위의 유가 없어 정의할 수 없음"
+            return f"{self.name}: highest genus — no genus above it, so it cannot be defined"
         return f"{self.name} = {self.differentia} {self.parent.name}"
 
     def full_definition(self):
@@ -232,43 +241,40 @@ class TreeNode:
         return f"{self.name} = " + ", ".join(reversed(diffs)) + f" {chain[-1].name}"
 
     def role(self):
-        if not self.parent: return "최고류"
-        if not self.children: return "최하종"
-        return "중간 유/종"
+        if not self.parent: return "highest genus"
+        if not self.children: return "lowest species"
+        return "intermediate"
 
-substance = TreeNode("실체")
-body      = TreeNode("물체", "물체적인", substance)
-spirit    = TreeNode("비물체적 실체", "비물체적인", substance)
-living    = TreeNode("생물", "생명 있는", body)
-mineral   = TreeNode("무생물", "생명 없는", body)
-animal    = TreeNode("동물", "감각 있는", living)
-plant     = TreeNode("식물", "감각 없는", living)
-human     = TreeNode("사람", "이성적인", animal)
-beast     = TreeNode("짐승", "비이성적인", animal)
+substance = TreeNode("Substance")
+body      = TreeNode("Body", "corporeal", substance)
+spirit    = TreeNode("Incorporeal", "incorporeal", substance)
+living    = TreeNode("Living", "animate", body)
+mineral   = TreeNode("Inanimate", "inanimate", body)
+animal    = TreeNode("Animal", "sentient", living)
+plant     = TreeNode("Plant", "insentient", living)
+human     = TreeNode("Human", "rational", animal)
+beast     = TreeNode("Beast", "irrational", animal)
 
 for n in [substance, body, living, animal, human, plant]:
-    print(f"[{n.role():6s}] {n.definition()}")
+    print(f"[{n.role():14s}] {n.definition()}")
 print()
-print("풀어 쓴 정의:", human.full_definition())
+print("spelled-out definition:", human.full_definition())
 
 # %% [markdown]
-# ### 나무 그리기
-# (그림 라벨은 한글 글꼴 문제를 피하려고 영어로 표기합니다.)
+# ### Drawing the tree
 
 # %%
 import matplotlib.pyplot as plt
 
-EN = {"실체": "Substance", "물체": "Body", "비물체적 실체": "Incorporeal", "생물": "Living",
-      "무생물": "Inanimate", "동물": "Animal", "식물": "Plant", "사람": "Human", "짐승": "Beast"}
-individuals = {"Socrates": "사람", "Plato": "사람", "Bucephalus": "짐승"}
+individuals = {"Socrates": "Human", "Plato": "Human", "Bucephalus": "Beast"}
 
 T = nx.DiGraph()
 def add_edges(node):
     for c in node.children:
-        T.add_edge(EN[node.name], EN[c.name]); add_edges(c)
+        T.add_edge(node.name, c.name); add_edges(c)
 add_edges(substance)
 for ind, cls in individuals.items():
-    T.add_edge(EN[cls], ind)
+    T.add_edge(cls, ind)
 
 def tree_layout(G, root):
     pos, next_x = {}, [0]
@@ -289,82 +295,82 @@ plt.title("Tree of Porphyry (blue: genera/species, orange: individuals)")
 plt.show()
 
 # %% [markdown]
-# ## 4. 나무의 한계: 다중 상속
+# ## 4. The limits of the tree: multiple inheritance
 #
-# 포르피리오스의 나무는 아름답지만, 실제 영역에 적용하면 곧바로 문제가 생깁니다.
+# Porphyry's tree is beautiful, but apply it to a real domain and problems show up at once.
 #
-# 1. **다중 상속**: 박쥐는 포유류이면서 '날 수 있는 것'입니다. 나무에서는 부모가 하나뿐이라 둘 다 표현할 수 없습니다.
-# 2. **종차 선택의 자의성**: 사람을 '이성적 동물'이 아니라 '털 없는 두 발 동물'(플라톤의 정의로 전해지는 것)로 나눌 수도 있습니다. 어느 쪽이 본질적인지 누가 정하는가?
-# 3. **이분법의 강제**: 모든 유를 꼭 둘로 나눠야 하는가?
+# 1. **Multiple inheritance**: a bat is a mammal and also "something that can fly". In a tree each node has one parent, so you can't say both.
+# 2. **Arbitrary choice of differentiae**: you could divide humans not as "rational animals" but as "featherless bipeds" (the definition attributed to Plato). Who decides which is essential?
+# 3. **Forced dichotomy**: must every genus be split in two?
 #
-# 공학 온톨로지에서 1번은 결정적입니다. 장비는 "재질 기준으로는 금속 장비"이면서 "기능 기준으로는 절단 장비"입니다(04장의 패싯).
-# 그래서 현대 온톨로지는 나무가 아니라 **방향성 비순환 그래프(DAG)**를 씁니다.
+# In engineering ontologies, problem 1 is decisive. A device is "a metal device by material" and "a cutting device by function" (the facets of chapter 04).
+# So modern ontologies use not trees but **directed acyclic graphs (DAGs)**.
 
 # %%
-taxonomy = nx.DiGraph()   # 간선 방향: 하위 → 상위
+taxonomy = nx.DiGraph()   # edge direction: child → parent
 taxonomy.add_edges_from([
     ("Mammal", "Animal"), ("Animal", "PhysicalObject"), ("FlyingThing", "PhysicalObject"),
     ("Bat", "Mammal"), ("Bat", "FlyingThing"), ("Sparrow", "FlyingThing"), ("Human", "Mammal"),
-    # 장비 영역의 다중 상속
+    # multiple inheritance in the equipment domain
     ("DiamondWireSaw", "CuttingDevice"), ("DiamondWireSaw", "RemoteOperableDevice"),
     ("CuttingDevice", "PhysicalObject"), ("RemoteOperableDevice", "PhysicalObject"),
 ])
-print("Bat의 모든 상위 개념:", sorted(nx.descendants(taxonomy, "Bat")))
-print("DiamondWireSaw의 모든 상위 개념:", sorted(nx.descendants(taxonomy, "DiamondWireSaw")))
-print("나무인가?", nx.is_tree(taxonomy.to_undirected()), "/ 비순환 그래프인가?", nx.is_directed_acyclic_graph(taxonomy))
+print("all superclasses of Bat:", sorted(nx.descendants(taxonomy, "Bat")))
+print("all superclasses of DiamondWireSaw:", sorted(nx.descendants(taxonomy, "DiamondWireSaw")))
+print("is it a tree?", nx.is_tree(taxonomy.to_undirected()), "/ is it acyclic?", nx.is_directed_acyclic_graph(taxonomy))
 
 # %% [markdown]
-# **순환은 왜 금지인가?** A ⊑ B이고 B ⊑ A이면 A와 B는 같은 클래스입니다(반대칭성, 09장).
-# 분류 체계에 순환이 생겼다면 실수로 같은 개념을 두 이름으로 만들었거나, is-a가 아닌 관계를 is-a로 잘못 적은 것입니다.
-# 아래처럼 순환 검사를 분류 체계 점검에 넣을 수 있습니다.
+# **Why are cycles forbidden?** If A ⊑ B and B ⊑ A, then A and B are the same class (antisymmetry, chapter 09).
+# A cycle in a taxonomy means you either made the same concept twice under two names by mistake, or wrote a non-is-a relation as is-a.
+# You can add a cycle check to taxonomy reviews like this.
 
 # %%
 broken = taxonomy.copy()
-broken.add_edge("PhysicalObject", "DiamondWireSaw")   # 실수로 거꾸로 적음
+broken.add_edge("PhysicalObject", "DiamondWireSaw")   # written backwards by mistake
 try:
     cycle = nx.find_cycle(broken)
-    print("분류 체계에 순환 발견:", cycle)
+    print("cycle found in the taxonomy:", cycle)
 except nx.NetworkXNoCycle:
-    print("순환 없음")
+    print("no cycle")
 
 # %% [markdown]
-# ## 5. 미리 보기: OWL에서의 유 + 종차
+# ## 5. Preview: genus + differentia in OWL
 #
-# 포르피리오스의 정의 "사람 = 이성적인 동물"은 23장에서 배울 OWL로 이렇게 씁니다.
+# Porphyry's definition "human = rational animal" is written in OWL (chapter 23) like this:
 #
 # ```turtle
 # ex:Human owl:equivalentClass [
-#     owl:intersectionOf ( ex:Animal                                   # 유
-#                          [ a owl:Restriction ;                        # 종차
+#     owl:intersectionOf ( ex:Animal                                   # genus
+#                          [ a owl:Restriction ;                        # differentia
 #                            owl:onProperty ex:hasCapacity ;
 #                            owl:someValuesFrom ex:Reason ] ) ] .
 # ```
 #
-# `equivalentClass`는 **필요충분조건**입니다. "모든 사람은 이성적 동물이다"(필요)와 "모든 이성적 동물은 사람이다"(충분)를 동시에 말합니다.
-# 그래서 추론기는 이성적 능력을 가진 동물을 발견하면 **스스로** 그것을 사람으로 분류합니다. 정의가 분류기가 되는 것입니다(15장에서 직접 구현).
+# `equivalentClass` states **necessary and sufficient conditions**. It says both "every human is a rational animal" (necessary) and "every rational animal is a human" (sufficient).
+# So when a reasoner finds an animal with a capacity for reason, it classifies it as human **on its own**. The definition becomes a classifier (implemented in chapter 15).
 
 # %% [markdown]
-# ## 핵심 정리
+# ## Key points
 #
-# 1. 다섯 술어: **유, 종, 종차, 고유성, 우유성**. 정의에는 유와 종차만 쓴다.
-# 2. 고유성은 외연이 같아도 본질이 아니다. 우유성은 외연조차 맞지 않는다.
-# 3. 좋은 정의: 외연 일치(너무 넓지도 좁지도 않게), 비순환, 본질적, 긍정적, 더 잘 알려진 말로.
-# 4. 외연 검사와 순환 검사는 코드로 자동화할 수 있다. 단 외연 검사는 데이터 범위 안에서만 유효하다.
-# 5. 모든 것을 정의할 수는 없다. **원초적 용어**가 필요하다 → 원시 클래스 vs 정의된 클래스.
-# 6. 포르피리오스의 나무는 다중 상속을 표현하지 못한다. 현대 온톨로지는 **DAG**를 쓰고, 순환은 오류의 신호다.
+# 1. The five predicables: **genus, species, differentia, property, accident**. Definitions use only genus and differentia.
+# 2. A property can have the same extension and still not be the essence. An accident doesn't even match the extension.
+# 3. A good definition: matching extension (neither too broad nor too narrow), non-circular, essential, positive, in better-known words.
+# 4. Extension checks and circularity checks can be automated. But extension checks are valid only within the scope of your data.
+# 5. Not everything can be defined. You need **primitive terms** → primitive classes vs. defined classes.
+# 6. Porphyry's tree cannot express multiple inheritance. Modern ontologies use **DAGs**, and a cycle signals an error.
 #
-# ## 생각해 볼 질문
+# ## Questions to think about
 #
-# 1. "사람 = 이성적 동물"과 "사람 = 웃을 수 있는 동물"은 외연이 같다고 해 보자. 기계(추론기)에게 둘은 차이가 있는가? 차이가 없다면 '본질'이라는 개념은 온톨로지 공학에서 어떤 쓸모가 있는가?
-# 2. 국어 문법 용어(품사, 문장 성분 등)로 포르피리오스의 나무를 만든다면 어디에서 다중 상속이 필요해지는가?
+# 1. Suppose "human = rational animal" and "human = animal that can laugh" have the same extension. Is there any difference between them for a machine (a reasoner)? If not, what use is the notion of "essence" in ontology engineering?
+# 2. If you built a Porphyrian tree of grammar terms (parts of speech, sentence constituents), where would you need multiple inheritance?
 #
-# ## 연습문제
+# ## Exercises
 #
-# **문제 5-1.** `devices`에 와이어 방전가공기(`type: "WireEDM"`, 와이어로 금속을 자름)를 추가하고, "와이어로 자르는 장비" 정의가 너무 넓어지는 것을 확인한 뒤 종차를 고쳐 다시 외연을 일치시키세요.
+# **Exercise 5-1.** Add a wire EDM machine (`type: "WireEDM"`, cuts metal with a wire) to `devices`, confirm that "device that cuts with a wire" becomes too broad, then fix the differentia until the extension matches again.
 #
-# **문제 5-2.** 순환 정의 실습의 용어집에서 '와이어'와 '기계'의 정의를 고쳐 순환을 없애고, 어떤 용어를 원초적 용어로 남겼는지 표시하세요.
+# **Exercise 5-2.** Fix the definitions of "wire" and "machine" in the circularity glossary so the cycles disappear, and mark which terms you left as primitives.
 #
-# **문제 5-3.** 관심 있는 영역으로 포르피리오스식 나무를 3단계 이상 만들고, 모든 노드의 `full_definition()`을 출력하세요. 그중 다중 상속이 필요한 개념을 하나 찾아 `taxonomy` 그래프로 옮기세요.
+# **Exercise 5-3.** Build a Porphyrian tree of at least three levels for a domain you care about and print `full_definition()` for every node. Find one concept that needs multiple inheritance and move it into the `taxonomy` graph.
 
 # %%
-# 문제 5-1 ~ 5-3 풀이 공간
+# Space for exercises 5-1 to 5-3
