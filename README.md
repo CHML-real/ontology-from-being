@@ -165,4 +165,4 @@ ontology-from-being/
 
 ## 라이선스
 
-MIT 라이선스에 추가 제한 조항(제작자 이채문을 제외한 대한민국 국적자 사용 금지)이 붙어 있습니다. 자세한 내용은 [LICENSE](LICENSE)를 보세요.
+[MIT License](LICENSE)
